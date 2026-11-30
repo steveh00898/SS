@@ -73,7 +73,7 @@ If there are no new commits, say so and skip steps 4 and 5.
 - The two app databases can also hold edits made inside the apps. Before writing to either database, read it, compare it with `data/*.json`, and bring any app-only edits into the repository first (or ask the owner which version wins). Never overwrite database edits blindly, and pin writes to the version you read.
 - Each category matches the product cards shown on page 1 of the collection the sunnyhealthfitness.com homepage category row links to, not the `products.json` feed.
 - Product pictures: the product's first image, trimmed to the product with 4% padding on a white 4:3 canvas, 1200x900 JPEG.
-- Every picture has `photoChecked: true` once someone has looked for printed text, and `photoMasks` boxes over any printed SKU/model number (`sku`), product name or product-type word or weight (`name`) and price (`price`), as `[x, y, w, h]` fractions of the picture. A new or replaced picture needs the same check before `photoChecked` is set; until then SKU practice blurs it. Masks added in an app (**Hide part of photo**) are app-only edits: bring them into `data/*.json`.
+- Every picture has `photoChecked: true` once someone has looked for printed text, and `photoMasks` boxes over any printed SKU/model number (`sku`), product name or product-type word or weight (`name`) and price (`price`), as `[x, y, w, h]` fractions of the picture. A new or replaced picture needs the same check before `photoChecked` is set. SKU practice always displays the photo and covers marked areas for the fields being asked. Masks added in an app (**Hide part of photo**) are app-only edits: bring them into `data/*.json`.
 
 ## SKU practice data
 

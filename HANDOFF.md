@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-11-30: Codex — Keep quiz photos visible
+
+- Model Practice now shows the product photo even if it has not been reviewed. It covers marked answer areas until the question is answered.
+- Visually checked the SF-T7718 image and masked the model number on the lower-left base. The guarded Site migration leaves replacement photos and existing model-number masks intact.
+- Practice data: not exported (owner decision).
+
 ## 2026-11-24: Codex — Publish the verified Sunny product links
 
 - Site version 92 uses commit `a485b0ad8fd0ecf562911140c75852662e533e38` and deployment `appgdep_6b05c3272d8881919e8d1ace8db5ea3f`.

@@ -71,6 +71,13 @@
       "when": 1795564800000,
       "tag": "0009_verified_product_links",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1795996800000,
+      "tag": "0010_t7718_photo_sku_mask",
+      "breakpoints": true
     }
   ]
 }

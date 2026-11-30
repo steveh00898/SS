@@ -40051,7 +40051,16 @@
     "imageAvailability": "official-website",
     "imageAssetId": null,
     "photoChecked": false,
-    "photoMasks": null,
+    "photoMasks": {
+      "sku": [
+        [
+          0.265,
+          0.687,
+          0.051,
+          0.034
+        ]
+      ]
+    },
     "specDetails": {
       "version": 1,
       "masterTemplate": "master-spec-workbook-v2",
