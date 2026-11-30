@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-11-30: Codex — Publish the clear quiz photos
+
+- Site version 93 uses commit `7494580a52d5a302121dc0c2bee003b2642dca2f` and deployment `appgdep_6b0dffa4d6d0819182ba73f076c102e7`.
+- All 47 test suites passed, desktop and phone screenshots rendered, and the published app and catalog data were checked in Chrome for the SF-T7718 quiz photo and answer reveal.
+- Claude Artifact: awaiting Claude Code sync. Practice data: not exported (owner decision).
+
 ## 2026-11-30: Codex — Keep quiz photos visible
 
 - Model Practice now shows the product photo even if it has not been reviewed. It covers marked answer areas until the question is answered.
