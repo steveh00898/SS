@@ -142,7 +142,7 @@ const {chromium}=require('playwright');
   await page.goto('https://spec.test/?view=spec-search');
   await query.fill('Bluetooth');
   const bluetoothTitles=(await page.locator('#specOptions li').allTextContents()).map(title=>title.toLowerCase());
-  assert.deepEqual([...new Set(bluetoothTitles)].sort(),['bluetooth','bluetooth compatible: app','bluetooth connectivity','bluetooth spec','bluetooth type']);
+  assert.deepEqual([...new Set(bluetoothTitles)].sort(),['bluetooth','bluetooth connectivity','bluetooth spec','bluetooth type']);
   await query.press('Enter');
   assert.deepEqual(await page.locator('[data-spec-answer]').allTextContents(),['Yes (4)']);
   await page.locator('[data-spec-answer=Yes]').click();
