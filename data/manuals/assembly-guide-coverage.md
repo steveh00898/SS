@@ -1,5 +1,9 @@
 # Assembly guide coverage — 2026-10-23
 
+## Direct video update — 2026-12-01
+
+Reviewed all 12 catalog assembly destinations that opened Sunny articles. Each now opens the exact model video embedded on the official Sunny assembly page. For SF-S021054, Sunny designates the unboxing video as its assembly walkthrough. The [verification log](audits/direct-assembly-links-20261201.json) records the original destination, official source page, and direct video. The coverage figures below describe the original October research.
+
 96 of 153 distinct SKUs (99 of 156 product rows) have verified guide links: 86 direct YouTube links and 10 official Sunny pages with verified embedded videos.
 
 Research: searched each full SKU and SKU + how to assemble on the SunnyHealthFitness channel; followed all 18 continuation pages of the supplied How to Assemble search (416 videos returned), and checked official manual/assembly pages. Exact SKU matches or explicit official-page associations only. Some official assembly sections use unboxing/setup titles; those existing associations are retained. General workouts, demos and unrelated models were excluded.

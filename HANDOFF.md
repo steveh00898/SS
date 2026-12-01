@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-01: Codex — Open assembly videos directly
+
+- Audited every configured assembly destination pointing to a Sunny article. Updated all 12 to the exact official video, including SF-BH6629, four steppers, five other benches, and two archived recumbent bikes.
+- Site and Artifact guide definitions use the same direct destinations. The guarded Site migration updates only archived records that still have their previous support article links. Source pages and user manual URLs are retained.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-01: Codex — Publish cleaned Product Spec templates
 
 - Site version 94 uses commit `94654cced5a66dd61e7d54b0061ff268e45cf7d8` and deployment `appgdep_6b0f166c71848191b06a0c35c11b79df`.
