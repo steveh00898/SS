@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-01: Codex — Publish revised Racks templates
+
+- Site version 96 uses commit `eb53a1c4c6e391517e3b04a53ebe730264591173` and deployment `appgdep_6b0f23e313e08191aa1dd5c05d34b1aa`.
+- All 48 suites passed after updating the Bluetooth search expectation. The live Racks dialog shows 33 fields, and Rack Product Spec search omits Battery and Bluetooth while still finding pull-up bar limits.
+- Claude Artifact: awaiting Claude Code sync. Practice data: not exported (owner decision).
+
 ## 2026-12-01: Codex — Remove electronics fields from the Racks template
 
 - Removed Battery and Bluetooth Compatible: App from the Racks Product Spec and its Product Spec search fields, leaving 33 fields. The master workbook importer retains these exclusions.
