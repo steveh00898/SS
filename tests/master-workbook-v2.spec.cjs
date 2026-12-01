@@ -6,6 +6,12 @@ const read=path=>JSON.parse(fs.readFileSync(__dirname+'/../'+path,'utf8'));
 (async()=>{
  const audit=read('data/specifications/master-workbook-v2-audit.json');
  const templates=read('data/specifications/templates.json');
+ const cleanup=read('data/specifications/template-cleanup.json');
+ for(const [category,excluded] of Object.entries(cleanup.excluded)){
+  const labels=templates[category].flatMap(section=>section.fields.map(([,label])=>label));
+  assert(excluded.every(label=>!labels.includes(label)),category+' excludes unrelated fields');
+ }
+ assert(templates.Racks.some(section=>section.title==='Packaging'));
  const archive=read('data/off-sunny-web/items.json');
  const current=fs.readdirSync(__dirname+'/../data').filter(file=>file.endsWith('.json')).flatMap(file=>read('data/'+file));
  const byId=new Map([...current,...archive].map(item=>[item.id,item]));
@@ -22,8 +28,8 @@ const read=path=>JSON.parse(fs.readFileSync(__dirname+'/../'+path,'utf8'));
   const item=byId.get(provenance.id),details=item.specDetails;
   const keys=templates[item.category].flatMap(section=>section.fields.map(([key])=>key));
   assert.equal(details.masterTemplate,'master-spec-workbook-v2');
-  assert.equal(keys.length,(provenance.workbook||0)+(provenance.isv||0)+(provenance.unavailable||0));
-  assert.deepEqual(Object.keys(details.values),keys.filter(key=>Object.hasOwn(details.values,key)));
+  assert.equal(audit.categories[item.category].fields,(provenance.workbook||0)+(provenance.isv||0)+(provenance.unavailable||0));
+  assert.deepEqual(Object.keys(details.values).filter(key=>keys.includes(key)),keys.filter(key=>Object.hasOwn(details.values,key)));
   assert.deepEqual(Object.keys(details.values),Object.keys(details.evidence));
   let workbook=0,isv=0;
   for(const value of Object.values(details.evidence)){
@@ -95,6 +101,12 @@ const read=path=>JSON.parse(fs.readFileSync(__dirname+'/../'+path,'utf8'));
   assert.deepEqual(await page.locator('#productSpecBody [data-spec-field] th').allTextContents(),
    templates.Racks.flatMap(section=>section.fields.map(([,label])=>label)));
   await page.goto('https://workbook.test/?view=spec-search');
+  await page.selectOption('#specCategory','Racks');
+  await page.locator('#specQuery').fill('self leveling pedals');
+  assert.equal(await page.locator('#specOptions [role=option]').count(),0);
+  await page.locator('#specQuery').fill('pull up bar');
+  await page.locator('#specOptions [role=option]').filter({hasText:/pull up bar/i}).first().waitFor();
+  await page.locator('#specQuery').clear();
   await page.selectOption('#specCategory','Ellipticals');
   await page.waitForFunction(n=>document.querySelectorAll('#rows tr[data-id]').length===n,ellipticals.length);
   const keys=templates.Ellipticals.flatMap(section=>section.fields.map(([key])=>key));

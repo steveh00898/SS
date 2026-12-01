@@ -854,10 +854,6 @@
           "Heart Monitor / Pulse Wireless"
         ],
         [
-          "dumbbellRack",
-          "Dumbbell Rack"
-        ],
-        [
           "deviceHolder",
           "Device/Tablet Holder"
         ],
@@ -1148,10 +1144,6 @@
           "Heart Monitor/ Pulse Wireless"
         ],
         [
-          "dumbbellRack",
-          "Dumbbell Rack"
-        ],
-        [
           "deviceHolder",
           "Device/Tablet Holder"
         ],
@@ -1317,18 +1309,6 @@
           "Bearing Size"
         ],
         [
-          "crankPullerSize",
-          "Crank Puller Size"
-        ],
-        [
-          "crankLength",
-          "Crank Length"
-        ],
-        [
-          "plateDiameter",
-          "Plate Diameter"
-        ],
-        [
           "pedalBothDirections",
           "Can be Pedaled Both Directions"
         ],
@@ -1432,10 +1412,6 @@
         [
           "wirelessHeartRate",
           "Heart Monitor / Pulse Wireless"
-        ],
-        [
-          "dumbbellRack",
-          "Dumbbell Rack"
         ],
         [
           "deviceHolder",
@@ -1599,32 +1575,12 @@
           "Bearing Size"
         ],
         [
-          "crankPullerSize",
-          "Crank Puller Size"
-        ],
-        [
-          "crankLength",
-          "Crank Length"
-        ],
-        [
-          "plateDiameter",
-          "Plate Diameter"
-        ],
-        [
-          "pedalBothDirections",
-          "Can be Pedaled Both Directions"
-        ],
-        [
           "selfLevelingPedals",
           "Self Leveling Pedals"
         ],
         [
           "footStraps",
           "Adjustable Foot Straps"
-        ],
-        [
-          "stride",
-          "Stride Length"
         ],
         [
           "stepHeightMax",
@@ -1714,10 +1670,6 @@
         [
           "wirelessHeartRate",
           "Heart Monitor / Pulse Wireless"
-        ],
-        [
-          "dumbbellRack",
-          "Dumbbell Rack"
         ],
         [
           "deviceHolder",
@@ -1837,10 +1789,6 @@
       "title": "Performance and adjustments",
       "fields": [
         [
-          "workbookBarbellCompatibility",
-          "Barbell Compatibility"
-        ],
-        [
           "bandPegs",
           "Resistance Band Pegs"
         ],
@@ -1953,10 +1901,6 @@
           "NET WEIGHT: (Box 2)"
         ],
         [
-          "flywheelWeight",
-          "FLYWHEEL WEIGHT"
-        ],
-        [
           "keyDimensions",
           "ASSEMBLED DIMENSIONS: (LxWxH)"
         ],
@@ -1975,14 +1919,6 @@
         [
           "seatDimensions",
           "SEAT DIMENSIONS: (LxWxH)"
-        ],
-        [
-          "screenSize",
-          "SCREEN SIZE"
-        ],
-        [
-          "screenType",
-          "SCREEN TYPE"
         ],
         [
           "workbookHookBarSettings",
@@ -2022,40 +1958,8 @@
           "RESISTANCE TYPE"
         ],
         [
-          "speedResistanceLevels",
-          "LEVELS OF RESISTANCE"
-        ],
-        [
-          "programs",
-          "NUMBER OF PRE-PROGRAMS"
-        ],
-        [
-          "magnets",
-          "NUMBER OF MAGNETS & PULL FORCE PER MAGNET (if applicable)"
-        ],
-        [
-          "selfLevelingPedals",
-          "SELF LEVELING PEDALS"
-        ],
-        [
           "battery",
           "BATTERY"
-        ],
-        [
-          "deviceHolder",
-          "DEVICE HOLDER"
-        ],
-        [
-          "bottleHolder",
-          "BOTTLE HOLDER"
-        ],
-        [
-          "heartRate",
-          "HEART RATE SENSORS"
-        ],
-        [
-          "footStraps",
-          "ADJUSTABLE FOOT STRAPS"
         ],
         [
           "transportWheels",
@@ -2064,34 +1968,6 @@
         [
           "bluetooth",
           "BLUETOOTH COMPATIBLE: APP"
-        ],
-        [
-          "driveResistanceSystem",
-          "DRIVE MECHANISM"
-        ],
-        [
-          "workbookMeter",
-          "METER"
-        ],
-        [
-          "meterModel",
-          "METER MODEL"
-        ],
-        [
-          "plugType",
-          "PLUG OR ADAPTER"
-        ],
-        [
-          "bearingSize",
-          "BEARING SIZE (IF APPLICABLE)"
-        ],
-        [
-          "beltDimensions",
-          "BELT SIZE (IF APPLICABLE)"
-        ],
-        [
-          "powerCord",
-          "LENGTH OF POWER CORD (REFER TO PICTURES TO THE RIGHT)"
         ],
         [
           "display",
@@ -2113,229 +1989,8 @@
       ]
     },
     {
-      "title": "BIKE",
+      "title": "Packaging",
       "fields": [
-        [
-          "workbookBike",
-          "BIKE"
-        ],
-        [
-          "inseam",
-          "INSEAM"
-        ],
-        [
-          "qFactor",
-          "Q-FACTOR"
-        ],
-        [
-          "motorized",
-          "MOTORIZED"
-        ],
-        [
-          "seatAdjustment",
-          "FULLY ADJUSTABLE SEAT (UP, DOWN, FWD, BWD)"
-        ],
-        [
-          "handlebarAdjustment",
-          "FULLY ADJUSTABLE HANDLEBAR (UP, DOWN, FWD, BWD)"
-        ],
-        [
-          "workbookSpdPedal",
-          "SPD PEDAL"
-        ],
-        [
-          "pedalThread",
-          "PEDAL THREAD SIZE"
-        ],
-        [
-          "crankType",
-          "CRANK TYPE"
-        ],
-        [
-          "seatHeight",
-          "SEAT HEIGHT(SEAT TO FLOOR)"
-        ]
-      ]
-    },
-    {
-      "title": "ELLIPTICAL/STEPPER/MINI CYCLE",
-      "fields": [
-        [
-          "workbookEllipticalStepperMiniCycle",
-          "ELLIPTICAL/STEPPER/MINI CYCLE"
-        ],
-        [
-          "motorizedForEllipticalStepperMiniCycle",
-          "MOTORIZED"
-        ],
-        [
-          "pedalBothDirections",
-          "CAN BE PEDALED BOTH DIRECTIONS"
-        ],
-        [
-          "stride",
-          "STRIDE LENGTH"
-        ],
-        [
-          "stepHeight",
-          "STEP HEIGHT(STEP TO FLOOR)"
-        ]
-      ]
-    },
-    {
-      "title": "RECUMBENT BIKE",
-      "fields": [
-        [
-          "workbookRecumbentBike",
-          "RECUMBENT BIKE"
-        ],
-        [
-          "inseamForRecumbentBike",
-          "INSEAM"
-        ],
-        [
-          "motorizedForRecumbentBike",
-          "MOTORIZED"
-        ],
-        [
-          "stepHeightForRecumbentBike",
-          "STEP HEIGHT(STEP TO FLOOR)"
-        ]
-      ]
-    },
-    {
-      "title": "TREADMILL",
-      "fields": [
-        [
-          "workbookTreadmill",
-          "TREADMILL"
-        ],
-        [
-          "workbookWalkingRunningTreadmill",
-          "WALKING/RUNNING TREADMILL"
-        ],
-        [
-          "speedRange",
-          "SPEED RANGE"
-        ],
-        [
-          "inclineType",
-          "INCLINE TYPE"
-        ],
-        [
-          "workbookInclineLevel",
-          "INCLINE LEVEL"
-        ],
-        [
-          "workbookSetInclineDegreeBeforeIncline",
-          "SET INCLINE DEGREE (BEFORE INCLINE)"
-        ],
-        [
-          "workbookInclineDegree",
-          "INCLINE DEGREE"
-        ],
-        [
-          "workbookVoltage",
-          "VOLTAGE"
-        ],
-        [
-          "watts",
-          "WATTS"
-        ],
-        [
-          "amps",
-          "AMPERE (A)"
-        ],
-        [
-          "workbookHorsepower",
-          "HORSEPOWER"
-        ],
-        [
-          "workbookRunningBeltMeasurement",
-          "RUNNING BELT MEASUREMENT"
-        ],
-        [
-          "workbookQuickSpeedInclineButton",
-          "QUICK SPEED/INCLINE BUTTON"
-        ],
-        [
-          "softDrop",
-          "SOFT DROP"
-        ],
-        [
-          "shockAbsorption",
-          "SHOCK ABSORPTION"
-        ],
-        [
-          "motorizedForTreadmill",
-          "MOTORIZED"
-        ],
-        [
-          "foldable",
-          "FOLDABLE"
-        ],
-        [
-          "workbookStorage",
-          "STORAGE"
-        ],
-        [
-          "workbookSpeaker",
-          "SPEAKER"
-        ],
-        [
-          "workbookUsbCharging",
-          "USB CHARGING"
-        ],
-        [
-          "workbookCompatibleWithSunnyApp",
-          "COMPATIBLE WITH SUNNY APP"
-        ],
-        [
-          "deckType",
-          "DECK TYPE"
-        ],
-        [
-          "workbookDeckToFloorHeight",
-          "DECK TO FLOOR HEIGHT"
-        ]
-      ]
-    },
-    {
-      "title": "ROWER",
-      "fields": [
-        [
-          "workbookRower",
-          "ROWER"
-        ],
-        [
-          "slideRail",
-          "SLIDE RAIL LENGTH"
-        ],
-        [
-          "railInseam",
-          "SLIDE RAIL INSEAM"
-        ],
-        [
-          "workbookHeightOfTheSeat",
-          "HEIGHT OF THE SEAT"
-        ],
-        [
-          "foldableForRower",
-          "FOLDABLE"
-        ],
-        [
-          "stepHeightForRower",
-          "STEP HEIGHT(STEP TO FLOOR)"
-        ]
-      ]
-    },
-    {
-      "title": "ACCESSORIES",
-      "fields": [
-        [
-          "workbookAccessories",
-          "ACCESSORIES"
-        ],
         [
           "workbookMasterCartonGWKgLbs",
           "MASTER CARTON G.W. (KG/LBS)"
@@ -2529,24 +2184,12 @@
           "Product Category"
         ],
         [
-          "maxUserHeight",
-          "Max User Height"
-        ],
-        [
           "maxUserWeightLb",
           "Max USER Weight Capacity"
         ],
         [
           "latex",
           "Contained Latex"
-        ],
-        [
-          "transportWheels",
-          "Transportation Wheel"
-        ],
-        [
-          "battery",
-          "Battery? If yes, Type"
         ],
         [
           "workbookCompatibleAccessories",
@@ -2570,10 +2213,6 @@
     {
       "title": "Individual pack",
       "fields": [
-        [
-          "workbookIndividualPack",
-          "INDIVIDUAL PACK"
-        ],
         [
           "shippingWeight",
           "Gross Weight (KG/LBS)"
@@ -2603,10 +2242,6 @@
     {
       "title": "Master carton",
       "fields": [
-        [
-          "workbookMasterCarton",
-          "MASTER CARTON"
-        ],
         [
           "workbookPiecesPerCartonIfApplicable",
           "Pieces per Carton (if applicable)"
@@ -2820,10 +2455,6 @@
     {
       "title": "Individual pack",
       "fields": [
-        [
-          "workbookIndividualPack",
-          "INDIVIDUAL PACK"
-        ],
         [
           "shippingWeight",
           "Gross Weight (KG/LBS)"

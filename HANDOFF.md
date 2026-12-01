@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-01: Codex — Remove unrelated Product Spec fields
+
+- Reviewed all 11 categories and removed 86 out-of-category or duplicate header fields from eight templates, including 67 from Racks. Racks keeps dimensions, load and compatibility details, features and packaging. Exercise resistance and powered accessory fields with relevant examples remain.
+- Product Spec dialogs and Product Spec search use the cleaned category fields. Original imported values, provenance, and the ISV source are preserved. The workbook importer reapplies the exclusions when publishing templates.
+- Practice data: not exported (owner decision).
+
 ## 2026-11-30: Codex — Publish the clear quiz photos
 
 - Site version 93 uses commit `7494580a52d5a302121dc0c2bee003b2642dca2f` and deployment `appgdep_6b0dffa4d6d0819182ba73f076c102e7`.

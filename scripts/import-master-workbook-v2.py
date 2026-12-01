@@ -292,6 +292,16 @@ def main():
     assert len(seen)==885 and len(audit['crossListed'])==3
     print(json.dumps(audit['categories'],indent=2))
     if args.apply:
+        cleanup=read(templates_path.with_name('template-cleanup.json'))
+        for category, labels in cleanup['excluded'].items():
+            excluded={norm(label) for label in labels}
+            renamed=cleanup['renamed'].get(category,{})
+            sections=[]
+            for section in templates[category]:
+                fields=[pair for pair in section['fields'] if norm(pair[1]) not in excluded]
+                if fields:
+                    sections.append({'title':renamed.get(section['title'],section['title']),'fields':fields})
+            templates[category]=sections
         html_path=ROOT/'app/index.html'
         html=html_path.read_bytes().decode('utf-8')
         html,count=re.subn(r'PRODUCT_SPEC_TEMPLATES=\{.*?\};(\r?\n)',lambda match:

@@ -1,0 +1,105 @@
+{
+  "excluded": {
+    "Racks": [
+      "FLYWHEEL WEIGHT",
+      "SCREEN SIZE",
+      "SCREEN TYPE",
+      "LEVELS OF RESISTANCE",
+      "NUMBER OF PRE-PROGRAMS",
+      "NUMBER OF MAGNETS & PULL FORCE PER MAGNET (if applicable)",
+      "SELF LEVELING PEDALS",
+      "DEVICE HOLDER",
+      "BOTTLE HOLDER",
+      "HEART RATE SENSORS",
+      "ADJUSTABLE FOOT STRAPS",
+      "DRIVE MECHANISM",
+      "METER",
+      "METER MODEL",
+      "PLUG OR ADAPTER",
+      "BEARING SIZE (IF APPLICABLE)",
+      "BELT SIZE (IF APPLICABLE)",
+      "LENGTH OF POWER CORD (REFER TO PICTURES TO THE RIGHT)",
+      "BIKE",
+      "INSEAM",
+      "Q-FACTOR",
+      "MOTORIZED",
+      "FULLY ADJUSTABLE SEAT (UP, DOWN, FWD, BWD)",
+      "FULLY ADJUSTABLE HANDLEBAR (UP, DOWN, FWD, BWD)",
+      "SPD PEDAL",
+      "PEDAL THREAD SIZE",
+      "CRANK TYPE",
+      "SEAT HEIGHT(SEAT TO FLOOR)",
+      "ELLIPTICAL/STEPPER/MINI CYCLE",
+      "CAN BE PEDALED BOTH DIRECTIONS",
+      "STRIDE LENGTH",
+      "STEP HEIGHT(STEP TO FLOOR)",
+      "RECUMBENT BIKE",
+      "TREADMILL",
+      "WALKING/RUNNING TREADMILL",
+      "SPEED RANGE",
+      "INCLINE TYPE",
+      "INCLINE LEVEL",
+      "SET INCLINE DEGREE (BEFORE INCLINE)",
+      "INCLINE DEGREE",
+      "VOLTAGE",
+      "WATTS",
+      "AMPERE (A)",
+      "HORSEPOWER",
+      "RUNNING BELT MEASUREMENT",
+      "QUICK SPEED/INCLINE BUTTON",
+      "SOFT DROP",
+      "SHOCK ABSORPTION",
+      "FOLDABLE",
+      "STORAGE",
+      "SPEAKER",
+      "USB CHARGING",
+      "COMPATIBLE WITH SUNNY APP",
+      "DECK TYPE",
+      "DECK TO FLOOR HEIGHT",
+      "ROWER",
+      "SLIDE RAIL LENGTH",
+      "SLIDE RAIL INSEAM",
+      "HEIGHT OF THE SEAT",
+      "ACCESSORIES"
+    ],
+    "Pilates Reformers": [
+      "Barbell Compatibility"
+    ],
+    "Weights": [
+      "Max User Height",
+      "Transportation Wheel",
+      "Battery? If yes, Type",
+      "INDIVIDUAL PACK",
+      "MASTER CARTON"
+    ],
+    "Essentials": [
+      "INDIVIDUAL PACK",
+      null
+    ],
+    "Ellipticals": [
+      "Dumbbell Rack"
+    ],
+    "Rowers": [
+      "Dumbbell Rack"
+    ],
+    "Steppers": [
+      "Crank Puller Size",
+      "Crank Length",
+      "Plate Diameter",
+      "Dumbbell Rack"
+    ],
+    "Row-N-Ride": [
+      "Crank Puller Size",
+      "Crank Length",
+      "Plate Diameter",
+      "Stride Length",
+      "Can be Pedaled Both Directions",
+      "Dumbbell Rack"
+    ]
+  },
+  "renamed": {
+    "Racks": {
+      "ACCESSORIES": "Packaging"
+    }
+  }
+}
