@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-01: Codex — Remove electronics fields from the Racks template
+
+- Removed Battery and Bluetooth Compatible: App from the Racks Product Spec and its Product Spec search fields, leaving 33 fields. The master workbook importer retains these exclusions.
+- Updated the standalone Excel workbook first and verified that the other ten worksheets stayed the same.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-01: Codex — Publish direct assembly video links
 
 - Site version 95 uses commit `1636a43464c795e67ce1e9e53920bbb690a9d3f3` and deployment `appgdep_6b0f1d3b5924819198e6867f5416d890`.
