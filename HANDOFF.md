@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-01: Codex — Publish direct assembly video links
+
+- Site version 95 uses commit `1636a43464c795e67ce1e9e53920bbb690a9d3f3` and deployment `appgdep_6b0f1d3b5924819198e6867f5416d890`.
+- All 48 regression suites passed, desktop and phone screenshots rendered, and all 12 updated destinations were verified in the live catalog. Metadata for all 193 distinct configured video URLs was available and attributed to Sunny Health & Fitness.
+- Claude Artifact: awaiting Claude Code sync. Practice data: not exported (owner decision).
+
 ## 2026-12-01: Codex — Open assembly videos directly
 
 - Audited every configured assembly destination pointing to a Sunny article. Updated all 12 to the exact official video, including SF-BH6629, four steppers, five other benches, and two archived recumbent bikes.
