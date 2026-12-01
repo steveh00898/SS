@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-01: Codex — Publish cleaned Product Spec templates
+
+- Site version 94 uses commit `94654cced5a66dd61e7d54b0061ff268e45cf7d8` and deployment `appgdep_6b0f166c71848191b06a0c35c11b79df`.
+- All 47 regression suites passed. Desktop and phone screenshots rendered. Chrome confirmed the live Racks dialog and Product Spec search, and all 11 published definitions match the rebuilt Excel workbook. Reimport of the source workbook retained the cleanup.
+- Claude Artifact: awaiting Claude Code sync. Practice data: not exported (owner decision).
+
 ## 2026-12-01: Codex — Remove unrelated Product Spec fields
 
 - Reviewed all 11 categories and removed 86 out-of-category or duplicate header fields from eight templates, including 67 from Racks. Racks keeps dimensions, load and compatibility details, features and packaging. Exercise resistance and powered accessory fields with relevant examples remain.
