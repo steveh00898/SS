@@ -62,7 +62,7 @@ const { chromium } = require('playwright');
     await page.waitForFunction(() => document.querySelector('.usage-chart')?.viewBox.baseVal.width === 320);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.locator('.usage-charts').screenshot({ path: __dirname + '/../preview-screenshots/phone-resource-lines.png' });
-    await page.locator('[data-usage-filter="kind"]').selectOption('spec');
+    await page.locator('.usage-kind-picker summary').click();await page.locator('[data-usage-kind="spec"]').click();
     await page.waitForFunction(() => document.querySelectorAll('.usage-resource-line').length === 1);
     assert.equal(await page.locator('.usage-resource-line').getAttribute('data-resource-kind'), 'spec');
     assert.equal(await page.locator('.usage-click-stats strong').first().innerText(), '1');

@@ -202,8 +202,8 @@ if(url.pathname==='/api/public-usage/click'&&request.method==='POST'){
  const db=dbFor(env),row=await db.prepare('SELECT data FROM items WHERE id = ?').bind(body.itemId).first();if(!row)throw fail('Product not found',404);
  const item=JSON.parse(row.data);
  if(!resourceAvailable(item,body.itemId,body.kind))throw fail('Link unavailable',400);
- const now=new Date(),day=now.toISOString().slice(0,10),cutoff=new Date(now.getTime()-89*86400000).toISOString().slice(0,10);
- await db.batch([db.prepare('INSERT INTO public_link_clicks (day,item_id,kind,click_count) VALUES (?,?,?,1) ON CONFLICT(day,item_id,kind) DO UPDATE SET click_count = MIN(click_count + 1,100000)').bind(day,body.itemId,body.kind),db.prepare('DELETE FROM public_link_clicks WHERE day < ?').bind(cutoff)]);
+ const day=new Date().toISOString().slice(0,10);
+ await db.prepare('INSERT INTO public_link_clicks (day,item_id,kind,click_count) VALUES (?,?,?,1) ON CONFLICT(day,item_id,kind) DO UPDATE SET click_count = MIN(click_count + 1,100000)').bind(day,body.itemId,body.kind).run();
  return json({counted:true},202);
 }
 if(url.pathname==='/api/public-usage/events'&&request.method==='POST'){
@@ -220,7 +220,7 @@ if(url.pathname==='/api/public-usage/events'&&request.method==='POST'){
   if(e.type==='link_click')statements.push(db.prepare('INSERT INTO public_link_clicks (day,item_id,kind,click_count) SELECT ?,?,?,1 WHERE changes() = 1 ON CONFLICT(day,item_id,kind) DO UPDATE SET click_count = MIN(click_count + 1,100000)').bind(day,e.itemId,e.kind));
  }
  if(role.admin)return json({accepted:events.map(e=>e.eventId),counted:false});
- statements.push(db.prepare('DELETE FROM public_telemetry_events WHERE day < ?').bind(cutoff),db.prepare('DELETE FROM public_link_clicks WHERE day < ?').bind(cutoff));await db.batch(statements);return json({accepted:events.map(e=>e.eventId),discarded},202);
+ statements.push(db.prepare('DELETE FROM public_telemetry_events WHERE day < ?').bind(cutoff));await db.batch(statements);return json({accepted:events.map(e=>e.eventId),discarded},202);
 }
 const screenshotRoute=url.pathname.match(/^\/api\/public-usage\/feedback\/([a-zA-Z0-9_-]+)\/screenshot$/);
 if(screenshotRoute&&request.method==='GET'){
@@ -259,23 +259,24 @@ if(url.pathname==='/api/public-usage/feedback'&&request.method==='GET'){
 }
 if(url.pathname==='/api/public-usage'&&request.method==='GET'){
  if(!role.admin)throw fail('Only the admin can view public usage',403);
- const days=Number(url.searchParams.get('days')||30),category=url.searchParams.get('category')||'';if(![7,30,90].includes(days)||category.length>150)throw fail('Invalid usage filter');
- const db=dbFor(env),to=new Date().toISOString().slice(0,10),from=new Date(Date.now()-(days-1)*86400000).toISOString().slice(0,10);
- await db.prepare('DELETE FROM public_link_clicks WHERE day < ?').bind(new Date(Date.now()-89*86400000).toISOString().slice(0,10)).run();
+ const period=url.searchParams.get('days')||'30',days=period==='all'?'all':Number(period),category=url.searchParams.get('category')||'';if(![7,30,90,'all'].includes(days)||category.length>150)throw fail('Invalid usage filter');
+ const db=dbFor(env),now=new Date(),to=now.toISOString().slice(0,10);
+ const detailFrom=new Date(now.getTime()-((days==='all'?90:days)-1)*86400000).toISOString().slice(0,10);
+ const from=days==='all'?(await db.prepare('SELECT MIN(day) AS day FROM public_link_clicks WHERE day <= ?').bind(to).first()).day||to:detailFrom;
  const where="FROM public_link_clicks c LEFT JOIN items i ON i.id=c.item_id WHERE c.day >= ? AND c.day <= ? AND (? = '' OR json_extract(i.data,'$.category') = ?)";
  const {results:rows}=await db.prepare("SELECT c.item_id AS itemId,COALESCE(json_extract(i.data,'$.sku'),c.item_id) AS sku,COALESCE(json_extract(i.data,'$.name'),'Removed product') AS name,COALESCE(json_extract(i.data,'$.category'),'Removed products') AS category,c.kind,SUM(c.click_count) AS clicks,MIN(c.day) AS firstDay,MAX(c.day) AS lastDay "+where+' GROUP BY c.item_id,c.kind ORDER BY clicks DESC,c.item_id,c.kind').bind(from,to,category,category).all();
- const {results:recorded}=await db.prepare("SELECT item_id AS itemId,kind,COUNT(recorded_at) AS timed,MIN(recorded_at) AS firstAt,MAX(recorded_at) AS lastAt FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type='link_click' GROUP BY item_id,kind").bind(from,to).all();
+ const {results:recorded}=await db.prepare("SELECT item_id AS itemId,kind,COUNT(recorded_at) AS timed,MIN(recorded_at) AS firstAt,MAX(recorded_at) AS lastAt FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type='link_click' GROUP BY item_id,kind").bind(detailFrom,to).all();
  const recordedByItem=new Map(recorded.map(row=>[row.itemId+':'+row.kind,row]));
  for(const row of rows){const times=recordedByItem.get(row.itemId+':'+row.kind);if(times&&Number(times.timed)===Number(row.clicks)){row.firstAt=times.firstAt;row.lastAt=times.lastAt;}}
  const {results:daily}=await db.prepare('SELECT c.day,c.kind,SUM(c.click_count) AS clicks '+where+' GROUP BY c.day,c.kind ORDER BY c.day DESC,c.kind').bind(from,to,category,category).all();
  const kind=url.searchParams.get('kind')||'all';if(!['all',...resourceKinds].includes(kind))throw fail('Invalid link type');
  await db.batch([db.prepare('DELETE FROM public_telemetry_events WHERE day < ?').bind(new Date(Date.now()-89*86400000).toISOString().slice(0,10)),db.prepare('DELETE FROM public_feedback WHERE created_at < ?').bind(new Date(Date.now()-90*86400000).toISOString())]);
- const timing=await db.prepare("WITH ranked AS (SELECT t.value AS ms, ROW_NUMBER() OVER (ORDER BY t.value) AS rn,COUNT(*) OVER () AS n FROM public_telemetry_events t LEFT JOIN items i ON i.id=t.item_id WHERE t.day >= ? AND t.day <= ? AND t.type='link_click' AND t.value IS NOT NULL AND (? = '' OR json_extract(i.data,'$.category') = ?) AND (? = 'all' OR t.kind = ?)) SELECT COALESCE(MAX(n),0) AS samples,AVG(CASE WHEN rn=CAST((n+1)/2 AS INTEGER) OR rn=CAST((n+2)/2 AS INTEGER) THEN ms END) AS medianMs,MAX(CASE WHEN rn=CAST((n*9+9)/10 AS INTEGER) THEN ms END) AS p90Ms FROM ranked").bind(from,to,category,category,kind,kind).first();
- const {results:dailyTiming}=await db.prepare("WITH ranked AS (SELECT t.day,t.value AS ms,ROW_NUMBER() OVER (PARTITION BY t.day ORDER BY t.value) AS rn,COUNT(*) OVER (PARTITION BY t.day) AS n FROM public_telemetry_events t LEFT JOIN items i ON i.id=t.item_id WHERE t.day >= ? AND t.day <= ? AND t.type='link_click' AND t.value IS NOT NULL AND (? = '' OR json_extract(i.data,'$.category') = ?) AND (? = 'all' OR t.kind = ?)) SELECT day,MAX(n) AS samples,AVG(CASE WHEN rn=CAST((n+1)/2 AS INTEGER) OR rn=CAST((n+2)/2 AS INTEGER) THEN ms END) AS medianMs,MAX(CASE WHEN rn=CAST((n*9+9)/10 AS INTEGER) THEN ms END) AS p90Ms FROM ranked GROUP BY day ORDER BY day").bind(from,to,category,category,kind,kind).all();
- const {results:health}=await db.prepare("SELECT type,COUNT(*) AS events,SUM(value) AS value FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type != 'link_click' GROUP BY type").bind(from,to).all();
- const {results:feedback}=await db.prepare("SELECT created_at AS at,comment,version,CASE WHEN screenshot IS NOT NULL THEN '/api/public-usage/feedback/' || id || '/screenshot' END AS screenshotUrl FROM public_feedback WHERE created_at >= ? AND created_at <= ? ORDER BY created_at DESC,id DESC LIMIT 10").bind(from+'T00:00:00.000Z',to+'T23:59:59.999Z').all();
- const {results:comparisonDaily}=await db.prepare("SELECT day,COUNT(*) AS uses FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type = 'compare' GROUP BY day ORDER BY day").bind(from,to).all();
- return json({days,from,to,rows,daily,timing,dailyTiming,health,feedback,comparisons:{uses:comparisonDaily.reduce((sum,r)=>sum+Number(r.uses),0),daily:comparisonDaily}});
+ const timing=await db.prepare("WITH ranked AS (SELECT t.value AS ms, ROW_NUMBER() OVER (ORDER BY t.value) AS rn,COUNT(*) OVER () AS n FROM public_telemetry_events t LEFT JOIN items i ON i.id=t.item_id WHERE t.day >= ? AND t.day <= ? AND t.type='link_click' AND t.value IS NOT NULL AND (? = '' OR json_extract(i.data,'$.category') = ?) AND (? = 'all' OR t.kind = ?)) SELECT COALESCE(MAX(n),0) AS samples,AVG(CASE WHEN rn=CAST((n+1)/2 AS INTEGER) OR rn=CAST((n+2)/2 AS INTEGER) THEN ms END) AS medianMs,MAX(CASE WHEN rn=CAST((n*9+9)/10 AS INTEGER) THEN ms END) AS p90Ms FROM ranked").bind(detailFrom,to,category,category,kind,kind).first();
+ const {results:dailyTiming}=await db.prepare("WITH ranked AS (SELECT t.day,t.value AS ms,ROW_NUMBER() OVER (PARTITION BY t.day ORDER BY t.value) AS rn,COUNT(*) OVER (PARTITION BY t.day) AS n FROM public_telemetry_events t LEFT JOIN items i ON i.id=t.item_id WHERE t.day >= ? AND t.day <= ? AND t.type='link_click' AND t.value IS NOT NULL AND (? = '' OR json_extract(i.data,'$.category') = ?) AND (? = 'all' OR t.kind = ?)) SELECT day,MAX(n) AS samples,AVG(CASE WHEN rn=CAST((n+1)/2 AS INTEGER) OR rn=CAST((n+2)/2 AS INTEGER) THEN ms END) AS medianMs,MAX(CASE WHEN rn=CAST((n*9+9)/10 AS INTEGER) THEN ms END) AS p90Ms FROM ranked GROUP BY day ORDER BY day").bind(detailFrom,to,category,category,kind,kind).all();
+ const {results:health}=await db.prepare("SELECT type,COUNT(*) AS events,SUM(value) AS value FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type != 'link_click' GROUP BY type").bind(detailFrom,to).all();
+ const {results:feedback}=await db.prepare("SELECT created_at AS at,comment,version,CASE WHEN screenshot IS NOT NULL THEN '/api/public-usage/feedback/' || id || '/screenshot' END AS screenshotUrl FROM public_feedback WHERE created_at >= ? AND created_at <= ? ORDER BY created_at DESC,id DESC LIMIT 10").bind(detailFrom+'T00:00:00.000Z',to+'T23:59:59.999Z').all();
+ const {results:comparisonDaily}=await db.prepare("SELECT day,COUNT(*) AS uses FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type = 'compare' GROUP BY day ORDER BY day").bind(detailFrom,to).all();
+ return json({days,from,to,detailFrom,rows,daily,timing,dailyTiming,health,feedback,comparisons:{uses:comparisonDaily.reduce((sum,r)=>sum+Number(r.uses),0),daily:comparisonDaily}});
 }
 if(url.pathname==='/api/session')return json({canWrite:role.canWrite,practice:!!user,admin:role.admin,email:email||null});
 if(request.method!=='GET'&&(url.pathname==='/api/assets'||url.pathname.startsWith('/api/items'))&&!role.canWrite)throw fail('Only the catalog admin can change the catalog',403);

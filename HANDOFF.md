@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-03: Codex — Improve Public Usage Analysis controls
+
+- Kept the Period, Category and Resource Type filters visible below the header during scrolling. Resource colors match the chart. The legend can isolate a series and Show all clears the chart-only selection.
+- Added All available history for anonymous daily resource totals. Stop pruning those totals and retain the rolling 90-day limit for detailed telemetry and feedback. Previously deleted totals cannot be recovered by this change.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-01: Codex — Publish revised Racks templates
 
 - Site version 96 uses commit `eb53a1c4c6e391517e3b04a53ebe730264591173` and deployment `appgdep_6b0f23e313e08191aa1dd5c05d34b1aa`.
