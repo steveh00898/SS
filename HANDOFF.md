@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-03: Codex — Publish the default usage period
+
+- Site version 98 uses commit `1ffe425ea4192e2f248084fd7b1baea8343db95c` and deployment `appgdep_6b11f71db0548191bace86f886ea4c6a`.
+- All 48 regression suites passed. Verified the default on fresh admin dashboard load in the browser test and confirmed the published build uses that default.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-03: Codex — Default usage to all available history
 
 - Public Usage Analysis opens with All available history selected. The 7-, 30-, and 90-day options remain available.
