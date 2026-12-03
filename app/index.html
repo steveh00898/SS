@@ -2349,7 +2349,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     }
   }
   // Anonymous daily link totals. Tracking is best-effort and never delays opening a resource.
-  const usage = {days:'30',category:'',kind:'all',data:null,error:'',loading:false,sequence:0,showP90:false,rank:'total',series:null};
+  const usage = {days:'all',category:'',kind:'all',data:null,error:'',loading:false,sequence:0,showP90:false,rank:'total',series:null};
   const usageLabels = {product:'Product page',manual:'User manual',assembly:'Assembly guide',spec:'Product Spec',isv:'ISV'};
   const usageColors={product:'#60a5fa',manual:'#4ade80',assembly:'#fbbf24',spec:'#c084fc',isv:'#fb7185'};
   const usagePeriod=days=>days==='all'?'All available history':'Last '+days+' days';

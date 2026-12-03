@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-03: Codex — Default usage to all available history
+
+- Public Usage Analysis opens with All available history selected. The 7-, 30-, and 90-day options remain available.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-03: Codex — Publish Public Usage Analysis updates
 
 - Site version 97 uses commit `b002c8bcb9ddf25dbe83469dec350a3553c3409f` and deployment `appgdep_6b11d328d8c881918af7e35b40802f34`.
