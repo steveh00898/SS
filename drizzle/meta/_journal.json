@@ -85,6 +85,13 @@
       "when": 1796083200000,
       "tag": "0011_direct_assembly_links",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1796342400000,
+      "tag": "0012_public_click_history",
+      "breakpoints": true
     }
   ]
 }

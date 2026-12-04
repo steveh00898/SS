@@ -187,11 +187,66 @@ async function initialize(db){const marker='github-catalog-18d9844';const flag=a
 async function boundedJson(request,max){if(Number(request.headers.get('content-length')||0)>max)throw fail('Payload too large',413);if(!request.headers.get('content-type')?.startsWith('application/json'))throw fail('Use JSON',415);const reader=request.body?.getReader();if(!reader)throw fail('Invalid payload');const chunks=[];let size=0;for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>max){await reader.cancel();throw fail('Payload too large',413)}chunks.push(value)}const bytes=new Uint8Array(size);let offset=0;for(const part of chunks){bytes.set(part,offset);offset+=part.length}try{return JSON.parse(new TextDecoder().decode(bytes))}catch{throw fail('Invalid JSON')}}
 const validPublicId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{16,80}$/.test(id);
 
+
+const usageCapacityBytes=10_000_000_000;
+function usageDay(day){
+ if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))throw fail('Choose a UTC date');
+ const date=new Date(day+'T00:00:00Z');
+ if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==day)throw fail('Choose a UTC date');
+ return day;
+}
+const historyJoin=" LEFT JOIN items i ON i.id=h.item_id ";
+const historyNames="COALESCE(json_extract(i.data,'$.sku'),h.item_id) AS sku,COALESCE(json_extract(i.data,'$.name'),'Removed product') AS name";
+function historyScope(from,to,category,kind){
+ return {where:"h.day BETWEEN ? AND ? AND (?='' OR COALESCE(json_extract(i.data,'$.category'),'Removed products')=?) AND (?='all' OR h.kind=?)",values:[from,to,category,category,kind,kind]};
+}
+async function usageHistoryRoute(request,url,env,role){
+ if(!role.admin)throw fail('Only the admin can manage usage history',403);
+ const db=dbFor(env),params=url.searchParams,today=new Date().toISOString().slice(0,10);
+ if(url.pathname.endsWith('/storage')&&request.method==='GET'){
+  const result=await db.prepare('SELECT COUNT(*) AS records,MIN(day) AS oldest,MAX(day) AS newest FROM public_click_history').all();
+  const usedBytes=result.meta?.size_after;
+  return json({...result.results[0],capacityBytes:usageCapacityBytes,usedBytes:Number.isFinite(usedBytes)&&usedBytes>=0?usedBytes:null});
+ }
+ if(url.pathname.endsWith('/cleanup')){
+  if(request.method==='GET'){
+   const from=usageDay(params.get('from')),to=usageDay(params.get('to'));
+   if(from>to||to>today)throw fail('Choose a valid UTC date range through today');
+   const preview=await db.prepare('SELECT COUNT(*) AS records,COALESCE(MAX(id),0) AS throughId FROM public_click_history WHERE day BETWEEN ? AND ?').bind(from,to).first();
+   return json({from,to,...preview});
+  }
+  if(request.method==='POST'){
+   if(request.headers.get('origin')!==url.origin)throw fail('Invalid request origin',403);
+   const body=await boundedJson(request,512),from=usageDay(body?.from),to=usageDay(body?.to);
+   if(from>to||to>today||body?.confirmed!==true||!Number.isSafeInteger(body.throughId)||body.throughId<1)throw fail('Preview and confirm a valid UTC date range first');
+   const removed=await db.prepare('DELETE FROM public_click_history WHERE day BETWEEN ? AND ? AND id<=?').bind(from,to,body.throughId).run();
+   return json({removed:removed.meta.changes});
+  }
+ }
+ if(url.pathname.endsWith('/history')&&request.method==='GET'){
+  const from=usageDay(params.get('from')),to=usageDay(params.get('to')),category=params.get('category')||'',kind=params.get('kind')||'all',after=Number(params.get('after')||0);
+  if(from>to||to>today||category.length>150||!['all',...resourceKinds].includes(kind)||!Number.isSafeInteger(after)||after<0)throw fail('Invalid click history filter');
+  const {where,values}=historyScope(from,to,category,kind);
+  const {results:events}=await db.prepare('SELECT h.id,h.day,h.kind,h.recorded_at AS at,'+historyNames+' FROM public_click_history h'+historyJoin+'WHERE '+where+' AND h.id>? ORDER BY h.id LIMIT 501').bind(...values,after).all();
+  const rows=events.slice(0,500);
+  return json({rows,next:events.length>500?rows[499].id:null});
+ }
+ if(url.pathname.endsWith('/daily-details')&&request.method==='GET'){
+  const day=usageDay(params.get('day')),category=params.get('category')||'',kind=params.get('kind')||'all';
+  if(day>today||category.length>150||!['all',...resourceKinds].includes(kind))throw fail('Invalid click history filter');
+  const sql="SELECT c.item_id AS itemId,COALESCE(json_extract(i.data,'$.sku'),c.item_id) AS sku,COALESCE(json_extract(i.data,'$.name'),'Removed product') AS name,c.kind,c.click_count AS clicks FROM public_link_clicks c LEFT JOIN items i ON i.id=c.item_id WHERE c.day=? AND (?='' OR COALESCE(json_extract(i.data,'$.category'),'Removed products')=?) AND (?='all' OR c.kind=?) ORDER BY clicks DESC,sku,c.kind";
+  const {results:rows}=await db.prepare(sql).bind(day,category,category,kind,kind).all();
+  return json({day,rows});
+ }
+ throw fail('Unsupported usage history request',405);
+}
+
 export default {async fetch(request,env){const url=new URL(request.url);try{if(url.pathname==='/'&&request.method==='GET')return new Response(APP_HTML,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'"}});
 if(!url.pathname.startsWith('/api/'))return new Response('Not found',{status:404});
 // Public catalog reads; catalog/practice writes require identity. Analytics reads remain admin-only.
 const user=request.headers.get('oai-authenticated-user-id');if(request.method!=='GET'&&!(['/api/public-usage/click','/api/public-usage/events','/api/feedback'].includes(url.pathname)&&request.method==='POST')){if(!user)throw fail('Sign in to edit the catalog',403);const origin=request.headers.get('origin');if(origin&&origin!==url.origin)throw fail('Invalid request origin',403)}
 const email=(request.headers.get('oai-authenticated-user-email')||'').trim().slice(0,320);const role=await roles(env,user,email);
+if(/^\/api\/public-usage\/(storage|cleanup|history|daily-details)$/.test(url.pathname))return await usageHistoryRoute(request,url,env,role);
 // Only this bounded same-origin endpoint accepts anonymous writes. It cannot modify catalog or practice data.
 if(url.pathname==='/api/public-usage/click'&&request.method==='POST'){
  if(request.headers.get('origin')!==url.origin)throw fail('Invalid request origin',403);
@@ -202,8 +257,8 @@ if(url.pathname==='/api/public-usage/click'&&request.method==='POST'){
  const db=dbFor(env),row=await db.prepare('SELECT data FROM items WHERE id = ?').bind(body.itemId).first();if(!row)throw fail('Product not found',404);
  const item=JSON.parse(row.data);
  if(!resourceAvailable(item,body.itemId,body.kind))throw fail('Link unavailable',400);
- const day=new Date().toISOString().slice(0,10);
- await db.prepare('INSERT INTO public_link_clicks (day,item_id,kind,click_count) VALUES (?,?,?,1) ON CONFLICT(day,item_id,kind) DO UPDATE SET click_count = MIN(click_count + 1,100000)').bind(day,body.itemId,body.kind).run();
+ const at=new Date().toISOString(),day=at.slice(0,10);
+ await db.batch([db.prepare('INSERT INTO public_link_clicks (day,item_id,kind,click_count) VALUES (?,?,?,1) ON CONFLICT(day,item_id,kind) DO UPDATE SET click_count = MIN(click_count + 1,100000)').bind(day,body.itemId,body.kind),db.prepare('INSERT INTO public_click_history(day,item_id,kind,recorded_at) VALUES (?,?,?,?)').bind(day,body.itemId,body.kind,at)]);
  return json({counted:true},202);
 }
 if(url.pathname==='/api/public-usage/events'&&request.method==='POST'){
@@ -216,8 +271,12 @@ if(url.pathname==='/api/public-usage/events'&&request.method==='POST'){
    if(typeof e.itemId!=='string'||e.itemId.length>200||!resourceKinds.includes(e.kind)||(e.value!=null&&(!Number.isInteger(e.value)||e.value<0||e.value>1800000)))throw fail('Invalid timed click');
    const row=await db.prepare('SELECT data FROM items WHERE id = ?').bind(e.itemId).first();if(!row){discarded.push(e.eventId);continue;}const item=JSON.parse(row.data);if(!resourceAvailable(item,e.itemId,e.kind)){discarded.push(e.eventId);continue;}
   }else if(e.itemId!=null||e.kind!=null||!Number.isInteger(e.value)||e.value<0||(e.type==='catalog_load'?e.value>180000:e.value!==1))throw fail('Invalid performance event');
-  statements.push(db.prepare('INSERT OR IGNORE INTO public_telemetry_events (event_id,day,type,item_id,kind,value,recorded_at) VALUES (?,?,?,?,?,?,?)').bind(e.eventId,day,e.type,e.itemId||null,e.kind||null,e.value??null,new Date().toISOString()));
-  if(e.type==='link_click')statements.push(db.prepare('INSERT INTO public_link_clicks (day,item_id,kind,click_count) SELECT ?,?,?,1 WHERE changes() = 1 ON CONFLICT(day,item_id,kind) DO UPDATE SET click_count = MIN(click_count + 1,100000)').bind(day,e.itemId,e.kind));
+  const recordedAt=new Date().toISOString();
+  statements.push(db.prepare('INSERT OR IGNORE INTO public_telemetry_events (event_id,day,type,item_id,kind,value,recorded_at) VALUES (?,?,?,?,?,?,?)').bind(e.eventId,day,e.type,e.itemId||null,e.kind||null,e.value??null,recordedAt));
+  if(e.type==='link_click'){
+   statements.push(db.prepare('INSERT INTO public_click_history(day,item_id,kind,recorded_at) SELECT ?,?,?,? WHERE changes() = 1').bind(day,e.itemId,e.kind,recordedAt));
+   statements.push(db.prepare('INSERT INTO public_link_clicks (day,item_id,kind,click_count) SELECT ?,?,?,1 WHERE changes() = 1 ON CONFLICT(day,item_id,kind) DO UPDATE SET click_count = MIN(click_count + 1,100000)').bind(day,e.itemId,e.kind));
+  }
  }
  if(role.admin)return json({accepted:events.map(e=>e.eventId),counted:false});
  statements.push(db.prepare('DELETE FROM public_telemetry_events WHERE day < ?').bind(cutoff));await db.batch(statements);return json({accepted:events.map(e=>e.eventId),discarded},202);
@@ -265,7 +324,7 @@ if(url.pathname==='/api/public-usage'&&request.method==='GET'){
  const from=days==='all'?(await db.prepare('SELECT MIN(day) AS day FROM public_link_clicks WHERE day <= ?').bind(to).first()).day||to:detailFrom;
  const where="FROM public_link_clicks c LEFT JOIN items i ON i.id=c.item_id WHERE c.day >= ? AND c.day <= ? AND (? = '' OR json_extract(i.data,'$.category') = ?)";
  const {results:rows}=await db.prepare("SELECT c.item_id AS itemId,COALESCE(json_extract(i.data,'$.sku'),c.item_id) AS sku,COALESCE(json_extract(i.data,'$.name'),'Removed product') AS name,COALESCE(json_extract(i.data,'$.category'),'Removed products') AS category,c.kind,SUM(c.click_count) AS clicks,MIN(c.day) AS firstDay,MAX(c.day) AS lastDay "+where+' GROUP BY c.item_id,c.kind ORDER BY clicks DESC,c.item_id,c.kind').bind(from,to,category,category).all();
- const {results:recorded}=await db.prepare("SELECT item_id AS itemId,kind,COUNT(recorded_at) AS timed,MIN(recorded_at) AS firstAt,MAX(recorded_at) AS lastAt FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type='link_click' GROUP BY item_id,kind").bind(detailFrom,to).all();
+ const {results:recorded}=await db.prepare("SELECT item_id AS itemId,kind,COUNT(*) AS timed,MIN(recorded_at) AS firstAt,MAX(recorded_at) AS lastAt FROM public_click_history WHERE day >= ? AND day <= ? GROUP BY item_id,kind").bind(from,to).all();
  const recordedByItem=new Map(recorded.map(row=>[row.itemId+':'+row.kind,row]));
  for(const row of rows){const times=recordedByItem.get(row.itemId+':'+row.kind);if(times&&Number(times.timed)===Number(row.clicks)){row.firstAt=times.firstAt;row.lastAt=times.lastAt;}}
  const {results:daily}=await db.prepare('SELECT c.day,c.kind,SUM(c.click_count) AS clicks '+where+' GROUP BY c.day,c.kind ORDER BY c.day DESC,c.kind').bind(from,to,category,category).all();

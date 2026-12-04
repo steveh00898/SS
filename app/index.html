@@ -509,7 +509,14 @@ html:has(body[data-view="usage"]){scroll-padding-top:calc(var(--usage-header-hei
 /* Usage numbers are centered independently of their labels and descriptive text. */
 #usageView .usage-card strong{text-align:center}
 #usageView .usage-products td:nth-child(n+3){text-align:center}
-#usageView .usage-daily td:nth-child(2){text-align:center}
+#usageView .usage-daily :is(th,td):nth-child(2){text-align:center}
+.usage-storage-actions,.usage-history-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.usage-storage-actions meter{width:min(360px,100%);height:20px}
+.usage-storage-warning{color:var(--fg);border-left:3px solid #fbbf24;padding-left:10px}
+.usage-cleanup-dates{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.usage-cleanup-dates input{display:block;margin-top:6px;color-scheme:light dark}
+.usage-history-table{margin:12px 0}
+.usage-history-table th:last-child,.usage-history-table td:last-child{text-align:right}
 .catalog-source{margin:0 0 6px}.catalog-source .compact-picker{margin:0}.off-sunny-note{display:block;margin-top:6px;color:var(--muted);font-size:11px;font-weight:400;line-height:1.4;background:none;border:0}
 .product-spec-link{border:0;padding:0;background:none;color:var(--fg);font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}.product-spec-link:hover{color:var(--accent)}.product-spec-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.product-spec-dialog{width:min(820px,calc(100vw - 32px));max-height:88vh;max-height:88dvh;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);box-shadow:0 24px 80px #0006}.product-spec-dialog[open]{display:flex;flex-direction:column}.product-spec-dialog::backdrop{background:#0008}.product-spec-dialog>header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:20px;border-bottom:1px solid var(--line);flex-shrink:0}.product-spec-dialog h2{margin:0;font-size:20px}.product-spec-dialog header p{margin:6px 0 0;color:var(--muted);font-size:14px}.product-spec-body{padding:0 20px 20px;overflow:auto;overscroll-behavior:contain}.spec-section h3{font-size:16px;margin:22px 0 10px}.spec-detail-table{width:100%;min-width:0!important;border-collapse:collapse;table-layout:fixed}.spec-detail-table th,.spec-detail-table td{position:static!important;white-space:normal!important;overflow-wrap:anywhere;text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line);font:inherit;font-size:14px;background:transparent!important}.spec-detail-table th{width:39%;font-weight:600}.spec-detail-table td{color:var(--fg)}.spec-detail-table td.spec-unavailable{color:var(--muted);opacity:.7;font-size:12.5px}.spec-section p,.spec-section li{font-size:13px;overflow-wrap:anywhere}.spec-section li{margin:8px 0}@media(max-width:720px){.product-spec-dialog{width:calc(100vw - 20px);max-height:90dvh}.product-spec-dialog>header{padding:14px;gap:8px}.product-spec-dialog h2{font-size:18px}.product-spec-dialog header .btn{flex-shrink:0;font-size:12px;padding:6px}.product-spec-body{padding:0 12px 14px}.spec-detail-table,.spec-detail-table tbody{display:table!important}.spec-detail-table tbody{display:table-row-group!important}.spec-detail-table tr{display:table-row!important}.spec-detail-table th,.spec-detail-table td{display:table-cell!important;font-size:13px;padding:9px 5px}.spec-detail-table td::before{content:none!important}}
 :root{--difference-bg:#fff3a6;--difference-fg:#332b00}:root[data-theme="dark"]{--difference-bg:#5b4d00;--difference-fg:#fff6bd}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--difference-bg:#5b4d00;--difference-fg:#fff6bd}}
@@ -2349,7 +2356,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     }
   }
   // Anonymous daily link totals. Tracking is best-effort and never delays opening a resource.
-  const usage = {days:'all',category:'',kind:'all',data:null,error:'',loading:false,sequence:0,showP90:false,rank:'total',series:null};
+  const usage = {days:'all',category:'',kind:'all',data:null,error:'',loading:false,sequence:0,showP90:false,rank:'total',series:null,storage:null,storageLoading:false};
   const usageLabels = {product:'Product page',manual:'User manual',assembly:'Assembly guide',spec:'Product Spec',isv:'ISV'};
   const usageColors={product:'#60a5fa',manual:'#4ade80',assembly:'#fbbf24',spec:'#c084fc',isv:'#fb7185'};
   const usagePeriod=days=>days==='all'?'All available history':'Last '+days+' days';
@@ -2414,8 +2421,125 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     showUsagePopup(category?category+' — Product usage':'All product clicks','<p class="pv-help">'+usagePeriod(usage.days)+' · '+esc(kind==='all'?'All resources':usageLabels[kind])+'. Older activity has dates only. New activity shows received times.</p><label>Sort products<select data-usage-product-sort><option value="most">Most clicks first</option><option value="least">Fewest clicks first</option><option value="latest">Latest activity first</option><option value="oldest">Oldest activity first</option></select></label><div id="usageProductList">'+usageProductDetails()+'</div>',trigger);
   }
   usagePopup.addEventListener('change',e=>{if(e.target.matches('[data-usage-product-sort]'))$('#usageProductList').innerHTML=usageProductDetails(e.target.value);});
+
+  const usageBytes=new Intl.NumberFormat(undefined,{maximumFractionDigits:2});
+  const storageText=bytes=>bytes>=1e9?usageBytes.format(bytes/1e9)+' GB':usageBytes.format(bytes/1e6)+' MB';
+  function usageStorageHtml(){
+    const info=usage.storage;
+    const known=info?.usedBytes!=null&&info.capacityBytes>0;
+    const percent=known?Math.min(100,100*info.usedBytes/info.capacityBytes):null;
+    const warning=percent>=95?'<p role="alert" class="usage-storage-warning">'+(percent>=100?'Storage limit reached. New click records may not be saved.':'Storage is at least 95% full. Export and clear old click records to make room.')+'</p>':'';
+    const figure=known?'<meter min="0" max="100" low="95" high="99" optimum="0" value="'+percent+'" aria-label="Database capacity used"></meter><span>'+storageText(info.usedBytes)+' used of '+storageText(info.capacityBytes)+' · '+storageText(Math.max(0,info.capacityBytes-info.usedBytes))+' available ('+usageBytes.format(100-percent)+'%)</span>':'<span>'+(!info&&usage.storageLoading?'Checking database size…':'Database usage is unavailable.')+'</span>';
+    const records=info?.records?'<p class="pv-help">'+Number(info.records).toLocaleString()+' timestamped clicks · '+esc(info.oldest)+' to '+esc(info.newest)+' UTC</p>':'';
+    return '<section id="usageStorage" class="pv-panel"><h2>Usage storage</h2><div class="usage-storage-actions">'+figure+'<button class="btn" type="button" data-usage-cleanup>Clean up</button><button class="btn" type="button" data-usage-export>Download Excel</button></div>'+warning+records+'</section>';
+  }
+  async function loadUsageStorage(){
+    if(usage.storageLoading)return;
+    usage.storageLoading=true;
+    try{usage.storage=await api('/api/public-usage/storage');}
+    catch{usage.storage=null;}
+    finally{
+      usage.storageLoading=false;
+      const panel=$('#usageStorage');
+      if(panel&&!usagePopup.open)panel.outerHTML=usageStorageHtml();
+    }
+  }
+  function historyFilter(){
+    return new URLSearchParams({category:usage.category,kind:usage.kind});
+  }
+  async function timestampRows(from,to,filters){
+    const rows=[];
+    const params=new URLSearchParams(filters);
+    params.set('from',from);params.set('to',to);
+    let cursor;
+    do{
+      if(cursor)params.set('after',cursor);
+      const page=await api('/api/public-usage/history?'+params);
+      rows.push(...page.rows);cursor=page.next;
+    }while(cursor);
+    return rows.sort((a,b)=>b.at.localeCompare(a.at)||b.id-a.id);
+  }
+  const clickTime=at=>at.slice(11,19);
+  function historyTable(headers,rows){
+    return '<div class="pscroll usage-history-table"><table class="ptable"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(String(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  }
+  async function showDailyHistory(button){
+    const day=button.dataset.usageDay,filters=historyFilter();
+    showUsagePopup(day+' (UTC) · '+button.textContent+' clicks','<p role="status">Loading click details…</p>',button);
+    const visible=()=>usagePopup.open&&usagePopupTrigger===button;
+    try{
+      const [{rows},events]=await Promise.all([
+        api('/api/public-usage/daily-details?'+new URLSearchParams({...Object.fromEntries(filters),day})),
+        timestampRows(day,day,filters)
+      ]);
+      if(!visible())return;
+      const totals=Object.entries(usageLabels).map(([kind,label])=>[kind,label,rows.filter(row=>row.kind===kind).reduce((n,r)=>n+Number(r.clicks),0)]).filter(entry=>entry[2]);
+      const max=totals.reduce((n,entry)=>Math.max(n,entry[2]),1);
+      const chart='<div class="usage-ranking" role="group" aria-label="Clicks by resource type">'+totals.map(([kind,label,count])=>'<div class="usage-rank-row"><span>'+esc(label)+'</span><span class="usage-rank-track" aria-hidden="true"><span class="usage-rank-fill" style="background:'+usageColors[kind]+';width:'+(count/max*100)+'%"></span></span><strong>'+count+'</strong></div>').join('')+'</div>';
+      const unknown=Math.max(0,rows.reduce((n,r)=>n+Number(r.clicks),0)-events.length);
+      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>SKU breakdown</h3>'+historyTable(['SKU','Product','Resource','Clicks'],rows.map(r=>[r.sku,r.name,usageLabels[r.kind],r.clicks]))+'<h3>Individual clicks</h3>'+(events.length?historyTable(['Time (UTC)','SKU','Product','Resource'],events.map(r=>[clickTime(r.at),r.sku,r.name,usageLabels[r.kind]])):'<p>No individual timestamps are available.</p>')+(unknown?'<p class="pv-help">'+unknown+' clicks have daily counts only.</p>':'');
+    }catch(error){if(visible())$('#usagePopupBody').textContent=error.message||'Click details could not load.';}
+  }
+  async function exportUsageHistory(trigger){
+    if(!usage.data||trigger.disabled)return;
+    const {from,to,rows,daily}=usage.data,filters=historyFilter(),kind=filters.get('kind');
+    trigger.disabled=true;
+    try{
+      const records=await timestampRows(from,to,filters);
+      const breakdown=rows.filter(r=>kind==='all'||r.kind===kind);
+      const clicks=[['Date (UTC)','Time (UTC)','SKU','Product','Resource'],...records.map(r=>[r.day,clickTime(r.at),r.sku,r.name,usageLabels[r.kind]])];
+      const sheets=[
+        {name:'Daily totals',rows:[['Date (UTC)','Resource','Clicks'],...daily.filter(r=>kind==='all'||r.kind===kind).map(r=>[r.day,usageLabels[r.kind],Number(r.clicks)])]},
+        {name:'SKU breakdown',rows:[['SKU','Product','Category','Resource','Clicks'],...breakdown.map(r=>[r.sku,r.name,r.category,usageLabels[r.kind],Number(r.clicks)])]},
+        {name:'Individual clicks',rows:clicks}
+      ];
+      const data=specWorkbook(sheets);
+      if(state.downloads)await state.downloads.save({filename:'sunny-usage-'+from+'-to-'+to+'.xlsx',data});
+      else{const file=URL.createObjectURL(data),link=document.createElement('a');link.href=file;link.download='sunny-usage-'+from+'-to-'+to+'.xlsx';link.click();setTimeout(()=>URL.revokeObjectURL(file),1000);}
+    }catch(error){if(error?.code!=='declined')toast(error.message||'Could not export usage history.');}
+    finally{trigger.disabled=false;}
+  }
+  function showUsageCleanup(trigger){
+    const today=new Date().toISOString().slice(0,10),oldest=usage.storage?.oldest||today;
+    showUsagePopup('Clean up click history','<p>Choose the UTC dates to remove individual click timestamps. Daily totals and SKU counts stay available.</p><form id="usageCleanupForm"><div class="usage-cleanup-dates"><label>From (UTC)<input required type="date" name="from" max="'+today+'" value="'+esc(oldest)+'"></label><label>Through (UTC)<input required type="date" name="to" max="'+today+'" value="'+esc(oldest)+'"></label></div><button class="btn" type="submit">Preview cleanup</button><div data-cleanup-result aria-live="polite"></div></form>',trigger);
+    const form=$('#usageCleanupForm'),status=form.querySelector('[data-cleanup-result]');
+    form.addEventListener('input',()=>{status.replaceChildren();});
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const dates=Object.fromEntries(new FormData(form)),submit=form.querySelector('[type=submit]');
+      status.textContent='Checking selected dates…';submit.disabled=true;
+      try{
+        const preview=await api('/api/public-usage/cleanup?'+new URLSearchParams(dates));
+        if(!form.isConnected)return;
+        if(Object.entries(dates).some(([name,value])=>form.elements.namedItem(name).value!==value))return;
+        status.innerHTML=preview.records?'<p>Remove '+Number(preview.records).toLocaleString()+' timestamped clicks from '+esc(preview.from)+' through '+esc(preview.to)+' UTC?</p><button type="button" class="btn primary" data-confirm-cleanup>Confirm removal</button> <button type="button" class="btn" data-cancel-cleanup>Cancel</button>':'<p>No individual records in this range.</p>';
+        status.querySelector('[data-cancel-cleanup]')?.addEventListener('click',()=>{status.textContent='Cleanup cancelled.';submit.focus();});
+        status.querySelector('[data-confirm-cleanup]')?.addEventListener('click',async e=>{
+          const confirm=e.currentTarget;confirm.disabled=true;
+          status.querySelector('[data-cancel-cleanup]').disabled=true;
+          form.elements.namedItem('from').disabled=form.elements.namedItem('to').disabled=submit.disabled=true;
+          try{
+            const result=await api('/api/public-usage/cleanup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...preview,confirmed:true})});
+            status.textContent=Number(result.removed).toLocaleString()+' timestamped clicks removed.';
+            usage.storage=null;await loadUsageStorage();
+          }catch(error){status.textContent=error.message||'Could not remove records. Preview again to retry.';}
+          finally{form.elements.namedItem('from').disabled=form.elements.namedItem('to').disabled=submit.disabled=false;}
+        });
+      }catch(error){status.textContent=error.message||'Could not preview the selected dates.';}
+      finally{submit.disabled=false;}
+    });
+  }
+  usagePopup.addEventListener('close',()=>{
+    if(!usagePopupTrigger?.matches('[data-usage-cleanup]'))return;
+    const panel=$('#usageStorage');
+    if(panel){panel.outerHTML=usageStorageHtml();$('#usageStorage [data-usage-cleanup]')?.focus({preventScroll:true});}
+  });
   $('#usageView').addEventListener('click',async e=>{
     if(!pr.admin)return;
+    const daily=e.target.closest('[data-usage-day]'),cleanup=e.target.closest('[data-usage-cleanup]'),download=e.target.closest('[data-usage-export]');
+    if(daily){showDailyHistory(daily);return;}
+    if(cleanup){showUsageCleanup(cleanup);return;}
+    if(download){exportUsageHistory(download);return;}
     const category=e.target.closest('[data-usage-category]'),all=e.target.closest('[data-usage-all]');
     if(category||all){
       const trigger=category||all,kind=category?.dataset.usageMetric||(usage.rank==='total'||usage.rank==='category'?usage.kind:usage.rank);
@@ -2446,7 +2570,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     }
   }
   function usageHtml(){
-    if(!usage.data&&!usage.loading&&!usage.error)loadUsage();
+    if(!usage.data&&!usage.loading&&!usage.error){loadUsage();loadUsageStorage();}
     const resourceOptions={all:'All resources',...usageLabels};
     const options=Object.entries(resourceOptions).map(([key,label])=>'<button type="button" data-usage-kind="'+key+'"'+(usage.kind===key?' class="chosen"':'')+'>'+usageSwatch(key)+label+'</button>').join('');
     const periods=['7','30','90','all'].map(days=>'<option value="'+days+'" '+(usage.days===days?'selected':'')+'>'+usagePeriod(days)+'</option>').join('');
@@ -2459,9 +2583,9 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     for(const r of usage.data.daily)if(usage.kind==='all'||usage.kind===r.kind)days.set(r.day,(days.get(r.day)||0)+Number(r.clicks));
     const total=Object.values(totals).reduce((a,b)=>a+b,0),cards=[['Total clicks',total],...Object.entries(usageLabels).map(([k,label])=>[label,totals[k]])].map(([label,n])=>'<div class="usage-card"><span>'+label+'</span><strong>'+n.toLocaleString()+'</strong></div>').join('');
     const insights=usageInsights();
-    if(!total)return controls+note+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="state"><h2>No link clicks in this selection</h2><p>Try another period or category.</p></div>';
+    if(!total)return controls+note+usageStorageHtml()+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="state"><h2>No link clicks in this selection</h2><p>Try another period or category.</p></div>';
     const max=Math.max(...days.values(),1);
-    return controls+note+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="pv-panel"><h2>Daily clicks (UTC)</h2><div class="pscroll"><table class="ptable usage-daily"><thead><tr><th>Date</th><th>Clicks</th><th>Activity</th></tr></thead><tbody>'+[...days].sort((a,b)=>b[0].localeCompare(a[0])).map(([day,n])=>'<tr><td>'+esc(day)+'</td><td>'+n+'</td><td><span class="usage-bar" style="width:'+Math.round(n/max*100)+'%" aria-hidden="true"></span></td></tr>').join('')+'</tbody></table></div></div>';
+    return controls+note+usageStorageHtml()+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="pv-panel"><h2>Daily clicks (UTC)</h2><div class="pscroll"><table class="ptable usage-daily"><thead><tr><th>Date</th><th>Clicks</th><th>Activity</th></tr></thead><tbody>'+[...days].sort((a,b)=>b[0].localeCompare(a[0])).map(([day,n])=>'<tr><td>'+esc(day)+'</td><td><button class="usage-category-link" type="button" data-usage-day="'+esc(day)+'" aria-label="'+n+' clicks on '+esc(day)+' UTC">'+n+'</button></td><td><span class="usage-bar" style="width:'+Math.round(n/max*100)+'%" aria-hidden="true"></span></td></tr>').join('')+'</tbody></table></div></div>';
   }
   function reloadUsage(){
     usage.sequence++;usage.loading=false;usage.error='';loadUsage();
@@ -2476,7 +2600,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
       const picker=kind.closest('details');picker.open=false;picker.querySelector('summary').focus();
       if(usage.kind!==kind.dataset.usageKind){usage.kind=kind.dataset.usageKind;usage.series=null;reloadUsage();}
     }
-    if(e.target.closest('[data-usage-refresh]'))reloadUsage();
+    if(e.target.closest('[data-usage-refresh]')){reloadUsage();loadUsageStorage();}
     const series=e.target.closest('[data-usage-series]');
     if(series){
       const selection=series.dataset.usageSeries;

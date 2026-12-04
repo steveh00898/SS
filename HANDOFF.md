@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-03: Codex — Add usage history and storage cleanup
+
+- Centered the Clicks header and made each daily total open a resource chart, SKU breakdown and individual click times in UTC. Added an Excel export for the current filters.
+- Added a separate retained timestamp history and backfilled available timestamps. Added a capacity meter and a 95% warning, with an admin-only UTC calendar cleanup preview and confirmation. Cleanup keeps daily click totals.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-03: Codex — Publish the default usage period
 
 - Site version 98 uses commit `1ffe425ea4192e2f248084fd7b1baea8343db95c` and deployment `appgdep_6b11f71db0548191bace86f886ea4c6a`.
