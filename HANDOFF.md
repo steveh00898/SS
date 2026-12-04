@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-03: Codex — Publish usage storage and click history
+
+- Site version 99 uses commit `495016777bf58a8f030c4f622872ffba813a656c` and deployment `appgdep_6b12192c498481918313c8026e7f5477`.
+- All 49 regression suites passed. Verified the public build, admin endpoint protection and migrated history table on the live Site. Tested the 95% warning, cancellation, deletion, drill-down and Excel download with a local admin fixture. No live records were deleted.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-03: Codex — Add usage history and storage cleanup
 
 - Centered the Clicks header and made each daily total open a resource chart, SKU breakdown and individual click times in UTC. Added an Excel export for the current filters.
