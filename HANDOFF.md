@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-07: Codex — Publish combined click breakdown
+
+- Site version 101 uses commit `927a72bc6ef227dd5a0fa065b035121d9ac9361d` and deployment `appgdep_6b171c07393881919787dfcc6315ef00`.
+- All 49 regression suites passed. The admin browser test verified one table alongside the resource chart, with UTC times and the missing-timestamp fallback. Verified the published build.
+
 ## 2026-12-07: Codex — Combine daily click details
 
 - Daily usage now groups clicks and recorded UTC times in one Clicks breakdown table, with one row per product and resource. The existing resource chart stays above the table.
