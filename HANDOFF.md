@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-07: Codex — Combine daily click details
+
+- Daily usage now groups clicks and recorded UTC times in one Clicks breakdown table, with one row per product and resource. The existing resource chart stays above the table.
+
 ## 2026-12-07: Codex — Publish vibration plate product links
 
 - Site version 100 uses commit `9fce6eeaa8a6f1aadb8a9fa678689c275cfe994f` and deployment `appgdep_6b16e51a7bb48191b465bd2f193477da`.

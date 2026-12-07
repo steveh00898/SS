@@ -2477,7 +2477,17 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
       const max=totals.reduce((n,entry)=>Math.max(n,entry[2]),1);
       const chart='<div class="usage-ranking" role="group" aria-label="Clicks by resource type">'+totals.map(([kind,label,count])=>'<div class="usage-rank-row"><span>'+esc(label)+'</span><span class="usage-rank-track" aria-hidden="true"><span class="usage-rank-fill" style="background:'+usageColors[kind]+';width:'+(count/max*100)+'%"></span></span><strong>'+count+'</strong></div>').join('')+'</div>';
       const unknown=Math.max(0,rows.reduce((n,r)=>n+Number(r.clicks),0)-events.length);
-      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>SKU breakdown</h3>'+historyTable(['SKU','Product','Resource','Clicks'],rows.map(r=>[r.sku,r.name,usageLabels[r.kind],r.clicks]))+'<h3>Individual clicks</h3>'+(events.length?historyTable(['Time (UTC)','SKU','Product','Resource'],events.map(r=>[clickTime(r.at),r.sku,r.name,usageLabels[r.kind]])):'<p>No individual timestamps are available.</p>')+(unknown?'<p class="pv-help">'+unknown+' clicks have daily counts only.</p>':'');
+      const timesByResource=new Map();
+      for(const event of events){
+        const key=event.itemId+':'+event.kind;
+        if(!timesByResource.has(key))timesByResource.set(key,[]);
+        timesByResource.get(key).push(clickTime(event.at));
+      }
+      const breakdown=rows.map(row=>{
+        const times=timesByResource.get(row.itemId+':'+row.kind)||[];
+        return [row.sku,row.name,usageLabels[row.kind],row.clicks,times.join(', ')||'Unavailable'];
+      });
+      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>Clicks breakdown</h3>'+historyTable(['SKU','Product','Resource','Clicks','Time (UTC)'],breakdown)+(unknown?'<p class="pv-help">'+unknown+' clicks have daily counts only.</p>':'');
     }catch(error){if(visible())$('#usagePopupBody').textContent=error.message||'Click details could not load.';}
   }
   async function exportUsageHistory(trigger){

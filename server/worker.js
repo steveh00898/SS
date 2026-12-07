@@ -227,7 +227,7 @@ async function usageHistoryRoute(request,url,env,role){
   const from=usageDay(params.get('from')),to=usageDay(params.get('to')),category=params.get('category')||'',kind=params.get('kind')||'all',after=Number(params.get('after')||0);
   if(from>to||to>today||category.length>150||!['all',...resourceKinds].includes(kind)||!Number.isSafeInteger(after)||after<0)throw fail('Invalid click history filter');
   const {where,values}=historyScope(from,to,category,kind);
-  const {results:events}=await db.prepare('SELECT h.id,h.day,h.kind,h.recorded_at AS at,'+historyNames+' FROM public_click_history h'+historyJoin+'WHERE '+where+' AND h.id>? ORDER BY h.id LIMIT 501').bind(...values,after).all();
+  const {results:events}=await db.prepare('SELECT h.id,h.item_id AS itemId,h.day,h.kind,h.recorded_at AS at,'+historyNames+' FROM public_click_history h'+historyJoin+'WHERE '+where+' AND h.id>? ORDER BY h.id LIMIT 501').bind(...values,after).all();
   const rows=events.slice(0,500);
   return json({rows,next:events.length>500?rows[499].id:null});
  }
