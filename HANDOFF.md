@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-07: Codex — Link two Sunny vibration plate pages
+
+- Added official store links for existing SF-VP826016 and SF-VP826018 records. The guarded migration fills blank links for those exact records.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-03: Codex — Publish usage storage and click history
 
 - Site version 99 uses commit `495016777bf58a8f030c4f622872ffba813a656c` and deployment `appgdep_6b12192c498481918313c8026e7f5477`.
