@@ -99,6 +99,13 @@
       "when": 1796601600000,
       "tag": "0013_vibration_plate_product_links",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1796688000000,
+      "tag": "0014_spec_usage",
+      "breakpoints": true
     }
   ]
 }

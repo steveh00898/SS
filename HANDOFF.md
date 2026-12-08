@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-08: Codex — Add Spec Usage Analysis
+
+- Renamed the existing dashboard to Catalog Usage Analysis and added Spec Usage Analysis to the admin section picker. Both dashboards share the period and category settings.
+- Added a daily chart and keyword breakdown for typed field searches, suggestion selections, applied filters, and zero-result filters. Spec Search analytics redact email addresses and phone-like strings before delivery and apply an additional server-side check. Admin actions are excluded.
+- The Spec Search dashboard starts collecting on deployment and uses a 90-day window.
+- The section picker wraps longer analytics labels to fit narrow screens.
+
 ## 2026-12-07: Codex — Publish combined click breakdown
 
 - Site version 101 uses commit `927a72bc6ef227dd5a0fa065b035121d9ac9361d` and deployment `appgdep_6b171c07393881919787dfcc6315ef00`.

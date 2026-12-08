@@ -241,11 +241,32 @@ async function usageHistoryRoute(request,url,env,role){
  throw fail('Unsupported usage history request',405);
 }
 
+
+function cleanSpecKeyword(text){
+ return text.replace(/[\w.+%-]+@[\w.-]+\.[a-z]{2,}/gi,'[redacted]').replace(/(?:\+?\d[\s().-]*){7,}/g,'[redacted]').trim();
+}
+const specActions=['selected','no_suggestions','not_selected','applied'];
+function specUsageWrite(db,day,event){
+ const spec=event.spec;
+ if(!spec||!specActions.includes(spec.action)||!['product','isv'].includes(spec.source)||
+    !['category','keyword','field'].every(key=>typeof spec[key]==='string'&&spec[key].length<=120)||
+    (spec.action==='applied'&&(!Number.isInteger(spec.resultCount)||spec.resultCount<0||spec.resultCount>100000)))throw fail('Invalid Spec Search event');
+ return db.prepare('INSERT OR IGNORE INTO public_spec_usage VALUES (?,?,?,?,?,?,?,?)').bind(event.eventId,day,spec.action,spec.category,spec.source,cleanSpecKeyword(spec.keyword),spec.field,spec.action==='applied'?spec.resultCount:null);
+}
+async function readSpecUsage(env,params){
+ const day=new Date().toISOString().slice(0,10),period=params.get('days')||'all',category=params.get('category')||'',source=params.get('source')||'all';
+ if(!['7','30','90','all'].includes(period)||!['all','product','isv'].includes(source)||category.length>120)throw fail('Invalid Spec Search usage filter');
+ const from=new Date(Date.now()-((period==='all'?90:Number(period))-1)*86400000).toISOString().slice(0,10);
+ const {results}=await dbFor(env).prepare("SELECT day,action,category,source,keyword,field,result_count AS resultCount,COUNT(*) AS total FROM public_spec_usage WHERE day BETWEEN ? AND ? AND (?='' OR category=?) AND (?='all' OR source=?) GROUP BY day,action,category,source,keyword,field,result_count ORDER BY day DESC").bind(from,day,category,category,source,source).all();
+ return json({from,to:day,rows:results});
+}
+
 export default {async fetch(request,env){const url=new URL(request.url);try{if(url.pathname==='/'&&request.method==='GET')return new Response(APP_HTML,{headers:{'Content-Type':'text/html;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'"}});
 if(!url.pathname.startsWith('/api/'))return new Response('Not found',{status:404});
 // Public catalog reads; catalog/practice writes require identity. Analytics reads remain admin-only.
 const user=request.headers.get('oai-authenticated-user-id');if(request.method!=='GET'&&!(['/api/public-usage/click','/api/public-usage/events','/api/feedback'].includes(url.pathname)&&request.method==='POST')){if(!user)throw fail('Sign in to edit the catalog',403);const origin=request.headers.get('origin');if(origin&&origin!==url.origin)throw fail('Invalid request origin',403)}
 const email=(request.headers.get('oai-authenticated-user-email')||'').trim().slice(0,320);const role=await roles(env,user,email);
+if(url.pathname==='/api/public-usage/spec'&&request.method==='GET'){if(!role.admin)throw fail('Only the admin can view Spec Search usage',403);return await readSpecUsage(env,url.searchParams);}
 if(/^\/api\/public-usage\/(storage|cleanup|history|daily-details)$/.test(url.pathname))return await usageHistoryRoute(request,url,env,role);
 // Only this bounded same-origin endpoint accepts anonymous writes. It cannot modify catalog or practice data.
 if(url.pathname==='/api/public-usage/click'&&request.method==='POST'){
@@ -266,6 +287,10 @@ if(url.pathname==='/api/public-usage/events'&&request.method==='POST'){
  const body=await boundedJson(request,16000),events=body?.events;if(!Array.isArray(events)||events.length<1||events.length>20||Object.keys(body).some(k=>k!=='events'))throw fail('Invalid events');
  const db=dbFor(env),day=new Date().toISOString().slice(0,10),cutoff=new Date(Date.now()-89*86400000).toISOString().slice(0,10),statements=[],discarded=[];
  for(const e of events){
+  if(e?.type==='spec_usage'){
+   if(!validPublicId(e.eventId)||Object.keys(e).some(k=>!['eventId','type','spec'].includes(k)))throw fail('Invalid Spec Search event');
+   statements.push(specUsageWrite(db,day,e));continue;
+  }
   if(!e||!validPublicId(e.eventId)||!['link_click','compare','catalog_load','load_error','app_error','delivery_failure'].includes(e.type)||Object.keys(e).some(k=>!['eventId','type','itemId','kind','value'].includes(k)))throw fail('Invalid event');
   if(e.type==='link_click'){
    if(typeof e.itemId!=='string'||e.itemId.length>200||!resourceKinds.includes(e.kind)||(e.value!=null&&(!Number.isInteger(e.value)||e.value<0||e.value>1800000)))throw fail('Invalid timed click');
@@ -279,7 +304,7 @@ if(url.pathname==='/api/public-usage/events'&&request.method==='POST'){
   }
  }
  if(role.admin)return json({accepted:events.map(e=>e.eventId),counted:false});
- statements.push(db.prepare('DELETE FROM public_telemetry_events WHERE day < ?').bind(cutoff));await db.batch(statements);return json({accepted:events.map(e=>e.eventId),discarded},202);
+ statements.push(db.prepare('DELETE FROM public_telemetry_events WHERE day < ?').bind(cutoff),db.prepare('DELETE FROM public_spec_usage WHERE day < ?').bind(cutoff));await db.batch(statements);return json({accepted:events.map(e=>e.eventId),discarded},202);
 }
 const screenshotRoute=url.pathname.match(/^\/api\/public-usage\/feedback\/([a-zA-Z0-9_-]+)\/screenshot$/);
 if(screenshotRoute&&request.method==='GET'){

@@ -436,7 +436,7 @@ body.spec-view table.ptable{min-width:0}
 .usage-kind-options button:hover,.usage-kind-options button:focus-visible,.usage-kind-options .chosen{background:var(--surface-2)}
 .usage-swatch{display:inline-block;width:10px;height:10px;flex:0 0 10px;border-radius:2px}
 .usage-click-legend{position:relative;z-index:1;flex-wrap:nowrap;gap:8px;height:32px}
-html:has(body[data-view="usage"]){scroll-padding-top:calc(var(--usage-header-height,0px) + 126px)}
+html:has(body:is([data-view="usage"],[data-view="spec-usage"])){scroll-padding-top:calc(var(--usage-header-height,0px) + 126px)}
 .usage-series-list{display:flex;gap:12px;align-items:center;min-width:0;overflow-x:auto;scrollbar-width:thin}
 .usage-click-legend button{display:inline-flex;align-items:center;gap:5px;background:none;border:0;border-radius:3px;padding:3px;color:var(--fg);font:inherit;white-space:nowrap;cursor:pointer}
 .usage-click-legend:has(.usage-series-list button[aria-pressed="true"]) .usage-series-list button[aria-pressed="false"]{opacity:.65}
@@ -450,7 +450,7 @@ html:has(body[data-view="usage"]){scroll-padding-top:calc(var(--usage-header-hei
 .picker-trigger{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:44px;padding:10px 14px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:600;cursor:pointer}
 .compact-picker>.views,.compact-picker>.actions{display:none!important;position:absolute;left:100%;top:0;min-width:190px;margin:0!important;padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px #0002;flex-direction:column;gap:4px;z-index:30}
 .compact-picker.open>.views,.compact-picker.open>.actions{display:flex!important}
-.compact-picker .views button,.compact-picker .actions button{width:100%;text-align:left;min-height:40px;white-space:nowrap}
+.compact-picker .views button,.compact-picker .actions button{width:100%;text-align:left;min-height:40px;white-space:normal;overflow-wrap:anywhere}
 .side{overflow:visible;z-index:25;position:relative}.side .hero{clip-path:none;box-shadow:none}.pane{position:relative;z-index:0}
 .mobile-expand{display:none}
 @media(min-width:1100px){.side{position:sticky}}
@@ -623,7 +623,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
         </nav>
       </div>
     </div>
-    <div class="compact-picker" id="sectionPicker"><button type="button" class="picker-trigger" aria-expanded="false" aria-controls="views" aria-current="true" id="sectionTrigger">Catalog <span aria-hidden="true">›</span></button><nav class="views" id="views" aria-label="Sections"><button type="button" data-view="catalog" aria-pressed="true">Catalog</button><button type="button" data-view="practice" aria-pressed="false">Model Practice</button><button type="button" data-view="progress" aria-pressed="false">Progress</button><button type="button" data-view="accounts" aria-pressed="false" hidden>Accounts</button><button type="button" data-view="usage" aria-pressed="false" hidden>Public Usage Analysis</button></nav></div>
+    <div class="compact-picker" id="sectionPicker"><button type="button" class="picker-trigger" aria-expanded="false" aria-controls="views" aria-current="true" id="sectionTrigger">Catalog <span aria-hidden="true">›</span></button><nav class="views" id="views" aria-label="Sections"><button type="button" data-view="catalog" aria-pressed="true">Catalog</button><button type="button" data-view="practice" aria-pressed="false">Model Practice</button><button type="button" data-view="progress" aria-pressed="false">Progress</button><button type="button" data-view="accounts" aria-pressed="false" hidden>Accounts</button><button type="button" data-view="usage" aria-pressed="false" hidden>Catalog Usage Analysis</button><button type="button" data-view="spec-usage" aria-pressed="false" hidden>Spec Usage Analysis</button></nav></div>
     <button class="picker-trigger" id="specSearchToggle" type="button" aria-pressed="false">Spec Search</button>
     <div class="head">
     <div>
@@ -1950,15 +1950,35 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     ss.field=null;ss.draft=null;
     $('#specFieldPanel').hidden=true;
   }
+  let pendingSpecQuery=false,selectedSpecKeyword='';
+  function specKeyword(value){
+    return value.replace(/[\w.+%-]+@[\w.-]+\.[a-z]{2,}/gi,'[redacted]').replace(/(?:\+?\d[\s().-]*){7,}/g,'[redacted]').trim().slice(0,120);
+  }
+  function trackSpec(action,keyword,field='',resultCount=null,source=ss.source){
+    if(!pr.loaded||pr.admin||pr.source!=='private-site')return;
+    queueTelemetry({type:'spec_usage',spec:{action,keyword,field:field.slice(0,120),source,category:ss.category||'',resultCount}});
+  }
+  function finishSpecQuery(){
+    if(!pendingSpecQuery)return;
+    pendingSpecQuery=false;
+    const keyword=specKeyword(specInput.value);
+    if(keyword)trackSpec(getSpecSuggestions(specInput.value).length?'not_selected':'no_suggestions',keyword);
+  }
   function addSpecFilter(filter){
     if(!filter)return;
-    if(!ss.filters.some(existing=>filterLabel(existing)===filterLabel(filter)))ss.filters.push(filter);
+    if(!ss.filters.some(existing=>filterLabel(existing)===filterLabel(filter))){
+      ss.filters.push(filter);
+      trackSpec('applied',selectedSpecKeyword,filterLabels.get(filter.key)||filter.key,specResults(ss.filters).length,filter.source);
+    }
     closeSpecField();updateSpecFilters();specInput.focus();
   }
   function openSpecField(index){
     const field=ss.suggestions[index];
     if(!field)return;
     const query=specInput.value;
+    pendingSpecQuery=false;
+    selectedSpecKeyword=specKeyword(query);
+    trackSpec('selected',selectedSpecKeyword,field.label,null,field.source);
     ss.field=field;ss.index=-1;ss.draft=null;specInput.value='';
     const panel=$('#specFieldPanel'),body=$('#specFieldValues');
     $('#specFieldTitle').textContent=fieldTitle(field);
@@ -2001,7 +2021,11 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     $('#specAddAnswer').disabled=!matches.length;
   }
   $('#specSearchToggle').addEventListener('click',()=>setView(pr.view==='spec-search'?'catalog':'spec-search'));
+  specInput.addEventListener('blur',finishSpecQuery);
+  window.addEventListener('pagehide',finishSpecQuery);
   specInput.addEventListener('input',()=>{
+    pendingSpecQuery=Boolean(specInput.value.trim());
+    selectedSpecKeyword='';
     const hadDraft=!!ss.draft;
     closeSpecField();
     ss.index=-1;
@@ -2010,7 +2034,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
   });
   specInput.addEventListener('focus',renderSpecOptions);
   specInput.addEventListener('keydown',e=>{
-    if(e.key==='Escape'){specOptions.hidden=true;specInput.setAttribute('aria-expanded','false');return;}
+    if(e.key==='Escape'){finishSpecQuery();specOptions.hidden=true;specInput.setAttribute('aria-expanded','false');return;}
     if(!ss.suggestions.length)return;
     if(e.key==='Enter'){e.preventDefault();openSpecField(Math.max(0,ss.index));}
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){
@@ -2133,7 +2157,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
   const PLABEL = Object.fromEntries(PFIELDS);
   const pr = { enabled: null, view: "catalog", cats: null, fields: new Set(["sku"]), missedOnly: false, mode: "setup", records: [], loaded: false, store: null, source: "", saveNote: "", session: null, q: null, study: null, range: "30", draw: null, confirmReset: false, me: { name: "", email: "" }, admin: false, accounts: null, account: null };
   try {
-    const v = new URLSearchParams(location.search).get("view"); if (v === "practice" || v === "progress" || v === "accounts" || v === "usage" || v === "spec-search") pr.view = v;
+    const v = new URLSearchParams(location.search).get("view"); if (v === "practice" || v === "progress" || v === "accounts" || v === "usage" || v === "spec-usage" || v === "spec-search") pr.view = v;
     const p = JSON.parse(localStorage.getItem("spf.practice.v1") || "null");
     if (p) { if (Array.isArray(p.cats)) pr.cats = new Set(p.cats); const f = Array.isArray(p.fields) ? p.fields.filter((x) => PLABEL[x]) : []; if (f.length) pr.fields = new Set(f); pr.missedOnly = !!p.missedOnly; }
   } catch (e) {}
@@ -2176,7 +2200,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
       else { const s = await api("/api/session").catch(() => null); pr.store = s && s.practice ? sitePractice : null; pr.source = "private-site"; pr.enabled = !!(s && s.practice); pr.admin = !!(s && s.admin); if (s && s.email) pr.me.email = String(s.email); }
       if (pr.store) pr.records = (await pr.store.load()).map(cleanRecord);
     } catch (e) { pr.store = null; pr.saveNote = "Your saved results couldn't load, so this visit isn't saved."; }
-    pr.loaded = true; activatePublicFeatures(); if ((!pr.enabled && ["practice","progress","accounts"].includes(pr.view)) || (!pr.admin && pr.view === "usage") || (pr.source === "claude-artifact" && ["accounts","usage"].includes(pr.view))) { const keep = pr.siteLinks; pr.siteLinks = false; setView("catalog"); pr.siteLinks = keep; } renderPractice(); document.querySelector('#views [data-view="accounts"]').hidden = !pr.admin && !pr.siteLinks; if (pr.siteLinks) siteLinkLabels(); if (pr.view !== "catalog") renderPractice();
+    pr.loaded = true; activatePublicFeatures(); if ((!pr.enabled && ["practice","progress","accounts"].includes(pr.view)) || (!pr.admin && ["usage","spec-usage"].includes(pr.view)) || (pr.source === "claude-artifact" && ["accounts","usage","spec-usage"].includes(pr.view))) { const keep = pr.siteLinks; pr.siteLinks = false; setView("catalog"); pr.siteLinks = keep; } renderPractice(); document.querySelector('#views [data-view="accounts"]').hidden = !pr.admin && !pr.siteLinks; if (pr.siteLinks) siteLinkLabels(); if (pr.view !== "catalog") renderPractice();
   }
   let saveChain = Promise.resolve();
   function savePractice(recs) {
@@ -2298,17 +2322,17 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
   document.addEventListener('focusin',e=>{if(!e.target.closest('.compact-picker'))closePickers()});
   for(const [button,target] of [['categoryExpand','tabs'],['toolsExpand','specLegend']]) $('#'+button).addEventListener('click',()=>{openMobilePopup($('#'+button),$('#'+target),button==='categoryExpand'?'Choose category':'Tiers & Compare')});
   // ----- rendering -----
-  // Claude Artifact: Accounts, Public Usage Analysis and visitor feedback live on the private Site, because outside visitors can't
+  // Claude Artifact: Accounts, Catalog Usage Analysis and visitor feedback live on the private Site, because outside visitors can't
   // save anything in the Artifact. The owner gets links that open the Site's pages instead of empty local copies.
   const SITE_URL = "https://sunny-product-finder.steven-peace.chatgpt.site/";
   function openSite(view) { const a = document.createElement("a"); a.href = SITE_URL + "?view=" + view; a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove(); }
   function siteLinkLabels() {
-    for (const v of ["accounts", "usage"]) { const b = document.querySelector('#views [data-view="' + v + '"]'); if (b && !b.textContent.endsWith("↗")) { b.textContent += " ↗"; b.title = "Opens on the private Site"; } }
-    const f = $("#feedbackToggle"); f.textContent = "Feedback ↗"; f.title = "Visitor feedback is collected on the private Site (Public Usage Analysis)";
+    for (const v of ["accounts", "usage", "spec-usage"]) { const b = document.querySelector('#views [data-view="' + v + '"]'); if (b && !b.textContent.endsWith("↗")) { b.textContent += " ↗"; b.title = "Opens on the private Site"; } }
+    const f = $("#feedbackToggle"); f.textContent = "Feedback ↗"; f.title = "Visitor feedback is collected on the private Site (Catalog Usage Analysis)";
   }
   function setView(v) {
-    if (pr.siteLinks && (v === "accounts" || v === "usage")) { openSite(v); v = "catalog"; }
-    if (v === "usage" && pr.loaded && !pr.admin) v = "catalog";
+    if (pr.siteLinks && (["accounts","usage","spec-usage"].includes(v))) { openSite(v); v = "catalog"; }
+    if (["usage","spec-usage"].includes(v) && pr.loaded && !pr.admin) v = "catalog";
     if (["practice","progress"].includes(v) && pr.enabled !== true) v = "catalog";
     if (v === pr.view) return;
     if (state.editMode) { toast("Finish bulk edit first"); return; }
@@ -2323,10 +2347,11 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
   const saveLine = () => !pr.loaded ? "Loading your saved results…" : pr.saveNote ? pr.saveNote : pr.store ? "Your results are saved to your account." : "Results aren't saved in this view. Sign in to keep your progress.";
   function renderPractice() {
     document.querySelector('#views [data-view="usage"]').hidden = !pr.admin && !pr.siteLinks;
-    $('#usageView').hidden = pr.view !== 'usage' || !pr.admin;
+    document.querySelector('#views [data-view="spec-usage"]').hidden = !pr.admin && !pr.siteLinks;
+    $('#usageView').hidden = !['usage','spec-usage'].includes(pr.view) || !pr.admin;
     document.querySelectorAll('#views [data-view="practice"],#views [data-view="progress"]').forEach(b => b.hidden = pr.enabled !== true);
     document.body.dataset.view = pr.view;
-    $('#sectionTrigger').firstChild.textContent = ({catalog:'Catalog',practice:'Model Practice',progress:'Progress',accounts:'Accounts',usage:'Public Usage Analysis'}[pr.view] || 'Catalog')+' ';
+    $('#sectionTrigger').firstChild.textContent = ({catalog:'Catalog',practice:'Model Practice',progress:'Progress',accounts:'Accounts',usage:'Catalog Usage Analysis','spec-usage':'Spec Usage Analysis'}[pr.view] || 'Catalog')+' ';
     $('#sectionTrigger').setAttribute('aria-current',String(pr.view !== 'spec-search'));
 
     document.querySelectorAll("#views [data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === pr.view)));
@@ -2344,8 +2369,12 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
       $("#title").textContent = "Progress";
       $("#sub").textContent = "How you're doing by model number, item name and price, by category and by product, over time.";
       $("#progressView").innerHTML = progressHtml(); wireChart();
+    } else if (pr.view === "spec-usage") {
+      $('#title').textContent = 'Spec Usage Analysis';
+      $('#sub').textContent = 'Field searches, selections, and matching products. Admin activity is excluded.';
+      $('#usageView').innerHTML = pr.admin ? specUsageHtml() : '';
     } else if (pr.view === "usage") {
-      $('#title').textContent = 'Public Usage Analysis';
+      $('#title').textContent = 'Catalog Usage Analysis';
       $('#sub').textContent = 'Public resource openings and comparison uses. Admin activity is excluded.';
       $('#usageView').innerHTML = pr.admin ? usageHtml() : '';
     } else if (pr.view === "accounts") {
@@ -2356,6 +2385,61 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     }
   }
   // Anonymous daily link totals. Tracking is best-effort and never delays opening a resource.
+  const specUsage={source:'all',gap:'all',day:'',data:null,loading:false,error:'',sequence:0};
+  const specUsageNames={selected:'Suggestion selected',no_suggestions:'No suggestions',not_selected:'Suggestions shown, none selected',applied:'Filter applied'};
+  function loadSpecUsage(force=false){
+    if(!pr.admin||(!force&&(specUsage.loading||specUsage.data||specUsage.error)))return;
+    const sequence=++specUsage.sequence;
+    specUsage.loading=true;specUsage.error='';
+    api('/api/public-usage/spec?'+new URLSearchParams({days:usage.days,category:usage.category,source:specUsage.source}))
+      .then(data=>{if(sequence===specUsage.sequence)specUsage.data=data;})
+      .catch(error=>{if(sequence===specUsage.sequence)specUsage.error=error.message||'Spec Search usage could not load.';})
+      .finally(()=>{if(sequence===specUsage.sequence){specUsage.loading=false;if(pr.view==='spec-usage')renderPractice();}});
+  }
+  function specUsageHtml(){
+    loadSpecUsage();
+    const options=(choices,selected)=>choices.map(([value,label])=>'<option value="'+esc(value)+'" '+(value===selected?'selected':'')+'>'+esc(label)+'</option>').join('');
+    const select=(label,key,choices,selected)=>'<label>'+label+'<select data-spec-usage-filter="'+key+'">'+options(choices,selected)+'</select></label>';
+    const controls='<div class="pv-tools usage-tools">'+select('Period','days',['7','30','90','all'].map(day=>[day,usagePeriod(day)]),usage.days)+select('Category','category',[['','All categories'],...categories().map(([c])=>[c,c])],usage.category)+select('Source','source',[['all','All sources'],['product','Product Spec'],['isv','ISV']],specUsage.source)+'<button type="button" class="btn" data-spec-usage-refresh>Refresh</button></div>';
+    if(specUsage.error)return controls+'<p role="alert">'+esc(specUsage.error)+'</p>';
+    if(!specUsage.data)return controls+'<p role="status">Loading Spec Search usage…</p>';
+    const rows=specUsage.data.rows;
+    const metrics=[['Field searches',r=>r.action!=='applied'],['Suggestions selected',r=>r.action==='selected'],['Filters applied',r=>r.action==='applied'],['Zero-result filters',r=>r.action==='applied'&&r.resultCount===0]];
+    const totals=rows=>metrics.map(([,match])=>rows.reduce((sum,r)=>sum+(match(r)?r.total:0),0));
+    const cards=totals(rows).map((n,i)=>'<div class="usage-card"><span>'+metrics[i][0]+'</span><strong>'+n+'</strong></div>').join('');
+    const byDay=new Map();
+    for(const row of rows){if(!byDay.has(row.day))byDay.set(row.day,[]);byDay.get(row.day).push(row);}
+    const days=[...byDay].map(([day,entries])=>[day,totals(entries)]);
+    const max=days.reduce((n,[,counts])=>Math.max(n,...counts),1);
+    const palette=['#60a5fa','#4ade80','#c084fc','#fbbf24'];
+    const daily=days.map(([day,counts])=>'<div class="usage-rank-row"><button type="button" class="usage-category-link" data-spec-usage-day="'+esc(day)+'" aria-pressed="'+(specUsage.day===day)+'">'+esc(day)+'</button><div>'+counts.map((count,i)=>'<div title="'+metrics[i][0]+': '+count+'"><span class="usage-rank-fill" style="height:4px;margin:2px 0;background:'+palette[i]+';width:'+(count/max*100)+'%"></span></div>').join('')+'</div><strong>'+counts[0]+'</strong></div>').join('');
+    const chart='<section class="pv-panel"><h2>Daily activity (UTC)</h2><div class="chart-legend">'+metrics.map(([label],i)=>'<span><i style="background:'+palette[i]+'"></i>'+label+'</span>').join('')+'</div><div class="usage-ranking">'+(daily||'No Spec Search activity in this selection.')+'</div></section>';
+    const groups=new Map();
+    for(const r of rows){
+      if(specUsage.day&&r.day!==specUsage.day)continue;
+      if(specUsage.gap==='all'&&r.action==='applied')continue;
+      if(specUsage.gap==='no_suggestions'&&r.action!=='no_suggestions')continue;
+      if(specUsage.gap==='zero'&&(r.action!=='applied'||r.resultCount!==0))continue;
+      const key=JSON.stringify([r.keyword,r.field,r.category,r.source,r.action]);
+      if(!groups.has(key))groups.set(key,{...r,total:0});
+      groups.get(key).total+=r.total;
+    }
+    const breakdown=[...groups.values()].sort((a,b)=>b.total-a.total||a.keyword.localeCompare(b.keyword)).map(r=>[r.keyword||'—',r.field||'—',r.category||'All categories',r.source==='isv'?'ISV':'Product Spec',specUsageNames[r.action],r.total]);
+    return controls+'<p class="pv-help">Spec Search activity is retained for up to 90 days. Queries are recorded on selection or when leaving the search field.</p><div class="usage-stats">'+cards+'</div>'+chart+'<section class="pv-panel"><h2>Keyword breakdown</h2><div class="pv-tools">'+select('Show','gap',[['all','All searches'],['no_suggestions','No suggestions'],['zero','No matching products']],specUsage.gap)+select('Day (UTC)','day',[['','All dates'],...days.map(([d])=>[d,d])],specUsage.day)+'</div>'+(breakdown.length?historyTable(['Typed keyword','Selected field','Category','Source','Outcome','Count'],breakdown):'<p>No activity in this selection.</p>')+'</section>';
+  }
+  $('#usageView').addEventListener('change',e=>{
+    const key=e.target.dataset.specUsageFilter;
+    if(!key)return;
+    if(key==='days'||key==='category')usage[key]=e.target.value;
+    else specUsage[key]=e.target.value;
+    if(['days','category','source'].includes(key)){specUsage.day='';usage.data=null;usage.error='';usage.sequence++;usage.loading=false;loadSpecUsage(true);}
+    else renderPractice();
+  });
+  $('#usageView').addEventListener('click',e=>{
+    if(e.target.closest('[data-spec-usage-refresh]'))loadSpecUsage(true);
+    const day=e.target.closest('[data-spec-usage-day]');
+    if(day){specUsage.day=specUsage.day===day.dataset.specUsageDay?'':day.dataset.specUsageDay;renderPractice();$('#usageView [data-spec-usage-filter="day"]')?.focus();}
+  });
   const usage = {days:'all',category:'',kind:'all',data:null,error:'',loading:false,sequence:0,showP90:false,rank:'total',series:null,storage:null,storageLoading:false};
   const usageLabels = {product:'Product page',manual:'User manual',assembly:'Assembly guide',spec:'Product Spec',isv:'ISV'};
   const usageColors={product:'#60a5fa',manual:'#4ade80',assembly:'#fbbf24',spec:'#c084fc',isv:'#fb7185'};
@@ -2602,7 +2686,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
   }
   $('#usageView').addEventListener('change',e=>{
     const key=e.target.dataset.usageFilter;if(!['days','category'].includes(key))return;
-    usage[key]=e.target.value;reloadUsage();
+    usage[key]=e.target.value;specUsage.data=null;specUsage.error='';specUsage.day='';reloadUsage();
   });
   $('#usageView').addEventListener('click',e=>{
     const kind=e.target.closest('[data-usage-kind]');
