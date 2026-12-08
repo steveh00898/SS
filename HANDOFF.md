@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-08: Codex — Publish Spec Usage Analysis
+
+- Site version 102 uses commit `364e7f8bec81c3db598fc6c118a9ea46d10911be` and deployment `appgdep_6b186d4d32e48191ae39b6d73fcd65bb`.
+- Completed 50 regression suites across the main run and focused follow-up checks. Verified the new dashboard at desktop and phone sizes. Confirmed the live build, the D1 migration, and the 403 response for anonymous analytics reads.
+
 ## 2026-12-08: Codex — Add Spec Usage Analysis
 
 - Renamed the existing dashboard to Catalog Usage Analysis and added Spec Usage Analysis to the admin section picker. Both dashboards share the period and category settings.
