@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-09: Codex — Publish California timestamp display
+
+- Site version 103 uses commit `574b920a2bd15ce5d200ce6da9c7ef41aca4021c` and deployment `appgdep_6b19e3a72fa48191972b46e0ff531488`.
+- All 50 regression suites passed. Verified PST, PDT, midnight rollover, the repeated fall-back hour, Excel output, and the live build.
+
 ## 2026-12-09: Codex — Show recorded analytics times in California time
 
 - Catalog click details, per-product activity, feedback, and the Individual clicks Excel sheet use America/Los_Angeles and display PST or PDT as applicable. The popup includes the California date when it differs from the UTC report date.
