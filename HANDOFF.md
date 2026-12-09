@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-09: Codex — Put the timezone in the clicks breakdown header
+
+- Click rows show local clock times without repeated timezone abbreviations. The column header shows PST or PDT according to the visible records, and both on a transition day when needed.
+- The popup title identifies the UTC date used to group the counts. Rows still show the local date when it differs.
+
 ## 2026-12-09: Codex — Publish California timestamp display
 
 - Site version 103 uses commit `574b920a2bd15ce5d200ce6da9c7ef41aca4021c` and deployment `appgdep_6b19e3a72fa48191972b46e0ff531488`.

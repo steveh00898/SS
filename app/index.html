@@ -2486,12 +2486,12 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
   });
   function pacificTimestamp(at){
     const parts=Object.fromEntries(pacificTimestampFormatter.formatToParts(new Date(at)).map(({type,value})=>[type,value]));
-    return {day:parts.year+'-'+parts.month+'-'+parts.day,time:parts.hour+':'+parts.minute+':'+parts.second+' '+parts.timeZoneName};
+    return {day:parts.year+'-'+parts.month+'-'+parts.day,time:parts.hour+':'+parts.minute+':'+parts.second,zone:parts.timeZoneName};
   }
   function pacificDateTime(at){
     if(!at||!Number.isFinite(Date.parse(at)))return 'Unavailable';
-    const {day,time}=pacificTimestamp(at);
-    return day+' '+time;
+    const {day,time,zone}=pacificTimestamp(at);
+    return day+' '+time+' '+zone;
   }
   function activityText(value){
     if(!value)return 'Unavailable';
@@ -2577,18 +2577,20 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
       const max=totals.reduce((n,entry)=>Math.max(n,entry[2]),1);
       const chart='<div class="usage-ranking" role="group" aria-label="Clicks by resource type">'+totals.map(([kind,label,count])=>'<div class="usage-rank-row"><span>'+esc(label)+'</span><span class="usage-rank-track" aria-hidden="true"><span class="usage-rank-fill" style="background:'+usageColors[kind]+';width:'+(count/max*100)+'%"></span></span><strong>'+count+'</strong></div>').join('')+'</div>';
       const unknown=Math.max(0,rows.reduce((n,r)=>n+Number(r.clicks),0)-events.length);
-      const timesByResource=new Map();
+      const timesByResource=new Map(),zones=new Set();
       for(const event of events){
         const key=event.itemId+':'+event.kind;
         if(!timesByResource.has(key))timesByResource.set(key,[]);
         const local=pacificTimestamp(event.at);
+        zones.add(local.zone);
         timesByResource.get(key).push((local.day===day?'':local.day+' ')+local.time);
       }
       const breakdown=rows.map(row=>{
         const times=timesByResource.get(row.itemId+':'+row.kind)||[];
         return [row.sku,row.name,usageLabels[row.kind],row.clicks,times.join(', ')||'Unavailable'];
       });
-      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>Clicks breakdown</h3><p class="pv-help">Times are shown in California local time. This report groups clicks by UTC date.</p>'+historyTable(['SKU','Product','Resource','Clicks','Time (Pacific)'],breakdown)+(unknown?'<p class="pv-help">'+unknown+' clicks have daily counts only.</p>':'');
+      const timeHeader='Time ('+([...zones].sort().join(' / ')||pacificTimestamp(day+'T12:00:00Z').zone)+')';
+      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>Clicks breakdown</h3><p class="pv-help">Times are shown in California local time. This report groups clicks by UTC date.</p>'+historyTable(['SKU','Product','Resource','Clicks',timeHeader],breakdown)+(unknown?'<p class="pv-help">'+unknown+' clicks have daily counts only.</p>':'');
     }catch(error){if(visible())$('#usagePopupBody').textContent=error.message||'Click details could not load.';}
   }
   async function exportUsageHistory(trigger){
@@ -2599,8 +2601,8 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
       const records=await timestampRows(from,to,filters);
       const breakdown=rows.filter(r=>kind==='all'||r.kind===kind);
       const clicks=[['Date (Pacific)','Time (Pacific)','SKU','Product','Resource'],...records.map(r=>{
-        const {day,time}=pacificTimestamp(r.at);
-        return [day,time,r.sku,r.name,usageLabels[r.kind]];
+        const {day,time,zone}=pacificTimestamp(r.at);
+        return [day,time+' '+zone,r.sku,r.name,usageLabels[r.kind]];
       })];
       const sheets=[
         {name:'Daily totals',rows:[['Date (UTC)','Resource','Clicks'],...daily.filter(r=>kind==='all'||r.kind===kind).map(r=>[r.day,usageLabels[r.kind],Number(r.clicks)])]},
