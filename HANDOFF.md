@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-09: Codex — Show recorded analytics times in California time
+
+- Catalog click details, per-product activity, feedback, and the Individual clicks Excel sheet use America/Los_Angeles and display PST or PDT as applicable. The popup includes the California date when it differs from the UTC report date.
+- Existing daily totals and history cleanup ranges use their original UTC dates. The click details explain the difference and still identify records with daily counts only.
+
 ## 2026-12-08: Codex — Publish Spec Usage Analysis
 
 - Site version 102 uses commit `364e7f8bec81c3db598fc6c118a9ea46d10911be` and deployment `appgdep_6b186d4d32e48191ae39b6d73fcd65bb`.

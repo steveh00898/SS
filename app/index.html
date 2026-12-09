@@ -2463,7 +2463,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     const max=Math.max(1,...graph.map(row=>row.total));
     return '<section class="pv-panel" id="usageCategories"><h2>Most-used products by category</h2><p class="pv-help">Click a category to see its products. Counts follow the selected period and category. Choose a resource to rank the graph.</p><label>Graph order and resource<select data-usage-rank><option value="total" '+(usage.rank==='total'?'selected':'')+'>Total clicks</option><option value="category" '+(usage.rank==='category'?'selected':'')+'>Category name</option>'+Object.entries(usageLabels).map(([key,label])=>'<option value="'+key+'" '+(usage.rank===key?'selected':'')+'>'+label+'</option>').join('')+'</select></label><div class="usage-ranking" role="list" aria-label="Category resource counts">'+graph.map(row=>'<div class="usage-rank-row" role="listitem"><button type="button" class="usage-category-link" data-usage-metric="'+esc(metric)+'" data-usage-category="'+esc(row.name)+'">'+esc(row.name)+'</button><span class="usage-rank-track" aria-hidden="true"><i class="usage-rank-fill" style="width:'+Math.round(row.total/max*100)+'%"></i></span><strong>'+row.total.toLocaleString()+'</strong></div>').join('')+'</div><button type="button" class="btn" data-usage-all>View all clicks</button></section>';
   }
-  function feedbackEntries(feedback){return '<div class="feedback-list">'+feedback.map(f=>'<article><time>'+esc(new Date(f.at).toLocaleString())+'</time>'+(f.version?'<small class="feedback-version">'+esc(f.version)+'</small>':'')+'<p>'+esc(f.comment).replace(/\n/g,'<br>')+'</p>'+(f.screenshotUrl?'<a href="'+esc(f.screenshotUrl)+'" target="_blank" rel="noopener">View screenshot</a>':'')+'</article>').join('')+'</div>';}
+  function feedbackEntries(feedback){return '<div class="feedback-list">'+feedback.map(f=>'<article><time datetime="'+esc(f.at)+'">'+esc(pacificDateTime(f.at))+'</time>'+(f.version?'<small class="feedback-version">'+esc(f.version)+'</small>':'')+'<p>'+esc(f.comment).replace(/\n/g,'<br>')+'</p>'+(f.screenshotUrl?'<a href="'+esc(f.screenshotUrl)+'" target="_blank" rel="noopener">View screenshot</a>':'')+'</article>').join('')+'</div>';}
   const usagePopup=document.createElement('dialog');usagePopup.className='product-spec-dialog';usagePopup.id='usagePopup';
   usagePopup.innerHTML='<header><h2 id="usagePopupTitle"></h2><button type="button" class="btn" data-usage-close>Close ×</button></header><div class="product-spec-body" id="usagePopupBody"></div>';usagePopup.setAttribute('aria-labelledby','usagePopupTitle');document.body.append(usagePopup);
   let usagePopupTrigger=null,usagePopupOverflow='';
@@ -2480,7 +2480,24 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
   usagePopup.addEventListener('keydown',e=>trapDialogFocus(usagePopup,e));
   $('#usageView').addEventListener('change',e=>{if(!e.target.matches('[data-usage-rank]'))return;usage.rank=e.target.value;$('#usageCategories').outerHTML=usageCategoryPanel();$('#usageView [data-usage-rank]').focus();});
   let usageProductRows=[],usageProductKind='all';
-  const activityText=value=>!value?'Unavailable':value.length===10?value+' (day only)':new Date(value).toLocaleString()+' (received)';
+  const pacificTimestampFormatter=new Intl.DateTimeFormat('en-US',{
+    timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',
+    hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23',timeZoneName:'short'
+  });
+  function pacificTimestamp(at){
+    const parts=Object.fromEntries(pacificTimestampFormatter.formatToParts(new Date(at)).map(({type,value})=>[type,value]));
+    return {day:parts.year+'-'+parts.month+'-'+parts.day,time:parts.hour+':'+parts.minute+':'+parts.second+' '+parts.timeZoneName};
+  }
+  function pacificDateTime(at){
+    if(!at||!Number.isFinite(Date.parse(at)))return 'Unavailable';
+    const {day,time}=pacificTimestamp(at);
+    return day+' '+time;
+  }
+  function activityText(value){
+    if(!value)return 'Unavailable';
+    if(value.length===10)return value+' (UTC day only)';
+    return pacificDateTime(value)+' (received)';
+  }
   function usageProductDetails(order='most'){
     const value=(item,key)=>item[key]?Date.parse(item[key].length===10?item[key]+'T00:00:00Z':item[key]):null;
     const items=[...usageProductRows].sort((a,b)=>{
@@ -2543,7 +2560,6 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     }while(cursor);
     return rows.sort((a,b)=>b.at.localeCompare(a.at)||b.id-a.id);
   }
-  const clickTime=at=>at.slice(11,19);
   function historyTable(headers,rows){
     return '<div class="pscroll usage-history-table"><table class="ptable"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(String(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
   }
@@ -2565,13 +2581,14 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
       for(const event of events){
         const key=event.itemId+':'+event.kind;
         if(!timesByResource.has(key))timesByResource.set(key,[]);
-        timesByResource.get(key).push(clickTime(event.at));
+        const local=pacificTimestamp(event.at);
+        timesByResource.get(key).push((local.day===day?'':local.day+' ')+local.time);
       }
       const breakdown=rows.map(row=>{
         const times=timesByResource.get(row.itemId+':'+row.kind)||[];
         return [row.sku,row.name,usageLabels[row.kind],row.clicks,times.join(', ')||'Unavailable'];
       });
-      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>Clicks breakdown</h3>'+historyTable(['SKU','Product','Resource','Clicks','Time (UTC)'],breakdown)+(unknown?'<p class="pv-help">'+unknown+' clicks have daily counts only.</p>':'');
+      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>Clicks breakdown</h3><p class="pv-help">Times are shown in California local time. This report groups clicks by UTC date.</p>'+historyTable(['SKU','Product','Resource','Clicks','Time (Pacific)'],breakdown)+(unknown?'<p class="pv-help">'+unknown+' clicks have daily counts only.</p>':'');
     }catch(error){if(visible())$('#usagePopupBody').textContent=error.message||'Click details could not load.';}
   }
   async function exportUsageHistory(trigger){
@@ -2581,7 +2598,10 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     try{
       const records=await timestampRows(from,to,filters);
       const breakdown=rows.filter(r=>kind==='all'||r.kind===kind);
-      const clicks=[['Date (UTC)','Time (UTC)','SKU','Product','Resource'],...records.map(r=>[r.day,clickTime(r.at),r.sku,r.name,usageLabels[r.kind]])];
+      const clicks=[['Date (Pacific)','Time (Pacific)','SKU','Product','Resource'],...records.map(r=>{
+        const {day,time}=pacificTimestamp(r.at);
+        return [day,time,r.sku,r.name,usageLabels[r.kind]];
+      })];
       const sheets=[
         {name:'Daily totals',rows:[['Date (UTC)','Resource','Clicks'],...daily.filter(r=>kind==='all'||r.kind===kind).map(r=>[r.day,usageLabels[r.kind],Number(r.clicks)])]},
         {name:'SKU breakdown',rows:[['SKU','Product','Category','Resource','Clicks'],...breakdown.map(r=>[r.sku,r.name,r.category,usageLabels[r.kind],Number(r.clicks)])]},

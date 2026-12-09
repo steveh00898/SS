@@ -3,21 +3,21 @@ const {chromium}=require('playwright');
 (async()=>{
   const {sql,request,worker,env}=await require('./usage-fixture.cjs')();
   const date=new Date().toISOString().slice(0,10);
-  const old=new Date(Date.now()-100*86400000).toISOString().slice(0,10);
+  const old=(new Date().getUTCFullYear()-1)+'-12-09';
   const scope='/api/public-usage/';
   const itemId='sf-t724012';
   const event={eventId:'usage-history-test-01',type:'link_click',itemId,kind:'manual',value:200};
   for(let i=0;i<2;i++)assert.equal((await request(scope+'events',{method:'POST',body:{events:[event]}})).status,202);
   assert.equal(sql.prepare('SELECT COUNT(*) AS n FROM public_click_history').get().n,1);
   const insert=sql.prepare('INSERT INTO public_click_history(day,item_id,kind,recorded_at) VALUES (?,?,?,?)');
-  insert.run(old,itemId,'product',old+'T14:32:07.000Z');
+  insert.run(old,itemId,'product',old+'T01:32:07.000Z');
   sql.prepare('INSERT INTO public_link_clicks VALUES (?,?,?,?)').run(old,itemId,'product',1);
   const range='?from='+old+'&to='+old;
   assert.equal((await request(scope+'storage')).status,403);
   assert.equal((await request(scope+'cleanup'+range,{user:'learner'})).status,403);
   assert.equal((await request(scope+'cleanup',{method:'POST',user:'owner',origin:'https://other.test',body:{from:old,to:old,confirmed:true,throughId:9}})).status,403);
   const report=await(await request(scope+'history'+range,{user:'owner'})).json();
-  assert.equal(report.rows[0].at,old+'T14:32:07.000Z');
+  assert.equal(report.rows[0].at,old+'T01:32:07.000Z');
 
   const original=env.DB.prepare.bind(env.DB);
   env.DB.prepare=query=>{
@@ -43,10 +43,10 @@ const {chromium}=require('playwright');
     const dayButton=page.locator('[data-usage-day="'+old+'"]');
     await dayButton.scrollIntoViewIfNeeded();
     await dayButton.click();
-    await page.locator('#usagePopup').getByText('14:32:07').waitFor();
+    await page.locator('#usagePopup').getByText(old.slice(0,8)+'08 17:32:07 PST').waitFor();
     await page.getByRole('heading',{name:'Clicks breakdown'}).waitFor();
     assert.equal(await page.locator('#usagePopup table').count(),1);
-    assert.deepEqual(await page.locator('#usagePopup tbody tr td').allTextContents(),['SF-T724012','Active 400 Smart Auto Incline Wi-Fi Treadmill','Product page','1','14:32:07']);
+    assert.deepEqual(await page.locator('#usagePopup tbody tr td').allTextContents(),['SF-T724012','Active 400 Smart Auto Incline Wi-Fi Treadmill','Product page','1',old.slice(0,8)+'08 17:32:07 PST']);
     await page.locator('[data-usage-close]').click();
     const file=page.waitForEvent('download');
     await page.locator('[data-usage-export]').click();
@@ -68,5 +68,5 @@ const {chromium}=require('playwright');
     await dayButton.click();
     await page.locator('#usagePopup table').getByText('Unavailable',{exact:true}).waitFor();
   }finally{await browser.close();sql.close();}
-  console.log('PASS: UTC click history, capacity alert at 95%, Excel download, confirmed range cleanup, and retained totals.');
+  console.log('PASS: Pacific click timestamps, UTC daily totals, capacity alert at 95%, Excel download, confirmed range cleanup, and retained totals.');
 })().catch(error=>{console.error(error);process.exitCode=1});
