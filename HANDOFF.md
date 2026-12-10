@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-10: Codex — Link the SF-X7140 treadmill to Sunny
+
+- Added the verified official product URL to the existing SF-X7140 catalog item. The migration fills the blank live URL for the exact item and SKU while preserving existing edits.
+- The existing price, image, manual, Product Spec and ISV data stay attached to the same catalog item.
+
 ## 2026-12-09: Codex — Publish clicks breakdown header update
 
 - Site version 104 uses commit `3ba20ca632f30bb75a1728a5359c081745d23d11` and deployment `appgdep_6b19ec48945481918802d619604156d3`.
