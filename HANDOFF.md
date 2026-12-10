@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-09: Codex — Publish clicks breakdown header update
+
+- Site version 104 uses commit `3ba20ca632f30bb75a1728a5359c081745d23d11` and deployment `appgdep_6b19ec48945481918802d619604156d3`.
+- All 50 regression suites passed. Verified the popup timezone header, local date rollover, desktop and phone screenshots, and the live build.
+
 ## 2026-12-09: Codex — Put the timezone in the clicks breakdown header
 
 - Click rows show local clock times without repeated timezone abbreviations. The column header shows PST or PDT according to the visible records, and both on a transition day when needed.
