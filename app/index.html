@@ -2706,7 +2706,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     for(const r of usage.data.pacificDaily||[])if(usage.kind==='all'||usage.kind===r.kind)days.set(r.day,(days.get(r.day)||0)+Number(r.clicks));
     const total=Object.values(totals).reduce((a,b)=>a+b,0),cards=[['Total clicks',total],...Object.entries(usageLabels).map(([k,label])=>[label,totals[k]])].map(([label,n])=>'<div class="usage-card"><span>'+label+'</span><strong>'+n.toLocaleString()+'</strong></div>').join('');
     const insights=usageInsights();
-    if(!total)return controls+note+usageStorageHtml()+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="state"><h2>No link clicks in this selection</h2><p>Try another period or category.</p></div>';
+    if(!total&&!days.size)return controls+note+usageStorageHtml()+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="state"><h2>No link clicks in this selection</h2><p>Try another period or category.</p></div>';
     const max=Math.max(...days.values(),1);
     const legacy=(usage.data.undatedClicks||[]).filter(row=>usage.kind==='all'||row.kind===usage.kind);
     const legacyTotals=new Map();
