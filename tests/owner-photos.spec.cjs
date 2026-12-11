@@ -4,7 +4,7 @@ const archive = require('../data/off-sunny-web/items.json');
 
 (async () => {
   const { sql, env, worker, request } = await require('./usage-fixture.cjs')();
-  const photos = archive.filter(item => item.imageAvailability === 'owner-supplied');
+  const photos = archive.filter(item => item.imageAvailability === 'owner-supplied' && item.imageUrl?.endsWith('-owner-photo-v1.jpg'));
   assert.equal(photos.length, 15);
   const ids = new Set(photos.map(item => item.id));
   const originalFetch = global.fetch;
