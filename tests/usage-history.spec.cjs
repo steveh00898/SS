@@ -19,6 +19,15 @@ const {chromium}=require('playwright');
   const report=await(await request(scope+'history'+range,{user:'owner'})).json();
   assert.equal(report.rows[0].at,old+'T01:32:07.000Z');
 
+  const sortDay=old.slice(0,8)+'10';
+  const otherId='sf-t724064';
+  insert.run(sortDay,itemId,'product',sortDay+'T18:15:00.000Z');
+  insert.run(sortDay,itemId,'product',sortDay+'T19:30:00.000Z');
+  insert.run(sortDay,otherId,'product',sortDay+'T20:45:00.000Z');
+  const totals=sql.prepare('INSERT INTO public_link_clicks VALUES (?,?,?,?)');
+  totals.run(sortDay,itemId,'product',2);
+  totals.run(sortDay,otherId,'product',1);
+
   const original=env.DB.prepare.bind(env.DB);
   env.DB.prepare=query=>{
     const stmt=original(query);
@@ -50,6 +59,11 @@ const {chromium}=require('playwright');
     assert.equal(await page.locator('#usagePopupTitle').innerText(),localDay+' (California time) · 1 click');
     assert.equal(await page.locator('#usagePopup table').count(),1);
     assert.deepEqual(await page.locator('#usagePopup tbody tr td').allTextContents(),['SF-T724012','Active 400 Smart Auto Incline Wi-Fi Treadmill','Product page','1','17:32:07']);
+    await page.locator('[data-usage-close]').click();
+    await page.locator('[data-usage-day="'+sortDay+'"]').click();
+    const timeCells=page.locator('#usagePopup tbody tr td:last-child');
+    await timeCells.nth(1).waitFor();
+    assert.deepEqual(await timeCells.allTextContents(),['12:45:00','11:30:00, 10:15:00']);
     await page.locator('[data-usage-close]').click();
     const file=page.waitForEvent('download');
     await page.locator('[data-usage-export]').click();

@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## Daily clicks sort order
+
+- Sort the Daily clicks breakdown rows by their newest click while retaining newest-first times inside each row.
+
 ## SF-T726025 product link and assembly guide
 
 - Linked the existing SF-T726025 catalog SKU to its official Sunny product page and tested the targeted migration.
