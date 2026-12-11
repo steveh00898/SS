@@ -6,6 +6,7 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 
 - Linked the existing SF-T726025 catalog SKU to its official Sunny product page and tested the targeted migration.
 - Added the direct assembly video embedded on the official Sunny guide page.
+- Applied the supplied treadmill photo and the verified Sunny price of $549.99.
 
 ## 2026-12-11: Codex — Publish California Daily clicks
 

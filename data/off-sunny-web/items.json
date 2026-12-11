@@ -28161,13 +28161,30 @@
     "catalogSource": "off-sunny-web",
     "sourceFile": "SF-T726025（TB3460A） Treadmill  Spec dated 20261012-Final.xlsx",
     "importBatch": "v3-batch-5",
-    "price": null,
+    "price": 549.99,
     "priceChecked": true,
     "url": "https://sunnyhealthfitness.com/products/one-click-folding-treadmill-18-inch-sf-t726025",
-    "imageUrl": "/api/catalog-images/off-sunny-web/off-sunny-sf-t726025-batch5-v1.jpg",
+    "imageUrl": "/api/catalog-images/off-sunny-web/off-sunny-sf-t726025-owner-photo-v2.jpg",
     "imageAssetId": null,
-    "photoChecked": false,
-    "photoMasks": null,
+    "photoChecked": true,
+    "photoMasks": {
+      "sku": [
+        [
+          0.55,
+          0.84,
+          0.12,
+          0.07
+        ]
+      ],
+      "name": [
+        [
+          0.2,
+          0.37,
+          0.05,
+          0.16
+        ]
+      ]
+    },
     "specDetails": {
       "version": 1,
       "masterTemplate": "master-spec-workbook-v2",
@@ -28344,7 +28361,8 @@
     },
     "createdAt": "2026-11-06T00:00:00Z",
     "updatedAt": "2026-11-06T00:00:00Z",
-    "imageAvailability": "official-website"
+    "imageAvailability": "owner-supplied",
+    "priceSource": "Sunny Health & Fitness product page"
   },
   {
     "id": "off-sunny-sf-t7610-smart",

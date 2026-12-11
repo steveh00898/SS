@@ -127,6 +127,13 @@
       "when": 1797016017106,
       "tag": "0017_sf_t726025_assembly_guide",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1797016128447,
+      "tag": "0018_sf_t726025_photo_price",
+      "breakpoints": true
     }
   ]
 }
