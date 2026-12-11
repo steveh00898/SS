@@ -189,6 +189,26 @@ const validPublicId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{16,80}$/.test(id);
 
 
 const usageCapacityBytes=10_000_000_000;
+const californiaDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'});
+async function pacificClickDays(db,days,to,category,daily){
+ const last=californiaDate.format(new Date());
+ const first=days==='all'?(await db.prepare('SELECT MIN(day) AS day FROM public_click_history').first()).day||last:new Date(Date.parse(last+'T00:00:00Z')-(days-1)*86400000).toISOString().slice(0,10);
+ const from=daily.reduce((min,row)=>row.day<min?row.day:min,first);
+ // California midnight always falls on a whole UTC hour, including on DST transition days.
+ const {results:hourly}=await db.prepare("SELECT substr(h.recorded_at,1,13) AS hour,h.kind,COUNT(*) AS clicks FROM public_click_history h"+historyJoin+"WHERE h.day BETWEEN ? AND ? AND (?='' OR json_extract(i.data,'$.category')=?) GROUP BY hour,h.kind").bind(from,to,category,category).all();
+ const byPacificDay=new Map(),recordedByUtcDay=new Map();
+ for(const {hour,kind,clicks} of hourly){
+  const utcKey=hour.slice(0,10)+':'+kind;
+  recordedByUtcDay.set(utcKey,(recordedByUtcDay.get(utcKey)||0)+clicks);
+  const day=californiaDate.format(new Date(hour+':00:00Z'));
+  if((days!=='all'&&day<first)||day>last)continue;
+  const key=day+':'+kind;
+  if(!byPacificDay.has(key))byPacificDay.set(key,{day,kind,clicks:0});
+  byPacificDay.get(key).clicks+=clicks;
+ }
+ const undatedClicks=daily.map(row=>({...row,clicks:Math.max(0,row.clicks-(recordedByUtcDay.get(row.day+':'+row.kind)||0))})).filter(row=>row.clicks);
+ return {pacificDaily:[...byPacificDay.values()],undatedClicks};
+}
 function usageDay(day){
  if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day))throw fail('Choose a UTC date');
  const date=new Date(day+'T00:00:00Z');
@@ -360,7 +380,8 @@ if(url.pathname==='/api/public-usage'&&request.method==='GET'){
  const {results:health}=await db.prepare("SELECT type,COUNT(*) AS events,SUM(value) AS value FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type != 'link_click' GROUP BY type").bind(detailFrom,to).all();
  const {results:feedback}=await db.prepare("SELECT created_at AS at,comment,version,CASE WHEN screenshot IS NOT NULL THEN '/api/public-usage/feedback/' || id || '/screenshot' END AS screenshotUrl FROM public_feedback WHERE created_at >= ? AND created_at <= ? ORDER BY created_at DESC,id DESC LIMIT 10").bind(detailFrom+'T00:00:00.000Z',to+'T23:59:59.999Z').all();
  const {results:comparisonDaily}=await db.prepare("SELECT day,COUNT(*) AS uses FROM public_telemetry_events WHERE day >= ? AND day <= ? AND type = 'compare' GROUP BY day ORDER BY day").bind(detailFrom,to).all();
- return json({days,from,to,detailFrom,rows,daily,timing,dailyTiming,health,feedback,comparisons:{uses:comparisonDaily.reduce((sum,r)=>sum+Number(r.uses),0),daily:comparisonDaily}});
+ const clickDays=await pacificClickDays(db,days,to,category,daily);
+ return json({days,from,to,detailFrom,rows,daily,...clickDays,timing,dailyTiming,health,feedback,comparisons:{uses:comparisonDaily.reduce((sum,r)=>sum+Number(r.uses),0),daily:comparisonDaily}});
 }
 if(url.pathname==='/api/session')return json({canWrite:role.canWrite,practice:!!user,admin:role.admin,email:email||null});
 if(request.method!=='GET'&&(url.pathname==='/api/assets'||url.pathname.startsWith('/api/items'))&&!role.canWrite)throw fail('Only the catalog admin can change the catalog',403);

@@ -2565,32 +2565,39 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
   }
   async function showDailyHistory(button){
     const day=button.dataset.usageDay,filters=historyFilter();
-    showUsagePopup(day+' (UTC) · '+button.textContent+' clicks','<p role="status">Loading click details…</p>',button);
+    const clickLabel=count=>count+' '+(Number(count)===1?'click':'clicks');
+    showUsagePopup(day+' (California time) · '+clickLabel(button.textContent),'<p role="status">Loading click details…</p>',button);
     const visible=()=>usagePopup.open&&usagePopupTrigger===button;
     try{
-      const [{rows},events]=await Promise.all([
-        api('/api/public-usage/daily-details?'+new URLSearchParams({...Object.fromEntries(filters),day})),
-        timestampRows(day,day,filters)
-      ]);
+      const nextUtcDay=new Date(Date.parse(day+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+      const events=(await timestampRows(day,nextUtcDay<usage.data.to?nextUtcDay:usage.data.to,filters))
+        .filter(event=>pacificTimestamp(event.at).day===day);
       if(!visible())return;
+      $('#usagePopupTitle').textContent=day+' (California time) · '+clickLabel(events.length);
+      const grouped=new Map();
+      for(const event of events){
+        const key=event.itemId+':'+event.kind;
+        if(!grouped.has(key))grouped.set(key,{...event,clicks:0});
+        grouped.get(key).clicks++;
+      }
+      const rows=[...grouped.values()].sort((a,b)=>b.clicks-a.clicks||a.sku.localeCompare(b.sku)||a.kind.localeCompare(b.kind));
       const totals=Object.entries(usageLabels).map(([kind,label])=>[kind,label,rows.filter(row=>row.kind===kind).reduce((n,r)=>n+Number(r.clicks),0)]).filter(entry=>entry[2]);
       const max=totals.reduce((n,entry)=>Math.max(n,entry[2]),1);
       const chart='<div class="usage-ranking" role="group" aria-label="Clicks by resource type">'+totals.map(([kind,label,count])=>'<div class="usage-rank-row"><span>'+esc(label)+'</span><span class="usage-rank-track" aria-hidden="true"><span class="usage-rank-fill" style="background:'+usageColors[kind]+';width:'+(count/max*100)+'%"></span></span><strong>'+count+'</strong></div>').join('')+'</div>';
-      const unknown=Math.max(0,rows.reduce((n,r)=>n+Number(r.clicks),0)-events.length);
       const timesByResource=new Map(),zones=new Set();
       for(const event of events){
         const key=event.itemId+':'+event.kind;
         if(!timesByResource.has(key))timesByResource.set(key,[]);
         const local=pacificTimestamp(event.at);
         zones.add(local.zone);
-        timesByResource.get(key).push((local.day===day?'':local.day+' ')+local.time);
+        timesByResource.get(key).push(local.time);
       }
       const breakdown=rows.map(row=>{
         const times=timesByResource.get(row.itemId+':'+row.kind)||[];
         return [row.sku,row.name,usageLabels[row.kind],row.clicks,times.join(', ')||'Unavailable'];
       });
       const timeHeader='Time ('+([...zones].sort().join(' / ')||pacificTimestamp(day+'T12:00:00Z').zone)+')';
-      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>Clicks breakdown</h3><p class="pv-help">Times are shown in California local time. This report groups clicks by UTC date.</p>'+historyTable(['SKU','Product','Resource','Clicks',timeHeader],breakdown)+(unknown?'<p class="pv-help">'+unknown+' clicks have daily counts only.</p>':'');
+      $('#usagePopupBody').innerHTML='<h3>Clicks by resource</h3>'+chart+'<h3>Clicks breakdown</h3><p class="pv-help">All times are shown in California local time.</p>'+historyTable(['SKU','Product','Resource','Clicks',timeHeader],breakdown);
     }catch(error){if(visible())$('#usagePopupBody').textContent=error.message||'Click details could not load.';}
   }
   async function exportUsageHistory(trigger){
@@ -2637,7 +2644,7 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
           try{
             const result=await api('/api/public-usage/cleanup',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...preview,confirmed:true})});
             status.textContent=Number(result.removed).toLocaleString()+' timestamped clicks removed.';
-            usage.storage=null;await loadUsageStorage();
+            usage.storage=null;reloadUsage();await loadUsageStorage();
           }catch(error){status.textContent=error.message||'Could not remove records. Preview again to retry.';}
           finally{form.elements.namedItem('from').disabled=form.elements.namedItem('to').disabled=submit.disabled=false;}
         });
@@ -2691,17 +2698,21 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
     const options=Object.entries(resourceOptions).map(([key,label])=>'<button type="button" data-usage-kind="'+key+'"'+(usage.kind===key?' class="chosen"':'')+'>'+usageSwatch(key)+label+'</button>').join('');
     const periods=['7','30','90','all'].map(days=>'<option value="'+days+'" '+(usage.days===days?'selected':'')+'>'+usagePeriod(days)+'</option>').join('');
     const controls='<div class="pv-tools usage-tools"><label>Period<select data-usage-filter="days">'+periods+'</select></label><label>Category<select data-usage-filter="category"><option value="">All categories</option>'+categories().map(([c])=>'<option '+(usage.category===c?'selected':'')+' value="'+esc(c)+'">'+esc(c)+'</option>').join('')+'</select></label><div><label id="usageKindLabel">Resource type</label><details class="usage-kind-picker"><summary aria-labelledby="usageKindLabel usageKindValue">'+usageSwatch(usage.kind)+'<span id="usageKindValue">'+resourceOptions[usage.kind]+'</span></summary><div class="usage-kind-options">'+options+'</div></details></div><button class="btn" type="button" data-usage-refresh>Refresh</button></div>';
-    const note='<p class="pv-help">Anonymous daily resource click totals (UTC). All available history starts with the oldest retained totals. Timing, comparisons and feedback use up to 90 days of detail. Telemetry stores no names, emails, IP addresses or visitor identifiers.</p>';
+    const note='<p class="pv-help">Daily clicks groups timestamped records by California date. Resource chart dates use UTC. All available history starts with the oldest retained totals. Timing, comparisons and feedback use up to 90 days of detail. Telemetry stores no names, emails, IP addresses or visitor identifiers.</p>';
     if(usage.error)return controls+'<div role="alert" class="state"><h2>Usage could not load</h2><p>'+esc(usage.error)+'</p></div>';
     if(!usage.data)return controls+'<div class="state" role="status"><h2>Loading link usage</h2></div>';
     const rows=usage.data.rows.filter(r=>usage.kind==='all'||usage.kind===r.kind),totals={product:0,manual:0,assembly:0,spec:0,isv:0},days=new Map();
     for(const r of rows)totals[r.kind]+=Number(r.clicks)||0;
-    for(const r of usage.data.daily)if(usage.kind==='all'||usage.kind===r.kind)days.set(r.day,(days.get(r.day)||0)+Number(r.clicks));
+    for(const r of usage.data.pacificDaily||[])if(usage.kind==='all'||usage.kind===r.kind)days.set(r.day,(days.get(r.day)||0)+Number(r.clicks));
     const total=Object.values(totals).reduce((a,b)=>a+b,0),cards=[['Total clicks',total],...Object.entries(usageLabels).map(([k,label])=>[label,totals[k]])].map(([label,n])=>'<div class="usage-card"><span>'+label+'</span><strong>'+n.toLocaleString()+'</strong></div>').join('');
     const insights=usageInsights();
     if(!total)return controls+note+usageStorageHtml()+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="state"><h2>No link clicks in this selection</h2><p>Try another period or category.</p></div>';
     const max=Math.max(...days.values(),1);
-    return controls+note+usageStorageHtml()+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="pv-panel"><h2>Daily clicks (UTC)</h2><div class="pscroll"><table class="ptable usage-daily"><thead><tr><th>Date</th><th>Clicks</th><th>Activity</th></tr></thead><tbody>'+[...days].sort((a,b)=>b[0].localeCompare(a[0])).map(([day,n])=>'<tr><td>'+esc(day)+'</td><td><button class="usage-category-link" type="button" data-usage-day="'+esc(day)+'" aria-label="'+n+' clicks on '+esc(day)+' UTC">'+n+'</button></td><td><span class="usage-bar" style="width:'+Math.round(n/max*100)+'%" aria-hidden="true"></span></td></tr>').join('')+'</tbody></table></div></div>';
+    const legacy=(usage.data.undatedClicks||[]).filter(row=>usage.kind==='all'||row.kind===usage.kind);
+    const legacyTotals=new Map();
+    for(const row of legacy)legacyTotals.set(row.day,(legacyTotals.get(row.day)||0)+row.clicks);
+    const legacyNote=legacyTotals.size?'<details><summary>Older clicks with UTC dates only</summary><p class="pv-help">These counts have no individual timestamps, so their California dates are unavailable.</p>'+historyTable(['Date (UTC)','Clicks'],[...legacyTotals].sort((a,b)=>b[0].localeCompare(a[0])))+'</details>':'';
+    return controls+note+usageStorageHtml()+'<div class="usage-stats usage-click-stats">'+cards+'</div>'+insights+usageCategoryPanel()+'<div class="pv-panel"><h2>Daily clicks (California time)</h2><div class="pscroll"><table class="ptable usage-daily"><thead><tr><th>Date</th><th>Clicks</th><th>Activity</th></tr></thead><tbody>'+[...days].sort((a,b)=>b[0].localeCompare(a[0])).map(([day,n])=>'<tr><td>'+esc(day)+'</td><td><button class="usage-category-link" type="button" data-usage-day="'+esc(day)+'" aria-label="'+n+' clicks on '+esc(day)+' California time">'+n+'</button></td><td><span class="usage-bar" style="width:'+Math.round(n/max*100)+'%" aria-hidden="true"></span></td></tr>').join('')+'</tbody></table></div>'+legacyNote+'</div>';
   }
   function reloadUsage(){
     usage.sequence++;usage.loading=false;usage.error='';loadUsage();
