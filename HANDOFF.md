@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## SF-T726025 product link
+
+- Linked the existing SF-T726025 catalog SKU to its official Sunny product page and tested the targeted migration.
+
 ## 2026-12-11: Codex — Publish California Daily clicks
 
 - Site version 107 uses commit `80bbe1ebf692392f5df4368d70f561955702488d` and deployment `appgdep_6b1c40b12b488191bb8c06bc4b724891`.
