@@ -5,6 +5,7 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 ## Daily clicks sort order
 
 - Sort the Daily clicks breakdown rows by their newest click while retaining newest-first times inside each row.
+- Published Site version 112 (51d8926). Verified the live build, desktop and phone screenshots, and all 50 regression suites across the full run and two targeted follow-ups.
 
 ## SF-T726025 product link and assembly guide
 
