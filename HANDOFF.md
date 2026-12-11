@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-11: Codex — Publish California Daily clicks
+
+- Site version 107 uses commit `80bbe1ebf692392f5df4368d70f561955702488d` and deployment `appgdep_6b1c40b12b488191bb8c06bc4b724891`.
+- All 50 regression suites passed. Verified the Pacific date popup, PST/PDT midnight boundaries, timestamp cleanup fallback, screenshots, and the live release.
+
 ## 2026-12-11: Codex — Align Daily clicks to California dates
 
 - Daily clicks uses California calendar dates for timestamped activity. Each date opens a popup with the same day, count, and local click times, including activity recorded after UTC midnight.
