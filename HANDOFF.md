@@ -5,6 +5,7 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 ## Search input and theme menu
 
 - Placed a compact Light/Dark theme toggle at the right of the search box on desktop and mobile. The toggle retains the saved browser preference.
+- Published Site 116 (8db0252). Verified search, icon placement, and preference persistence on the live Site.
 
 ## Appearance preference
 
