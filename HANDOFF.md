@@ -5,6 +5,7 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 ## SF-S026037 manual
 
 - Added the owner-supplied User manual link. The owner requested direct production publication and waived review and checks for this change.
+- Published to the live Site as version 117 (407d73d).
 
 ## Private Test Site
 
