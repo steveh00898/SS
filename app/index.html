@@ -597,8 +597,10 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
 </style>
 
 <style>
-@media(min-width:721px){.top .wrap{flex-wrap:nowrap}}
-#themePreference{margin-left:auto;flex:none;width:auto;max-width:100%;padding:6px 8px;border:1px solid #8d8274;border-radius:6px;background:#fff;color:#212126;font:inherit;font-size:13px}
+.top .wrap{flex-wrap:nowrap}
+#themePreference{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border:1px solid #8d8274;border-radius:50%;background:#fff;color:#212126;cursor:pointer;font:22px/1 Arial,sans-serif}
+#themePreference:focus-visible{outline:2px solid #a61c2e;outline-offset:2px}
+@media(max-width:720px){.top .wrap{flex-wrap:wrap;column-gap:8px}.top .search{flex:1 1 calc(100% - 48px)}}
 </style>
 <script id="theme-startup">
 try {
@@ -617,20 +619,27 @@ try {
       <button class="clear" id="qclear" type="button" aria-label="Clear search" hidden>×</button>
       <ul class="suggest" id="suggest" role="listbox" hidden></ul>
     </div>
-    <select id="themePreference" aria-label="Color theme">
-      <option value="system">Theme: System</option>
-      <option value="light">Theme: Light</option>
-      <option value="dark">Theme: Dark</option>
-    </select>
+    <button id="themePreference" type="button" aria-label="Dark theme" aria-pressed="false" title="Switch to dark theme"><span aria-hidden="true">☾</span></button>
     <script id="theme-control">
-      const themePreference=document.getElementById('themePreference');
-      themePreference.value=document.documentElement.dataset.theme||'system';
-      themePreference.addEventListener('change',()=>{
-        const theme=themePreference.value;
-        if(theme==='system')delete document.documentElement.dataset.theme;
-        else document.documentElement.dataset.theme=theme;
-        try{localStorage.setItem('sunny-theme',theme);}catch{}
-      });
+      (() => {
+        const control=document.getElementById('themePreference');
+        const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+        const isDark=()=> (document.documentElement.dataset.theme||(systemTheme.matches?'dark':'light'))==='dark';
+        const update=()=>{
+          const dark=isDark();
+          control.setAttribute('aria-pressed',String(dark));
+          control.title=dark?'Switch to light theme':'Switch to dark theme';
+          control.firstElementChild.textContent=dark?'☀':'☾';
+        };
+        control.addEventListener('click',()=>{
+          const theme=isDark()?'light':'dark';
+          document.documentElement.dataset.theme=theme;
+          try{localStorage.setItem('sunny-theme',theme);}catch{}
+          update();
+        });
+        systemTheme.addEventListener('change',update);
+        update();
+      })();
     </script>
   </div>
 </header>

@@ -14,11 +14,14 @@ const { chromium } = require('playwright');
     for (const width of [1440, 1024, 390]) {
       await page.setViewportSize({width,height:800});
       const search=page.getByRole('searchbox',{name:'Search products'});
-      const theme=page.getByRole('combobox',{name:'Color theme'});
+      const theme=page.getByRole('button',{name:'Dark theme'});
       const [searchBounds,themeBounds]=await Promise.all([search.boundingBox(),theme.boundingBox()]);
       assert(searchBounds.width>180 && searchBounds.x+searchBounds.width<=width,'search input fits in the viewport');
       assert(themeBounds.x>=0 && themeBounds.x+themeBounds.width<=width,'theme menu fits in the viewport');
-      await theme.selectOption('dark');
+      assert(themeBounds.x>=searchBounds.x+searchBounds.width && Math.abs(themeBounds.y-searchBounds.y)<12,'theme toggle sits beside search');
+      const pressed=await theme.getAttribute('aria-pressed');
+      await theme.click();
+      assert.notEqual(await theme.getAttribute('aria-pressed'),pressed);
       await search.click();
       await search.fill('SF-T724081');
       await search.press('Enter');

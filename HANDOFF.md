@@ -4,7 +4,7 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 
 ## Search input and theme menu
 
-- Constrained the theme menu to its label width so the search field stays visible.
+- Placed a compact Light/Dark theme toggle at the right of the search box on desktop and mobile. The toggle retains the saved browser preference.
 
 ## Appearance preference
 
