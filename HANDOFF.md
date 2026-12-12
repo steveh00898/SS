@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## Private Test Site
+
+- Published the initial private review Site at https://sunny-product-finder-test.steven-peace.chatgpt.site/ (Site version 1, source b763a24). Production remains on version 116.
+- Verified anonymous access is gated, the Test Site has a separate database, and the packaged worker reads the live catalog and blocks catalog writes. Refer to TEST-SITE.md for the owner approval workflow.
+
 ## Search input and theme menu
 
 - Placed a compact Light/Dark theme toggle at the right of the search box on desktop and mobile. The toggle retains the saved browser preference.
