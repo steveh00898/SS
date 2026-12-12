@@ -5,6 +5,7 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 ## Appearance preference
 
 - Added a header theme selector with System, Light and Dark options and browser-local persistence.
+- Published Site 114 (d5acdc5). Verified light and dark persistence live and passed 50 suites across the main run and targeted follow-ups.
 
 ## Daily clicks sort order
 
