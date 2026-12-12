@@ -597,9 +597,10 @@ body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
 </style>
 
 <style>
+@media(min-width:721px){.top .wrap{flex-wrap:nowrap}}
 #themePreference{margin-left:auto;flex:none;max-width:100%;padding:6px 8px;border:1px solid #8d8274;border-radius:6px;background:#fff;color:#212126;font:inherit;font-size:13px}
 </style>
-<script>
+<script id="theme-startup">
 try {
   const savedTheme=localStorage.getItem('sunny-theme');
   if(savedTheme==='light'||savedTheme==='dark')document.documentElement.dataset.theme=savedTheme;
@@ -615,7 +616,7 @@ try {
       <option value="light">Theme: Light</option>
       <option value="dark">Theme: Dark</option>
     </select>
-    <script>
+    <script id="theme-control">
       const themePreference=document.getElementById('themePreference');
       themePreference.value=document.documentElement.dataset.theme||'system';
       themePreference.addEventListener('change',()=>{
