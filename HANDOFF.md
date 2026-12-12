@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## Appearance preference
+
+- Added a header theme selector with System, Light and Dark options and browser-local persistence.
+
 ## Daily clicks sort order
 
 - Sort the Daily clicks breakdown rows by their newest click while retaining newest-first times inside each row.
