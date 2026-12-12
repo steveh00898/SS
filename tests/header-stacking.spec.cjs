@@ -11,6 +11,22 @@ const { chromium } = require('playwright');
     const mock = `window.fetch=async path=>Response.json(path==='/api/session'?{canWrite:true}:${JSON.stringify(rows)});`;
     await page.setContent('<script>'+mock+'</script>'+fs.readFileSync(__dirname+'/../app/index.html','utf8'));
     await page.waitForFunction(()=>document.querySelectorAll('#rows tr').length===156);
+    for (const width of [1440, 1024, 390]) {
+      await page.setViewportSize({width,height:800});
+      const search=page.getByRole('searchbox',{name:'Search products'});
+      const theme=page.getByRole('combobox',{name:'Color theme'});
+      const [searchBounds,themeBounds]=await Promise.all([search.boundingBox(),theme.boundingBox()]);
+      assert(searchBounds.width>180 && searchBounds.x+searchBounds.width<=width,'search input fits in the viewport');
+      assert(themeBounds.x>=0 && themeBounds.x+themeBounds.width<=width,'theme menu fits in the viewport');
+      await theme.selectOption('dark');
+      await search.click();
+      await search.fill('SF-T724081');
+      await search.press('Enter');
+      await page.locator('#rows tr').filter({hasText:'SF-T724081'}).waitFor();
+      await search.fill('');
+      await page.waitForFunction(()=>document.querySelectorAll('#rows tr').length===156);
+    }
+    await page.setViewportSize({width:1440,height:650});
     const scrollbar=page.locator('#catalogScroll');
     await scrollbar.waitFor({state:'visible'});
     await scrollbar.evaluate(bar=>{bar.scrollLeft=bar.scrollWidth;});

@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## Search input and theme menu
+
+- Constrained the theme menu to its label width so the search field stays visible.
+
 ## Appearance preference
 
 - Added a header theme selector with System, Light and Dark options and browser-local persistence.
