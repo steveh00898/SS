@@ -65692,12 +65692,12 @@
       ]
     },
     "resourceLinks": {
-      "manualUrl": null,
+      "manualUrl": "https://share.sunnyfit.com/web_static/op/user_manual/SF-S026037_EN_Manual_12102026.pdf",
       "assemblyUrl": null,
       "manualPage": null,
       "assemblyPage": null,
       "checkedAt": "2026-11-11",
-      "verificationStatus": "unavailable"
+      "verificationStatus": "verified"
     },
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"

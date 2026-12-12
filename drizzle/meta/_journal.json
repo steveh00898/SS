@@ -134,6 +134,13 @@
       "when": 1797016128447,
       "tag": "0018_sf_t726025_photo_price",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1797038038294,
+      "tag": "0019_sf_s026037_user_manual",
+      "breakpoints": true
     }
   ]
 }
