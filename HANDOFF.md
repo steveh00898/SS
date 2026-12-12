@@ -7,6 +7,16 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 - Added the owner-supplied User manual link. The owner requested direct production publication and waived review and checks for this change.
 - Published to the live Site as version 117 (407d73d).
 
+## 2026-12-11: Claude Code — CLAUDE.md follows the Test Site approval workflow
+- Changes: CLAUDE.md no longer says to republish the Claude Artifact after every tested change. Changes are staged on the private Test app first (Codex stages them; Claude Code cannot deploy it), and the live Site and Artifact are published only after the owner says "publish" for the reviewed build. Pushing to main is not publishing.
+- Files: CLAUDE.md, HANDOFF.md
+- Tests: not run (instructions only)
+- Local preview: not checked
+- Claude Artifact: not published (still version 37)
+- Private Site: not published
+- Practice data: not exported (owner decision)
+- Remaining issues: 72 Codex commits since 5dae080 not yet reviewed by Claude Code.
+
 ## Private Test Site
 
 - Published the initial private review Site at https://sunny-product-finder-test.steven-peace.chatgpt.site/ (Site version 1, source b763a24). Production remains on version 116.
