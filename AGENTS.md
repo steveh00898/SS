@@ -2,6 +2,10 @@
 
 This file holds the rules every agent follows. Agent-specific notes live in CLAUDE.md (Claude Code). Read both before starting.
 
+## Production approval
+
+Follow [TEST-SITE.md](TEST-SITE.md). Stage changes for review first. The owner must explicitly approve the reviewed build with “publish” before any production Site or Claude Artifact update. This approval requirement overrides automatic publishing language elsewhere in this file.
+
 ## The project
 
 Sunny Product Finder: a product-learning catalog for sunnyhealthfitness.com.
@@ -19,7 +23,7 @@ Where it is published:
 | Claude Artifact | https://claude.ai/artifact/Eux9EgPAA2p4td6ZLTAyXS | Claude Code only. Published from `dist/artifact/index.html`, built by `node scripts/build-artifact.mjs` (Codex cannot reach it) |
 | Private Site | https://sunny-product-finder.steven-peace.chatgpt.site | Codex only (Claude Code cannot publish it directly). This is the main app. |
 
-The private Site is the main app. The Artifact uses a smaller build of the same `app/index.html`: its ISV rows and manuals load from the Artifact's `reference` database collection, and its fonts from Google Fonts. Keep the embedded constants, the font line and the `initPractice` call in a form `scripts/build-artifact.mjs` can match. Each agent keeps its own preview link current as part of "git push" and "git pull" below; the owner has given standing permission for that. Publish only:
+The private Site is the main app. The Artifact uses a smaller build of the same `app/index.html`: its ISV rows and manuals load from the Artifact's `reference` database collection, and its fonts from Google Fonts. Keep the embedded constants, the font line and the `initPractice` call in a form `scripts/build-artifact.mjs` can match. Use the private Test Site for pre-publication review. Publish to a production target only:
 - from a commit that is already pushed to `main` (record that exact SHA in HANDOFF.md),
 - when every test passes, and
 - when the published app would actually change: compare the last published SHA in HANDOFF.md with `main` for `app/index.html` (and, for the private Site, `server/`, `db/`, `drizzle/`, `data/`). If nothing relevant changed, skip publishing and say so.
@@ -56,7 +60,7 @@ Both agents run this routine every time, before any new work, including when the
    - Run all tests in `tests/`. They must pass every time; report failures with their output instead of re-running.
    - If `app/index.html` changed, check it with `npm run screenshots` (or `npm run preview`).
    - If `data/*.json` changed, compare it read-only with the app database you are responsible for, and list differences. Don't write to either side unless the owner asks.
-6. On "git pull": if your own preview link is behind `main` (its last published SHA in HANDOFF.md vs `main`, rules above) and tests pass, update it. Do this even when no new commits arrived.
+6. On "git pull", review the incoming changes and coordinate the Test Site update for review. Keep production on the last approved build.
 7. Report to the owner before starting new work: commits received and from which agent, what changed in plain language, test and screenshot results, issues found, and publication status of both links (version and SHA each is on, and whether it is behind `main`).
 
 If there are no new commits, say so and skip steps 4 and 5.
