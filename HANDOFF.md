@@ -6,6 +6,7 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 
 - Removed the tier legend and centered the Compare controls, as reviewed in Test Site version 3 (902353e).
 - The owner approved live release and defined “push” as future shorthand for that approval.
+- Published Site version 118 (012e778). Verified the live toolbar and all 50 regression suites, including the updated column-reset placement assertion.
 
 ## SF-S026037 manual
 
