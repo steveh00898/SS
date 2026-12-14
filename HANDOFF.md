@@ -2,6 +2,10 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-14: Compact Compare toolbar
+
+- The owner approved Test version 4 (9ff1ff2) for production. Compare and Confirm comparison share one toolbar with Default columns order at the right edge.
+
 ## 2026-12-14: Center Compare controls
 
 - Removed the tier legend and centered the Compare controls, as reviewed in Test Site version 3 (902353e).

@@ -258,7 +258,12 @@ body.editing .c-act { min-width: 70px; }
 :root[data-theme="dark"]{--tier-high-bg:#173c29;--tier-high-fg:#c2f3d0;--tier-high-border:#397e53;--tier-low-bg:#30323b;--tier-low-fg:#dadce5;--tier-low-border:#565969}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--tier-high-bg:#173c29;--tier-high-fg:#c2f3d0;--tier-high-border:#397e53;--tier-low-bg:#30323b;--tier-low-fg:#dadce5;--tier-low-border:#565969}}
 .spec-legend{display:flex;align-items:center;justify-content:center;gap:12px 20px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--muted)}
-.column-layout-tools{display:flex;justify-content:flex-end;margin-bottom:8px}#compareHint{text-align:center}
+#specLegend{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px 12px;margin-bottom:8px}
+.compare-actions{grid-column:2;display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+.column-layout-tools{grid-column:3;justify-self:end}
+#compareHint{grid-column:1;margin:0;max-width:30ch}
+@media(max-width:1050px){#specLegend{grid-template-columns:minmax(0,1fr) auto}.compare-actions{grid-column:1;justify-content:center}.column-layout-tools{grid-column:2}#compareHint{grid-column:1 / -1;grid-row:2;max-width:none;text-align:center}}
+@media(max-width:720px){body #specLegend{display:none!important}}
 .spec-legend details{flex-basis:100%;font-size:14px;max-width:100%}.spec-legend summary{cursor:pointer;color:var(--fg)}.spec-legend details p{margin:8px 0;max-width:90ch;line-height:1.55}.spec-legend ul{margin:6px 0;padding-left:20px}
 .c-spec{min-width:140px;max-width:205px;font-size:14px;line-height:1.55}.c-spec .spec-value{display:inline-block;padding:6px 9px;border:1px solid transparent;border-radius:4px;max-width:190px;font-weight:500}
 .spec-value.high{background:var(--tier-high-bg);color:var(--tier-high-fg);border-color:var(--tier-high-border)}.spec-value.low{background:var(--tier-low-bg);color:var(--tier-low-fg);border-color:var(--tier-low-border)}.spec-value.unknown{color:var(--muted);font-weight:400}
@@ -562,7 +567,7 @@ html:has(body:is([data-view="usage"],[data-view="spec-usage"])){scroll-padding-t
 #specSearchToggle{text-align:left}
 #sectionTrigger[aria-current=true],#specSearchToggle[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
 body[data-view="spec-search"] .tablebox.catalog-only{display:block!important}
-@media(min-width:721px){body[data-view="spec-search"] #specLegend{display:flex!important}}
+@media(min-width:721px){body[data-view="spec-search"] #specLegend{display:grid!important}}
 .spec-search-panel{min-width:0}
 .ss-controls{background:var(--panel,var(--card));border:1px solid var(--line);border-radius:10px;padding:16px}
 .ss-scope{display:grid;grid-template-columns:minmax(105px,180px) auto minmax(0,1fr);align-items:start;gap:12px}
@@ -701,7 +706,7 @@ try {
     </div>
   </section>
   <input id="practiceImport" type="file" accept=".json,application/json" hidden>
-  <button class="mobile-expand catalog-only" id="toolsExpand" type="button" aria-expanded="false" aria-controls="specLegend">Tiers &amp; Compare <span aria-hidden="true">⌄</span></button><div class="spec-legend catalog-only" id="specLegend" hidden aria-label="Comparison controls"><label class="btn compare-toggle"><input type="checkbox" id="compareToggle">Compare</label><span id="compareStatus" hidden aria-live="polite"></span><button class="btn" id="compareConfirm" type="button" hidden>Confirm comparison</button></div><div class="catalog-only column-layout-tools"><button class="column-reset" id="defaultColumnOrder" type="button" title="Restore the original column order">Default columns order</button></div><p class="pv-help catalog-only" id="compareHint" hidden>Click the product rows you want to compare, then select <strong>Confirm comparison</strong>.</p><div class="tablebox catalog-only">
+  <button class="mobile-expand catalog-only" id="toolsExpand" type="button" aria-expanded="false" aria-controls="specLegend">Tiers &amp; Compare <span aria-hidden="true">⌄</span></button><div class="spec-legend catalog-only" id="specLegend" hidden aria-label="Comparison controls"><p class="pv-help catalog-only" id="compareHint" hidden>Click the product rows you want to compare, then select <strong>Confirm comparison</strong>.</p><div class="compare-actions"><label class="btn compare-toggle"><input type="checkbox" id="compareToggle">Compare</label><span id="compareStatus" hidden aria-live="polite"></span><button class="btn" id="compareConfirm" type="button" hidden>Confirm comparison</button></div><div class="column-layout-tools"><button class="column-reset" id="defaultColumnOrder" type="button" title="Restore the original column order">Default columns order</button></div></div><div class="tablebox catalog-only">
     <table>
       <thead id="catalogHead">
         <tr>
