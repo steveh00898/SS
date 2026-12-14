@@ -5,6 +5,7 @@ Newest entry first. Each agent adds one entry per completed task (format in AGEN
 ## 2026-12-14: Compact Compare toolbar
 
 - The owner approved Test version 4 (9ff1ff2) for production. Compare and Confirm comparison share one toolbar with Default columns order at the right edge.
+- Published and verified live as Site 119 (ae3b0f1). The owner requested focused checks for small UI changes to speed future releases.
 
 ## 2026-12-14: Center Compare controls
 

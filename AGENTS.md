@@ -27,7 +27,7 @@ Where it is published:
 
 The private Site is the main app. The Artifact uses a smaller build of the same `app/index.html`: its ISV rows and manuals load from the Artifact's `reference` database collection, and its fonts from Google Fonts. Keep the embedded constants, the font line and the `initPractice` call in a form `scripts/build-artifact.mjs` can match. Use the private Test Site for pre-publication review. Publish to a production target only:
 - from a commit that is already pushed to `main` (record that exact SHA in HANDOFF.md),
-- when every test passes, and
+- when the checks appropriate to the change pass, as described in TEST-SITE.md, and
 - when the published app would actually change: compare the last published SHA in HANDOFF.md with `main` for `app/index.html` (and, for the private Site, `server/`, `db/`, `drizzle/`, `data/`). If nothing relevant changed, skip publishing and say so.
 
 The owner may still have to approve a credential prompt when Codex publishes; that is Codex's own security setting. Local previews and screenshots are not publishing. Never claim a change is live on a target you did not publish to.
