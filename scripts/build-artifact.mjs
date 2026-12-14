@@ -69,6 +69,11 @@ if(style){
 }
 html=html.replace(script[0],()=>'<script>\n'+compiled.code.replace(/<\/script/gi,'<\\/script')+'</script>');
 
+for(const block of html.matchAll(/(<script id="theme-(?:startup|control)">)([\s\S]*?)<\/script>/g)){
+  const theme=await transform(block[2],{loader:'js',minify:true});
+  html=html.replace(block[0],()=>block[1]+theme.code.trim()+'</script>');
+}
+
 await rm('dist/artifact',{recursive:true,force:true});
 await mkdir('dist/artifact/reference',{recursive:true});
 await writeFile('dist/artifact/index.html',html);
