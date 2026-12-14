@@ -257,9 +257,8 @@ body.editing .c-act { min-width: 70px; }
 :root{--tier-high-bg:#e3f4e8;--tier-high-fg:#175b32;--tier-high-border:#acd8b8;--tier-low-bg:#ececf0;--tier-low-fg:#494b55;--tier-low-border:#d0d1d8}
 :root[data-theme="dark"]{--tier-high-bg:#173c29;--tier-high-fg:#c2f3d0;--tier-high-border:#397e53;--tier-low-bg:#30323b;--tier-low-fg:#dadce5;--tier-low-border:#565969}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--tier-high-bg:#173c29;--tier-high-fg:#c2f3d0;--tier-high-border:#397e53;--tier-low-bg:#30323b;--tier-low-fg:#dadce5;--tier-low-border:#565969}}
-.spec-legend{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--muted)}
-.spec-legend>span{display:inline-flex;align-items:center;gap:7px}.spec-key{width:18px;height:18px;border:1px solid var(--line);border-radius:4px;background:var(--surface)}
-.spec-key.high{background:var(--tier-high-bg);border-color:var(--tier-high-border)}.spec-key.low{background:var(--tier-low-bg);border-color:var(--tier-low-border)}
+.spec-legend{display:flex;align-items:center;justify-content:center;gap:12px 20px;flex-wrap:wrap;margin:0 0 14px;font-size:14px;color:var(--muted)}
+.column-layout-tools{display:flex;justify-content:flex-end;margin-bottom:8px}#compareHint{text-align:center}
 .spec-legend details{flex-basis:100%;font-size:14px;max-width:100%}.spec-legend summary{cursor:pointer;color:var(--fg)}.spec-legend details p{margin:8px 0;max-width:90ch;line-height:1.55}.spec-legend ul{margin:6px 0;padding-left:20px}
 .c-spec{min-width:140px;max-width:205px;font-size:14px;line-height:1.55}.c-spec .spec-value{display:inline-block;padding:6px 9px;border:1px solid transparent;border-radius:4px;max-width:190px;font-weight:500}
 .spec-value.high{background:var(--tier-high-bg);color:var(--tier-high-fg);border-color:var(--tier-high-border)}.spec-value.low{background:var(--tier-low-bg);color:var(--tier-low-fg);border-color:var(--tier-low-border)}.spec-value.unknown{color:var(--muted);font-weight:400}
@@ -702,7 +701,7 @@ try {
     </div>
   </section>
   <input id="practiceImport" type="file" accept=".json,application/json" hidden>
-  <button class="mobile-expand catalog-only" id="toolsExpand" type="button" aria-expanded="false" aria-controls="specLegend">Tiers &amp; Compare <span aria-hidden="true">⌄</span></button><div class="spec-legend catalog-only" id="specLegend" hidden aria-label="Specification highlights"><span><i class="spec-key high" aria-hidden="true"></i>Highest tier</span><span><i class="spec-key" aria-hidden="true"></i>Mid tier / unranked</span><span><i class="spec-key low" aria-hidden="true"></i>Lowest tier</span><label class="btn compare-toggle"><input type="checkbox" id="compareToggle">Compare</label><span id="compareStatus" hidden aria-live="polite"></span><button class="btn" id="compareConfirm" type="button" hidden>Confirm comparison</button><button class="column-reset" id="defaultColumnOrder" type="button" title="Restore the original column order">Default columns order</button></div><div class="tablebox catalog-only">
+  <button class="mobile-expand catalog-only" id="toolsExpand" type="button" aria-expanded="false" aria-controls="specLegend">Tiers &amp; Compare <span aria-hidden="true">⌄</span></button><div class="spec-legend catalog-only" id="specLegend" hidden aria-label="Comparison controls"><label class="btn compare-toggle"><input type="checkbox" id="compareToggle">Compare</label><span id="compareStatus" hidden aria-live="polite"></span><button class="btn" id="compareConfirm" type="button" hidden>Confirm comparison</button></div><div class="catalog-only column-layout-tools"><button class="column-reset" id="defaultColumnOrder" type="button" title="Restore the original column order">Default columns order</button></div><p class="pv-help catalog-only" id="compareHint" hidden>Click the product rows you want to compare, then select <strong>Confirm comparison</strong>.</p><div class="tablebox catalog-only">
     <table>
       <thead id="catalogHead">
         <tr>
@@ -1357,6 +1356,7 @@ try {
     $('#compareConfirm').disabled=state.compareSelected.size===0;
     $('#compareConfirm').textContent=state.compareConfirmed?'Update comparison':'Confirm comparison';
     $('#compareConfirm').classList.toggle('primary',state.compareConfirmed);
+    $('#compareHint').hidden=!state.compareMode||state.compareConfirmed;
     $('#compareStatus').hidden=!state.compareMode;
     $('#compareStatus').textContent=state.compareSelected.size+' selected'+(state.compareConfirmed?' · Comparing selected items':'');
     const list = visible();

@@ -1,5 +1,7 @@
 # Claude Code notes for Sunny Product Finder
 
+**Owner command:** A direct instruction from the owner to say “push” means publish the reviewed update live. Git commands run by an agent do not constitute approval.
+
 Follow AGENTS.md: it holds the shared rules for every agent (sync, one agent at a time, tests, canonical catalog, HANDOFF.md, commit trailer, publishing). This file only adds what is specific to Claude Code.
 
 ## Claude-specific

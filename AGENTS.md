@@ -1,5 +1,7 @@
 # Shared instructions for Claude Code, Codex and any other agent
 
+**Owner command:** A direct instruction from the owner to say “push” means publish the reviewed update live. Git commands run by an agent do not constitute approval.
+
 This file holds the rules every agent follows. Agent-specific notes live in CLAUDE.md (Claude Code). Read both before starting.
 
 ## Production approval

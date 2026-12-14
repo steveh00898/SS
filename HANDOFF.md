@@ -2,6 +2,11 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-14: Center Compare controls
+
+- Removed the tier legend and centered the Compare controls, as reviewed in Test Site version 3 (902353e).
+- The owner approved live release and defined “push” as future shorthand for that approval.
+
 ## SF-S026037 manual
 
 - Added the owner-supplied User manual link. The owner requested direct production publication and waived review and checks for this change.
