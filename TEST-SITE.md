@@ -1,5 +1,7 @@
 # Test app and publication approval
 
+For catalog-wide verification, randomly sample one product from each category. Run an exhaustive catalog sweep only when the owner explicitly requests it.
+
 **Owner command:** A direct instruction from the owner to say “push” means publish the reviewed update live. Git commands run by an agent do not constitute approval.
 
 Test app: https://sunny-product-finder-test.steven-peace.chatgpt.site/
