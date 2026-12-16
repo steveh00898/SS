@@ -141,6 +141,13 @@
       "when": 1797038038294,
       "tag": "0019_sf_s026037_user_manual",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1797379865634,
+      "tag": "0020_sf_b224027_user_manual",
+      "breakpoints": true
     }
   ]
 }
