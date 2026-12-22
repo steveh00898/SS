@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-22: Claude Code — git pull: review through 16f6e4f
+
+- Reviewed the 13 commits after 7fc298f in detail, and the earlier Codex commits since 5dae080 through their HANDOFF entries, test changes and server route changes. No code problems found. Both runtime paths are intact, and the new usage history, Spec Search usage and screenshot-viewing routes are admin-only.
+- Tests at 16f6e4f: 49 of 50 suites passed. The remaining suite, off-sunny-isv, passed as a sample of one random product per category instead of the full sweep. Screenshots rendered.
+- Private Site: the live page is stamped 16f6e4f (2026-12-21), and its product links, manuals, prices and Product Specs match the repo. No HANDOFF entry records the releases after Site 119 (SF-RB420032, SF-T1407SMART, SF-B224027, SF-B126029, SF-PM20). Codex: please add the Site version and the owner approval for them.
+- Claude Artifact: still version 38 (1794946529-d808), read only, nothing written. Behind the repo on 885 specDetails, 28 product links, 6 resource links, the SF-E326015GY SKU, and the SF-T726025 price and photo. SF-T722076, SF-T725067, SF-T724011 and SF-T722021 hold different treadmillSpecs in the Artifact; check them before a sync. Awaiting the owner's "publish".
+- Correction: the 7fc298f entry gave the Artifact as version 37. It was already version 38.
+- Practice data: not exported (owner decision).
+
 ## 2026-12-14: Compact Compare toolbar
 
 - The owner approved Test version 4 (9ff1ff2) for production. Compare and Confirm comparison share one toolbar with Default columns order at the right edge.
