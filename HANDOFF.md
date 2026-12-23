@@ -2,6 +2,12 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-23: Codex — Published retirement update live
+
+- Private Site version 126 published successfully from GitHub commit 2532fedf3ce13c9fdfea72db18d440f5dc2bf10c, following owner approval “push”. Test version 8 retained for review.
+- Verified signed-in live Accounts, Catalog Usage Analysis and Spec Usage Analysis; their existing records loaded, and the live dropdown has no Model Practice or Progress entry.
+- Claude Artifact version 39 remains pending Claude Code sync. Practice data: not exported (owner decision).
+
 ## 2026-12-23: Codex — Retire Model Practice and Progress
 
 - Changes: removed the learner-facing practice and progress pages, quiz and study logic, and automatic personal practice loading. The admin-only historical Accounts view, Catalog Usage Analysis, Spec Usage Analysis and existing database records are retained. Updated both runtime builds, test review admin session, screenshots and maintenance guidance to retire photo masking for new products.
