@@ -2,6 +2,15 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-22: Claude Code — Publish Claude Artifact version 39
+
+- The owner reviewed the candidate and said "Publish". PUBLISHED version 39 (id 1797984481-3169) from dist/artifact/index.html built at 45af21c (app code identical to 16f6e4f, 299,744 characters).
+- Data: 885 items updated with version-pinned writes after confirming none had changed since version 38. Includes the 11-category specDetails, 28 product links, 6 resourceLinks, SKU SF-E326015GY, photo masks for SF-T7718 and SF-T726025, and the SF-T726025 price and owner photo (asset ea1a7504c6bad630b35dcdbd0ab7585a). All 27 reference documents replaced (version 1cfc61be9553ef60).
+- The four treadmillSpecs differences noted below were not lost edits: the same values are in productSpecs. Left as they are.
+- Verification: all 889 items and 27 reference documents read back equal to the approved data, and the live page hash matches the approved build. The page with the live data passed desktop and phone checks locally, one random product per category. Not checked in a signed-in claude.ai session.
+- Page size is 256 characters under the 300,000 limit in tests/artifact-build.spec.cjs. The next app change needs trimming or an owner decision on the limit.
+- Private Site: not changed. Practice data: not exported (owner decision).
+
 ## 2026-12-22: Claude Code — git pull: review through 16f6e4f
 
 - Reviewed the 13 commits after 7fc298f in detail, and the earlier Codex commits since 5dae080 through their HANDOFF entries, test changes and server route changes. No code problems found. Both runtime paths are intact, and the new usage history, Spec Search usage and screenshot-viewing routes are admin-only.
