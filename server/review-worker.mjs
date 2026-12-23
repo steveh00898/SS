@@ -6,7 +6,10 @@ export function reviewWorker(app, drafts = {}, upstream = fetch) {
     async fetch(request, env) {
       const { pathname } = new URL(request.url);
       if (pathname === '/api/session') {
-        return Response.json({ canWrite: false, admin: false, practice: false });
+        const response = await app.fetch(request, env);
+        if (!response.ok) return response;
+        const session = await response.json();
+        return Response.json({ ...session, canWrite: false, practice: false });
       }
       if (request.method !== 'GET' && (pathname.startsWith('/api/items') || pathname.startsWith('/api/assets'))) {
         return Response.json({ error: 'Catalog edits for review are prepared as draft data.' }, { status: 403 });

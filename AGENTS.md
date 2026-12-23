@@ -27,7 +27,7 @@ Where it is published:
 | Claude Artifact | https://claude.ai/artifact/Eux9EgPAA2p4td6ZLTAyXS | Claude Code only. Published from `dist/artifact/index.html`, built by `node scripts/build-artifact.mjs` (Codex cannot reach it) |
 | Private Site | https://sunny-product-finder.steven-peace.chatgpt.site | Codex only (Claude Code cannot publish it directly). This is the main app. |
 
-The private Site is the main app. The Artifact uses a smaller build of the same `app/index.html`: its ISV rows and manuals load from the Artifact's `reference` database collection, and its fonts from Google Fonts. Keep the embedded constants, the font line and the `initPractice` call in a form `scripts/build-artifact.mjs` can match. Use the private Test Site for pre-publication review. Publish to a production target only:
+The private Site is the main app. The Artifact uses a smaller build of the same `app/index.html`: its ISV rows and manuals load from the Artifact's `reference` database collection, and its fonts from Google Fonts. Keep the embedded constants, the font line and the `initNavigation` call in a form `scripts/build-artifact.mjs` can match. Use the private Test Site for pre-publication review. Publish to a production target only:
 - from a commit that is already pushed to `main` (record that exact SHA in HANDOFF.md),
 - when the checks appropriate to the change pass, as described in TEST-SITE.md, and
 - when the published app would actually change: compare the last published SHA in HANDOFF.md with `main` for `app/index.html` (and, for the private Site, `server/`, `db/`, `drizzle/`, `data/`). If nothing relevant changed, skip publishing and say so.
@@ -81,15 +81,15 @@ If there are no new commits, say so and skip steps 4 and 5.
 - The two app databases can also hold edits made inside the apps. Before writing to either database, read it, compare it with `data/*.json`, and bring any app-only edits into the repository first (or ask the owner which version wins). Never overwrite database edits blindly, and pin writes to the version you read.
 - Each category matches the product cards shown on page 1 of the collection the sunnyhealthfitness.com homepage category row links to, not the `products.json` feed.
 - Product pictures: the product's first image, trimmed to the product with 4% padding on a white 4:3 canvas, 1200x900 JPEG.
-- Every picture has `photoChecked: true` once someone has looked for printed text, and `photoMasks` boxes over any printed SKU/model number (`sku`), product name or product-type word or weight (`name`) and price (`price`), as `[x, y, w, h]` fractions of the picture. A new or replaced picture needs the same check before `photoChecked` is set. SKU practice always displays the photo and covers marked areas for the fields being asked. Masks added in an app (**Hide part of photo**) are app-only edits: bring them into `data/*.json`.
+- Model Practice and Progress have been retired. New and replaced images no longer require printed-answer review or photo masks. Preserve existing metadata when editing other fields.
 
 ## SKU practice data
 
-Each app saves practice results per signed-in user in its own database (README.md, "SKU practice").
+Historical practice results remain in their original databases (README.md, "SKU practice").
 
 Owner decision (2026-11-06):
 
-- Each user can view only their own results; one user must never be able to view another's. Admins keep the private Site's **Accounts** view of every learner.
+- Admins retain the private Site’s historical **Accounts** view. The retired learner UI no longer loads or saves practice results.
 - Do not export practice results to this public repository, including the owner's own, unless the owner asks again. Reports say "Practice data: not exported (owner decision)".
 - `practice-data/` and `npm run practice-report` stay in place but are not part of any routine.
 
@@ -119,4 +119,4 @@ Newest entry first; never rewrite older entries (fixing a factual mistake, such 
 ```
 
 ## Off Sunny web image priority
-Before every new off-Sunny-web import, search sunnyhealthfitness.com by the exact model number. Prefer a verified exact-SKU variant image on an official product page; an exact-model official manual/assembly page is also acceptable. Never substitute a SMART model, accessory or different variant merely returned by search. If no exact official image can be verified, extract the product image from the specification sheet, excluding template diagrams. If neither exists, display Image unavailable. Record source URL/object, exact-model evidence and asset hash; inspect/mask printed model/name/price text for practice. Preserve current entries and custom uploaded images. Finding an official page does not automatically reclassify the source group.
+Before every new off-Sunny-web import, search sunnyhealthfitness.com by the exact model number. Prefer a verified exact-SKU variant image on an official product page; an exact-model official manual/assembly page is also acceptable. Never substitute a SMART model, accessory or different variant merely returned by search. If no exact official image can be verified, extract the product image from the specification sheet, excluding template diagrams. If neither exists, display Image unavailable. Record source URL/object, exact-model evidence and asset hash. Preserve current entries and custom uploaded images. Finding an official page does not automatically reclassify the source group.

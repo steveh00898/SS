@@ -57,7 +57,7 @@ once('  async function boot() {',`  // Artifact build only: reference rows too l
     if(Object.keys(expected).some(key=>expected[key]!==seen[key])){$("#banner").hidden=false;$("#banner").textContent="Some ISV and manual references couldn't load. Reload the page to try again.";}
   }
   async function boot() {`);
-once('    initPractice(artifactRuntime, db, user);','    await loadReference(db);\n    initPractice(artifactRuntime, db, user);');
+once('    initNavigation(artifactRuntime, db, user);','    await loadReference(db);\n    initNavigation(artifactRuntime, db, user);');
 
 const script=html.match(/<script>\r?\n([\s\S]*?)<\/script>/);
 if(!script)throw Error('Artifact script not found');

@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-23: Codex — Retire Model Practice and Progress
+
+- Changes: removed the learner-facing practice and progress pages, quiz and study logic, and automatic personal practice loading. The admin-only historical Accounts view, Catalog Usage Analysis, Spec Usage Analysis and existing database records are retained. Updated both runtime builds, test review admin session, screenshots and maintenance guidance to retire photo masking for new products.
+- Verification: retired routes, historical Accounts, Artifact runtime retirement, Spec Search/Compare/export, Catalog Usage Analysis, Spec Usage Analysis and Artifact admin link tests passed; desktop and phone catalog screenshots rendered. The owner reviewed private Test version 8 (3d4a027) with all three admin tabs visible and approved production publication by saying “push”.
+- Practice data: not exported (owner decision). Claude Artifact: awaiting Claude Code sync.
+- Private Site: production publication approved; deployment result will be recorded in follow-up.
+
 ## 2026-12-22: Claude Code — Publish Claude Artifact version 39
 
 - The owner reviewed the candidate and said "Publish". PUBLISHED version 39 (id 1797984481-3169) from dist/artifact/index.html built at 45af21c (app code identical to 16f6e4f, 299,744 characters).
