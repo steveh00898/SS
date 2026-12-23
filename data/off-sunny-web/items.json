@@ -25434,7 +25434,7 @@
     "price": null,
     "priceChecked": true,
     "url": "",
-    "imageUrl": "/api/catalog-images/off-sunny-web/off-sunny-sf-a026020-batch5-v1.jpg",
+    "imageUrl": "https://sunnyhealthfitness.com/cdn/shop/files/SF-A026020_a892b0ee-8ada-4e3d-a412-8a2520a9eeaa_750x.png?v=1797960340",
     "imageAssetId": null,
     "photoChecked": false,
     "photoMasks": null,
@@ -25773,9 +25773,9 @@
       "dimensionOrder": "Source dimensions; order and units are retained as written."
     },
     "resourceLinks": {
-      "manualUrl": null,
+      "manualUrl": "https://share.sunnyfit.com/web_static/op/user_manual/SF-B125071_EN_20261217_V1.0.pdf",
       "assemblyUrl": null,
-      "manualPage": null,
+      "manualPage": "https://sunnyhealthfitness.com/blogs/assembly-guides/sf-b125071",
       "assemblyPage": null,
       "checkedAt": "2026-11-06",
       "verificationStatus": "verified"
@@ -71590,5 +71590,33 @@
     },
     "createdAt": "2026-11-11T00:00:00Z",
     "updatedAt": "2026-11-11T00:00:00Z"
+  },
+  {
+    "id": "off-sunny-sf-e326040",
+    "sku": "SF-E326040",
+    "name": "Sunny Health & Fitness 2-in-1 Elliptical Bike Trainer",
+    "category": "Ellipticals",
+    "catalogSource": "off-sunny-web",
+    "sourceFile": "ISV 4.0.xlsx",
+    "importBatch": "isv-shf-december",
+    "price": null,
+    "priceChecked": false,
+    "url": "",
+    "imageUrl": "",
+    "imageAssetId": null,
+    "imageAvailability": "unavailable",
+    "resourceLinks": {
+      "manualUrl": "https://share.sunnyfit.com/web_static/op/user_manual/SF-E326040_EN_Manual_V1.0_12172026.pdf",
+      "manualPage": "https://sunnyhealthfitness.com/blogs/assembly-guides/sf-e326040",
+      "verificationStatus": "verified"
+    },
+    "specDetails": {
+      "version": 1,
+      "masterTemplate": "master-spec-workbook-v2",
+      "values": {},
+      "evidence": {},
+      "sources": [],
+      "notes": []
+    }
   }
 ]

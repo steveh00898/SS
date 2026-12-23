@@ -2,6 +2,13 @@
 
 Newest entry first. Each agent adds one entry per completed task (format in AGENTS.md); older entries are never rewritten.
 
+## 2026-12-23: Codex — December SHF and Shopify update
+
+- Test Site version 9 (192ce6c) deployed for review. Production publication awaits owner approval.
+- Existing ISV layouts retained. Filled 6,511 empty values and revised 812 populated values across 425 catalog records. Preserved prior values for blank SHF cells and matched around the inserted HR200 column.
+- Added ISV records for SF-E326015GY, SF-T724043 and new elliptical SF-E326040. Updated SF-B125071 and SF-E326040 manuals and SF-A026020 image. Confirmed SF-PM20 already uses the official V3.1 manual.
+- Verified embedded snapshots, unchanged templates, data preservation and test catalog response, including one sample per category. Practice data was not exported.
+
 ## 2026-12-23: Codex — Published retirement update live
 
 - Private Site version 126 published successfully from GitHub commit 2532fedf3ce13c9fdfea72db18d440f5dc2bf10c, following owner approval “push”. Test version 8 retained for review.

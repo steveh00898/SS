@@ -27,7 +27,11 @@ export function reviewWorker(app, drafts = {}, upstream = fetch) {
           if (!response.ok) throw Error('Live catalog unavailable');
           const products = await response.json();
           if (!Array.isArray(products)) throw Error('Unexpected catalog response');
-          return Response.json(products.map(product => ({ ...product, ...drafts[product.id], id: product.id })), {
+          const existingIds = new Set(products.map(product => product.id));
+          const additions = Object.entries(drafts).filter(([id, product]) =>
+            !existingIds.has(id) && product.id === id && product.sku && product.name && product.category
+          ).map(([, product]) => product);
+          return Response.json([...products.map(product => ({ ...product, ...drafts[product.id], id: product.id })), ...additions], {
             headers: { 'Cache-Control': 'no-store' }
           });
         } catch {

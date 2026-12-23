@@ -3,10 +3,10 @@
     "file": "ISV 4.0.xlsx",
     "sheet": "SHF",
     "columns": "A:FN",
-    "sha256": "66c0c25dee9c35fefe083cdc03918498405727529e6e2f072e76a8ff13c5fb5a"
+    "sha256": "662beb5fb039de7ea7ce6a69028456aa44aa162983ed41825eec9eace5884d6c"
   },
-  "catalogRecords": 733,
-  "matched": 726,
+  "catalogRecords": 734,
+  "matched": 729,
   "rules": "Exact text preferred; otherwise whitespace and NO./SF-prefix typography only. Internal hyphens, numeric digits and SMART/color/size suffixes are preserved. Only explicit NO. 089 COMBO / NO. 089-COMBO alias is allowed, verified against the V3 filename and resistance tube set identity. Ambiguous/missing models are not substituted.",
   "items": [
     {
@@ -135,14 +135,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 425,
+          "row": 426,
           "model": "SF-E3872"
         }
       ],
-      "row": 425,
+      "row": 426,
       "workbookModel": "SF-E3872",
       "matchMethod": "exact text",
-      "evidence": "SHF!A425"
+      "evidence": "SHF!A426"
     },
     {
       "id": "off-sunny-sf-e3875",
@@ -150,14 +150,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 427,
+          "row": 428,
           "model": "SF-E3875"
         }
       ],
-      "row": 427,
+      "row": 428,
       "workbookModel": "SF-E3875",
       "matchMethod": "exact text",
-      "evidence": "SHF!A427"
+      "evidence": "SHF!A428"
     },
     {
       "id": "off-sunny-sf-b122061",
@@ -180,14 +180,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 740,
+          "row": 742,
           "model": "SF-T7515"
         }
       ],
-      "row": 740,
+      "row": 742,
       "workbookModel": "SF-T7515",
       "matchMethod": "exact text",
-      "evidence": "SHF!A740"
+      "evidence": "SHF!A742"
     },
     {
       "id": "off-sunny-sf-t7515smart",
@@ -195,14 +195,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 741,
+          "row": 743,
           "model": "SF-T7515SMART"
         }
       ],
-      "row": 741,
+      "row": 743,
       "workbookModel": "SF-T7515SMART",
       "matchMethod": "exact text",
-      "evidence": "SHF!A741"
+      "evidence": "SHF!A743"
     },
     {
       "id": "off-sunny-sf-xfa008",
@@ -210,14 +210,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 841,
+          "row": 843,
           "model": "SF-XFA008"
         }
       ],
-      "row": 841,
+      "row": 843,
       "workbookModel": "SF-XFA008",
       "matchMethod": "exact text",
-      "evidence": "SHF!A841"
+      "evidence": "SHF!A843"
     },
     {
       "id": "off-sunny-sf-a023047",
@@ -240,14 +240,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 827,
+          "row": 829,
           "model": "SF-XF924016"
         }
       ],
-      "row": 827,
+      "row": 829,
       "workbookModel": "SF-XF924016",
       "matchMethod": "exact text",
-      "evidence": "SHF!A827"
+      "evidence": "SHF!A829"
     },
     {
       "id": "off-sunny-no-082",
@@ -351,7 +351,7 @@
       ],
       "row": 91,
       "workbookModel": "NO. 089-COMBO",
-      "matchMethod": "verified NO. 089 COMBO / NO. 089-COMBO source-filename alias",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A91"
     },
     {
@@ -546,7 +546,7 @@
       ],
       "row": 115,
       "workbookModel": "NO. 121",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A115"
     },
     {
@@ -576,7 +576,7 @@
       ],
       "row": 28,
       "workbookModel": "NO. 012-S",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A28"
     },
     {
@@ -591,7 +591,7 @@
       ],
       "row": 31,
       "workbookModel": "NO. 021-10-PAIR",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A31"
     },
     {
@@ -606,7 +606,7 @@
       ],
       "row": 33,
       "workbookModel": "NO. 021-5-PAIR",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A33"
     },
     {
@@ -621,7 +621,7 @@
       ],
       "row": 34,
       "workbookModel": "NO. 021-8-PAIR",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A34"
     },
     {
@@ -666,7 +666,7 @@
       ],
       "row": 70,
       "workbookModel": "NO. 077PLUS",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A70"
     },
     {
@@ -801,7 +801,7 @@
       ],
       "row": 136,
       "workbookModel": "P2100SMART",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A136"
     },
     {
@@ -855,14 +855,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 615,
+          "row": 616,
           "model": "SF-RW5639"
         }
       ],
-      "row": 615,
+      "row": 616,
       "workbookModel": "SF-RW5639",
       "matchMethod": "exact text",
-      "evidence": "SHF!A615"
+      "evidence": "SHF!A616"
     },
     {
       "id": "off-sunny-sf-s020027",
@@ -870,14 +870,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 647,
+          "row": 648,
           "model": "SF-S020027"
         }
       ],
-      "row": 647,
+      "row": 648,
       "workbookModel": "SF-S020027",
       "matchMethod": "exact text",
-      "evidence": "SHF!A647"
+      "evidence": "SHF!A648"
     },
     {
       "id": "off-sunny-sf-s020065",
@@ -885,14 +885,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 649,
+          "row": 650,
           "model": "SF-S020065"
         }
       ],
-      "row": 649,
+      "row": 650,
       "workbookModel": "SF-S020065",
       "matchMethod": "exact text",
-      "evidence": "SHF!A649"
+      "evidence": "SHF!A650"
     },
     {
       "id": "off-sunny-sf-s0979",
@@ -900,14 +900,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 678,
+          "row": 679,
           "model": "SF-S0979"
         }
       ],
-      "row": 678,
+      "row": 679,
       "workbookModel": "SF-S0979",
       "matchMethod": "exact text",
-      "evidence": "SHF!A678"
+      "evidence": "SHF!A679"
     },
     {
       "id": "off-sunny-sf-b0960",
@@ -1176,7 +1176,7 @@
       ],
       "row": 193,
       "workbookModel": "SF-B0418SMART",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A193"
     },
     {
@@ -1491,7 +1491,7 @@
       ],
       "row": 289,
       "workbookModel": "SF-B901SMART",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A289"
     },
     {
@@ -1901,9 +1901,18 @@
     },
     {
       "id": "off-sunny-sf-e326015-gy",
-      "sku": "SF-E326015-GY",
-      "status": "missing",
-      "candidates": []
+      "sku": "SF-E326015GY",
+      "status": "matched",
+      "candidates": [
+        {
+          "row": 409,
+          "model": "SF-E326015GY"
+        }
+      ],
+      "row": 409,
+      "workbookModel": "SF-E326015GY",
+      "matchMethod": "exact text",
+      "evidence": "SHF!A409"
     },
     {
       "id": "off-sunny-sf-e3810",
@@ -1911,14 +1920,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 421,
+          "row": 422,
           "model": "SF-E3810"
         }
       ],
-      "row": 421,
+      "row": 422,
       "workbookModel": "SF-E3810",
       "matchMethod": "exact text",
-      "evidence": "SHF!A421"
+      "evidence": "SHF!A422"
     },
     {
       "id": "off-sunny-sf-e3865",
@@ -1926,14 +1935,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 424,
+          "row": 425,
           "model": "SF-E3865"
         }
       ],
-      "row": 424,
+      "row": 425,
       "workbookModel": "SF-E3865",
       "matchMethod": "exact text",
-      "evidence": "SHF!A424"
+      "evidence": "SHF!A425"
     },
     {
       "id": "off-sunny-sf-e3872-smart",
@@ -1941,14 +1950,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 426,
+          "row": 427,
           "model": "SF-E3872SMART"
         }
       ],
-      "row": 426,
+      "row": 427,
       "workbookModel": "SF-E3872SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A426"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A427"
     },
     {
       "id": "off-sunny-sf-eb02-l",
@@ -1956,14 +1965,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 455,
+          "row": 456,
           "model": "SF-EB02-L"
         }
       ],
-      "row": 455,
+      "row": 456,
       "workbookModel": "SF-EB02-L",
       "matchMethod": "exact text",
-      "evidence": "SHF!A455"
+      "evidence": "SHF!A456"
     },
     {
       "id": "off-sunny-sf-eb02-m",
@@ -1971,14 +1980,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 456,
+          "row": 457,
           "model": "SF-EB02-M"
         }
       ],
-      "row": 456,
+      "row": 457,
       "workbookModel": "SF-EB02-M",
       "matchMethod": "exact text",
-      "evidence": "SHF!A456"
+      "evidence": "SHF!A457"
     },
     {
       "id": "off-sunny-sf-eb02-s",
@@ -1986,14 +1995,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 457,
+          "row": 458,
           "model": "SF-EB02-S"
         }
       ],
-      "row": 457,
+      "row": 458,
       "workbookModel": "SF-EB02-S",
       "matchMethod": "exact text",
-      "evidence": "SHF!A457"
+      "evidence": "SHF!A458"
     },
     {
       "id": "off-sunny-sf-eb03-4",
@@ -2001,14 +2010,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 465,
+          "row": 466,
           "model": "SF-EB03-4"
         }
       ],
-      "row": 465,
+      "row": 466,
       "workbookModel": "SF-EB03-4",
       "matchMethod": "exact text",
-      "evidence": "SHF!A465"
+      "evidence": "SHF!A466"
     },
     {
       "id": "off-sunny-sf-eb03-6",
@@ -2016,14 +2025,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 466,
+          "row": 467,
           "model": "SF-EB03-6"
         }
       ],
-      "row": 466,
+      "row": 467,
       "workbookModel": "SF-EB03-6",
       "matchMethod": "exact text",
-      "evidence": "SHF!A466"
+      "evidence": "SHF!A467"
     },
     {
       "id": "off-sunny-sf-eb03-8",
@@ -2031,14 +2040,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 467,
+          "row": 468,
           "model": "SF-EB03-8"
         }
       ],
-      "row": 467,
+      "row": 468,
       "workbookModel": "SF-EB03-8",
       "matchMethod": "exact text",
-      "evidence": "SHF!A467"
+      "evidence": "SHF!A468"
     },
     {
       "id": "off-sunny-sf-eb03-10",
@@ -2046,14 +2055,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 459,
+          "row": 460,
           "model": "SF-EB03-10"
         }
       ],
-      "row": 459,
+      "row": 460,
       "workbookModel": "SF-EB03-10",
       "matchMethod": "exact text",
-      "evidence": "SHF!A459"
+      "evidence": "SHF!A460"
     },
     {
       "id": "off-sunny-sf-eb03-12",
@@ -2061,14 +2070,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 460,
+          "row": 461,
           "model": "SF-EB03-12"
         }
       ],
-      "row": 460,
+      "row": 461,
       "workbookModel": "SF-EB03-12",
       "matchMethod": "exact text",
-      "evidence": "SHF!A460"
+      "evidence": "SHF!A461"
     },
     {
       "id": "off-sunny-sf-eb03-15",
@@ -2076,14 +2085,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 461,
+          "row": 462,
           "model": "SF-EB03-15"
         }
       ],
-      "row": 461,
+      "row": 462,
       "workbookModel": "SF-EB03-15",
       "matchMethod": "exact text",
-      "evidence": "SHF!A461"
+      "evidence": "SHF!A462"
     },
     {
       "id": "off-sunny-sf-eb03-20",
@@ -2091,14 +2100,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 462,
+          "row": 463,
           "model": "SF-EB03-20"
         }
       ],
-      "row": 462,
+      "row": 463,
       "workbookModel": "SF-EB03-20",
       "matchMethod": "exact text",
-      "evidence": "SHF!A462"
+      "evidence": "SHF!A463"
     },
     {
       "id": "off-sunny-sf-eb03-25",
@@ -2106,14 +2115,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 463,
+          "row": 464,
           "model": "SF-EB03-25"
         }
       ],
-      "row": 463,
+      "row": 464,
       "workbookModel": "SF-EB03-25",
       "matchMethod": "exact text",
-      "evidence": "SHF!A463"
+      "evidence": "SHF!A464"
     },
     {
       "id": "off-sunny-sf-eb03-30",
@@ -2121,14 +2130,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 464,
+          "row": 465,
           "model": "SF-EB03-30"
         }
       ],
-      "row": 464,
+      "row": 465,
       "workbookModel": "SF-EB03-30",
       "matchMethod": "exact text",
-      "evidence": "SHF!A464"
+      "evidence": "SHF!A465"
     },
     {
       "id": "off-sunny-sf-eb04-10",
@@ -2136,14 +2145,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 468,
+          "row": 469,
           "model": "SF-EB04-10"
         }
       ],
-      "row": 468,
+      "row": 469,
       "workbookModel": "SF-EB04-10",
       "matchMethod": "exact text",
-      "evidence": "SHF!A468"
+      "evidence": "SHF!A469"
     },
     {
       "id": "off-sunny-sf-eb04-15",
@@ -2151,14 +2160,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 469,
+          "row": 470,
           "model": "SF-EB04-15"
         }
       ],
-      "row": 469,
+      "row": 470,
       "workbookModel": "SF-EB04-15",
       "matchMethod": "exact text",
-      "evidence": "SHF!A469"
+      "evidence": "SHF!A470"
     },
     {
       "id": "off-sunny-sf-eb04-20",
@@ -2166,14 +2175,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 470,
+          "row": 471,
           "model": "SF-EB04-20"
         }
       ],
-      "row": 470,
+      "row": 471,
       "workbookModel": "SF-EB04-20",
       "matchMethod": "exact text",
-      "evidence": "SHF!A470"
+      "evidence": "SHF!A471"
     },
     {
       "id": "off-sunny-sf-eb04-25",
@@ -2181,14 +2190,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 471,
+          "row": 472,
           "model": "SF-EB04-25"
         }
       ],
-      "row": 471,
+      "row": 472,
       "workbookModel": "SF-EB04-25",
       "matchMethod": "exact text",
-      "evidence": "SHF!A471"
+      "evidence": "SHF!A472"
     },
     {
       "id": "off-sunny-sf-eb04-30",
@@ -2196,14 +2205,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 472,
+          "row": 473,
           "model": "SF-EB04-30"
         }
       ],
-      "row": 472,
+      "row": 473,
       "workbookModel": "SF-EB04-30",
       "matchMethod": "exact text",
-      "evidence": "SHF!A472"
+      "evidence": "SHF!A473"
     },
     {
       "id": "off-sunny-sf-eb04-40",
@@ -2211,14 +2220,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 473,
+          "row": 474,
           "model": "SF-EB04-40"
         }
       ],
-      "row": 473,
+      "row": 474,
       "workbookModel": "SF-EB04-40",
       "matchMethod": "exact text",
-      "evidence": "SHF!A473"
+      "evidence": "SHF!A474"
     },
     {
       "id": "off-sunny-sf-eb04-50",
@@ -2226,14 +2235,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 474,
+          "row": 475,
           "model": "SF-EB04-50"
         }
       ],
-      "row": 474,
+      "row": 475,
       "workbookModel": "SF-EB04-50",
       "matchMethod": "exact text",
-      "evidence": "SHF!A474"
+      "evidence": "SHF!A475"
     },
     {
       "id": "off-sunny-sf-em02-bu",
@@ -2241,14 +2250,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 479,
+          "row": 480,
           "model": "SF-EM02-BU"
         }
       ],
-      "row": 479,
+      "row": 480,
       "workbookModel": "SF-EM02-BU",
       "matchMethod": "exact text",
-      "evidence": "SHF!A479"
+      "evidence": "SHF!A480"
     },
     {
       "id": "off-sunny-sf-em02-pr",
@@ -2256,14 +2265,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 482,
+          "row": 483,
           "model": "SF-EM02-PR"
         }
       ],
-      "row": 482,
+      "row": 483,
       "workbookModel": "SF-EM02-PR",
       "matchMethod": "exact text",
-      "evidence": "SHF!A482"
+      "evidence": "SHF!A483"
     },
     {
       "id": "off-sunny-sf-em03-gy",
@@ -2271,14 +2280,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 484,
+          "row": 485,
           "model": "SF-EM03-GY"
         }
       ],
-      "row": 484,
+      "row": 485,
       "workbookModel": "SF-EM03-GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A484"
+      "evidence": "SHF!A485"
     },
     {
       "id": "off-sunny-sf-em03-pk",
@@ -2286,14 +2295,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 485,
+          "row": 486,
           "model": "SF-EM03-PK"
         }
       ],
-      "row": 485,
+      "row": 486,
       "workbookModel": "SF-EM03-PK",
       "matchMethod": "exact text",
-      "evidence": "SHF!A485"
+      "evidence": "SHF!A486"
     },
     {
       "id": "off-sunny-sf-gl01-s",
@@ -2301,14 +2310,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 498,
+          "row": 499,
           "model": "SF-GL01-S"
         }
       ],
-      "row": 498,
+      "row": 499,
       "workbookModel": "SF-GL01-S",
       "matchMethod": "exact text",
-      "evidence": "SHF!A498"
+      "evidence": "SHF!A499"
     },
     {
       "id": "off-sunny-sf-gl01-m",
@@ -2316,14 +2325,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 499,
+          "row": 500,
           "model": "SF-GL01-M"
         }
       ],
-      "row": 499,
+      "row": 500,
       "workbookModel": "SF-GL01-M",
       "matchMethod": "exact text",
-      "evidence": "SHF!A499"
+      "evidence": "SHF!A500"
     },
     {
       "id": "off-sunny-sf-gl01-l",
@@ -2331,14 +2340,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 500,
+          "row": 501,
           "model": "SF-GL01-L"
         }
       ],
-      "row": 500,
+      "row": 501,
       "workbookModel": "SF-GL01-L",
       "matchMethod": "exact text",
-      "evidence": "SHF!A500"
+      "evidence": "SHF!A501"
     },
     {
       "id": "off-sunny-sf-gl01-xl",
@@ -2346,14 +2355,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 501,
+          "row": 502,
           "model": "SF-GL01-XL"
         }
       ],
-      "row": 501,
+      "row": 502,
       "workbookModel": "SF-GL01-XL",
       "matchMethod": "exact text",
-      "evidence": "SHF!A501"
+      "evidence": "SHF!A502"
     },
     {
       "id": "off-sunny-sf-kb03-50",
@@ -2361,14 +2370,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 514,
+          "row": 515,
           "model": "SF-KB03-50"
         }
       ],
-      "row": 514,
+      "row": 515,
       "workbookModel": "SF-KB03-50",
       "matchMethod": "exact text",
-      "evidence": "SHF!A514"
+      "evidence": "SHF!A515"
     },
     {
       "id": "off-sunny-sf-ob01-16",
@@ -2376,14 +2385,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 515,
+          "row": 516,
           "model": "SF-OB01-16"
         }
       ],
-      "row": 515,
+      "row": 516,
       "workbookModel": "SF-OB01-16",
       "matchMethod": "exact text",
-      "evidence": "SHF!A515"
+      "evidence": "SHF!A516"
     },
     {
       "id": "off-sunny-sf-ob01-20",
@@ -2391,14 +2400,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 516,
+          "row": 517,
           "model": "SF-OB01-20"
         }
       ],
-      "row": 516,
+      "row": 517,
       "workbookModel": "SF-OB01-20",
       "matchMethod": "exact text",
-      "evidence": "SHF!A516"
+      "evidence": "SHF!A517"
     },
     {
       "id": "off-sunny-sf-ob02-34",
@@ -2406,14 +2415,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 517,
+          "row": 518,
           "model": "SF-OB02-34"
         }
       ],
-      "row": 517,
+      "row": 518,
       "workbookModel": "SF-OB02-34",
       "matchMethod": "exact text",
-      "evidence": "SHF!A517"
+      "evidence": "SHF!A518"
     },
     {
       "id": "off-sunny-sf-ob03-47",
@@ -2421,14 +2430,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 518,
+          "row": 519,
           "model": "SF-OB03-47"
         }
       ],
-      "row": 518,
+      "row": 519,
       "workbookModel": "SF-OB03-47",
       "matchMethod": "exact text",
-      "evidence": "SHF!A518"
+      "evidence": "SHF!A519"
     },
     {
       "id": "off-sunny-sf-ob03-48",
@@ -2436,14 +2445,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 519,
+          "row": 520,
           "model": "SF-OB03-48"
         }
       ],
-      "row": 519,
+      "row": 520,
       "workbookModel": "SF-OB03-48",
       "matchMethod": "exact text",
-      "evidence": "SHF!A519"
+      "evidence": "SHF!A520"
     },
     {
       "id": "off-sunny-sf-ob04-60",
@@ -2451,14 +2460,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 520,
+          "row": 521,
           "model": "SF-OB04-60"
         }
       ],
-      "row": 520,
+      "row": 521,
       "workbookModel": "SF-OB04-60",
       "matchMethod": "exact text",
-      "evidence": "SHF!A520"
+      "evidence": "SHF!A521"
     },
     {
       "id": "off-sunny-sf-ob04-72",
@@ -2466,14 +2475,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 521,
+          "row": 522,
           "model": "SF-OB04-72"
         }
       ],
-      "row": 521,
+      "row": 522,
       "workbookModel": "SF-OB04-72",
       "matchMethod": "exact text",
-      "evidence": "SHF!A521"
+      "evidence": "SHF!A522"
     },
     {
       "id": "off-sunny-sf-ob04-79",
@@ -2481,14 +2490,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 522,
+          "row": 523,
           "model": "SF-OB04-79"
         }
       ],
-      "row": 522,
+      "row": 523,
       "workbookModel": "SF-OB04-79",
       "matchMethod": "exact text",
-      "evidence": "SHF!A522"
+      "evidence": "SHF!A523"
     },
     {
       "id": "off-sunny-sf-ob04-86-28",
@@ -2496,14 +2505,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 523,
+          "row": 524,
           "model": "SF-OB04-86-28"
         }
       ],
-      "row": 523,
+      "row": 524,
       "workbookModel": "SF-OB04-86-28",
       "matchMethod": "exact text",
-      "evidence": "SHF!A523"
+      "evidence": "SHF!A524"
     },
     {
       "id": "off-sunny-sf-ob04-86-30",
@@ -2511,14 +2520,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 524,
+          "row": 525,
           "model": "SF-OB04-86-30"
         }
       ],
-      "row": 524,
+      "row": 525,
       "workbookModel": "SF-OB04-86-30",
       "matchMethod": "exact text",
-      "evidence": "SHF!A524"
+      "evidence": "SHF!A525"
     },
     {
       "id": "off-sunny-sf-op01-15",
@@ -2526,14 +2535,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 526,
+          "row": 527,
           "model": "SF-OP01-15"
         }
       ],
-      "row": 526,
+      "row": 527,
       "workbookModel": "SF-OP01-15",
       "matchMethod": "exact text",
-      "evidence": "SHF!A526"
+      "evidence": "SHF!A527"
     },
     {
       "id": "off-sunny-sf-op01-25",
@@ -2541,14 +2550,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 527,
+          "row": 528,
           "model": "SF-OP01-25"
         }
       ],
-      "row": 527,
+      "row": 528,
       "workbookModel": "SF-OP01-25",
       "matchMethod": "exact text",
-      "evidence": "SHF!A527"
+      "evidence": "SHF!A528"
     },
     {
       "id": "off-sunny-sf-op01-35",
@@ -2556,14 +2565,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 528,
+          "row": 529,
           "model": "SF-OP01-35"
         }
       ],
-      "row": 528,
+      "row": 529,
       "workbookModel": "SF-OP01-35",
       "matchMethod": "exact text",
-      "evidence": "SHF!A528"
+      "evidence": "SHF!A529"
     },
     {
       "id": "off-sunny-sf-op01-45",
@@ -2571,14 +2580,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 529,
+          "row": 530,
           "model": "SF-OP01-45"
         }
       ],
-      "row": 529,
+      "row": 530,
       "workbookModel": "SF-OP01-45",
       "matchMethod": "exact text",
-      "evidence": "SHF!A529"
+      "evidence": "SHF!A530"
     },
     {
       "id": "off-sunny-sf-op01-55",
@@ -2586,14 +2595,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 530,
+          "row": 531,
           "model": "SF-OP01-55"
         }
       ],
-      "row": 530,
+      "row": 531,
       "workbookModel": "SF-OP01-55",
       "matchMethod": "exact text",
-      "evidence": "SHF!A530"
+      "evidence": "SHF!A531"
     },
     {
       "id": "off-sunny-sf-rb420031",
@@ -2601,14 +2610,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 535,
+          "row": 536,
           "model": "SF-RB420031"
         }
       ],
-      "row": 535,
+      "row": 536,
       "workbookModel": "SF-RB420031",
       "matchMethod": "exact text",
-      "evidence": "SHF!A535"
+      "evidence": "SHF!A536"
     },
     {
       "id": "off-sunny-sf-rb421004",
@@ -2616,14 +2625,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 538,
+          "row": 539,
           "model": "SF-RB421004"
         }
       ],
-      "row": 538,
+      "row": 539,
       "workbookModel": "SF-RB421004",
       "matchMethod": "exact text",
-      "evidence": "SHF!A538"
+      "evidence": "SHF!A539"
     },
     {
       "id": "off-sunny-sf-rb422003",
@@ -2631,14 +2640,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 539,
+          "row": 540,
           "model": "SF-RB422003"
         }
       ],
-      "row": 539,
+      "row": 540,
       "workbookModel": "SF-RB422003",
       "matchMethod": "exact text",
-      "evidence": "SHF!A539"
+      "evidence": "SHF!A540"
     },
     {
       "id": "off-sunny-sf-rb422903",
@@ -2646,14 +2655,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 540,
+          "row": 541,
           "model": "SF-RB422903"
         }
       ],
-      "row": 540,
+      "row": 541,
       "workbookModel": "SF-RB422903",
       "matchMethod": "exact text",
-      "evidence": "SHF!A540"
+      "evidence": "SHF!A541"
     },
     {
       "id": "off-sunny-sf-rb423034",
@@ -2661,14 +2670,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 541,
+          "row": 542,
           "model": "SF-RB423034"
         }
       ],
-      "row": 541,
+      "row": 542,
       "workbookModel": "SF-RB423034",
       "matchMethod": "exact text",
-      "evidence": "SHF!A541"
+      "evidence": "SHF!A542"
     },
     {
       "id": "off-sunny-sf-rb424002",
@@ -2676,14 +2685,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 542,
+          "row": 543,
           "model": "SF-RB424002"
         }
       ],
-      "row": 542,
+      "row": 543,
       "workbookModel": "SF-RB424002",
       "matchMethod": "exact text",
-      "evidence": "SHF!A542"
+      "evidence": "SHF!A543"
     },
     {
       "id": "off-sunny-sf-rw1205",
@@ -2691,14 +2700,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 575,
+          "row": 576,
           "model": "SF-RW1205"
         }
       ],
-      "row": 575,
+      "row": 576,
       "workbookModel": "SF-RW1205",
       "matchMethod": "exact text",
-      "evidence": "SHF!A575"
+      "evidence": "SHF!A576"
     },
     {
       "id": "off-sunny-sf-rw520083k",
@@ -2706,14 +2715,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 583,
+          "row": 584,
           "model": "SF-RW520083K"
         }
       ],
-      "row": 583,
+      "row": 584,
       "workbookModel": "SF-RW520083K",
       "matchMethod": "exact text",
-      "evidence": "SHF!A583"
+      "evidence": "SHF!A584"
     },
     {
       "id": "off-sunny-sf-rw522017blu",
@@ -2721,14 +2730,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 588,
+          "row": 589,
           "model": "SF-RW522017BLU"
         }
       ],
-      "row": 588,
+      "row": 589,
       "workbookModel": "SF-RW522017BLU",
       "matchMethod": "exact text",
-      "evidence": "SHF!A588"
+      "evidence": "SHF!A589"
     },
     {
       "id": "off-sunny-sf-rw522017grn",
@@ -2736,14 +2745,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 589,
+          "row": 590,
           "model": "SF-RW522017GRN"
         }
       ],
-      "row": 589,
+      "row": 590,
       "workbookModel": "SF-RW522017GRN",
       "matchMethod": "exact text",
-      "evidence": "SHF!A589"
+      "evidence": "SHF!A590"
     },
     {
       "id": "off-sunny-sf-rw522073",
@@ -2751,14 +2760,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 591,
+          "row": 592,
           "model": "SF-RW522073"
         }
       ],
-      "row": 591,
+      "row": 592,
       "workbookModel": "SF-RW522073",
       "matchMethod": "exact text",
-      "evidence": "SHF!A591"
+      "evidence": "SHF!A592"
     },
     {
       "id": "off-sunny-sf-rw522074",
@@ -2766,14 +2775,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 592,
+          "row": 593,
           "model": "SF-RW522074"
         }
       ],
-      "row": 592,
+      "row": 593,
       "workbookModel": "SF-RW522074",
       "matchMethod": "exact text",
-      "evidence": "SHF!A592"
+      "evidence": "SHF!A593"
     },
     {
       "id": "off-sunny-sf-rw522075",
@@ -2781,14 +2790,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 593,
+          "row": 594,
           "model": "SF-RW522075"
         }
       ],
-      "row": 593,
+      "row": 594,
       "workbookModel": "SF-RW522075",
       "matchMethod": "exact text",
-      "evidence": "SHF!A593"
+      "evidence": "SHF!A594"
     },
     {
       "id": "off-sunny-sf-rw524960",
@@ -2796,14 +2805,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 600,
+          "row": 601,
           "model": "SF-RW524960"
         }
       ],
-      "row": 600,
+      "row": 601,
       "workbookModel": "SF-RW524960",
       "matchMethod": "exact text",
-      "evidence": "SHF!A600"
+      "evidence": "SHF!A601"
     },
     {
       "id": "off-sunny-sf-rw5515",
@@ -2811,14 +2820,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 605,
+          "row": 606,
           "model": "SF-RW5515"
         }
       ],
-      "row": 605,
+      "row": 606,
       "workbookModel": "SF-RW5515",
       "matchMethod": "exact text",
-      "evidence": "SHF!A605"
+      "evidence": "SHF!A606"
     },
     {
       "id": "off-sunny-sf-rw5606",
@@ -2826,14 +2835,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 607,
+          "row": 608,
           "model": "SF-RW5606"
         }
       ],
-      "row": 607,
+      "row": 608,
       "workbookModel": "SF-RW5606",
       "matchMethod": "exact text",
-      "evidence": "SHF!A607"
+      "evidence": "SHF!A608"
     },
     {
       "id": "off-sunny-sf-rw5622",
@@ -2841,14 +2850,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 610,
+          "row": 611,
           "model": "SF-RW5622"
         }
       ],
-      "row": 610,
+      "row": 611,
       "workbookModel": "SF-RW5622",
       "matchMethod": "exact text",
-      "evidence": "SHF!A610"
+      "evidence": "SHF!A611"
     },
     {
       "id": "off-sunny-sf-rw5713",
@@ -2856,14 +2865,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 619,
+          "row": 620,
           "model": "SF-RW5713"
         }
       ],
-      "row": 619,
+      "row": 620,
       "workbookModel": "SF-RW5713",
       "matchMethod": "exact text",
-      "evidence": "SHF!A619"
+      "evidence": "SHF!A620"
     },
     {
       "id": "off-sunny-sf-rw5801",
@@ -2871,14 +2880,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 626,
+          "row": 627,
           "model": "SF-RW5801"
         }
       ],
-      "row": 626,
+      "row": 627,
       "workbookModel": "SF-RW5801",
       "matchMethod": "exact text",
-      "evidence": "SHF!A626"
+      "evidence": "SHF!A627"
     },
     {
       "id": "off-sunny-sf-rw5856",
@@ -2886,14 +2895,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 630,
+          "row": 631,
           "model": "SF-RW5856"
         }
       ],
-      "row": 630,
+      "row": 631,
       "workbookModel": "SF-RW5856",
       "matchMethod": "exact text",
-      "evidence": "SHF!A630"
+      "evidence": "SHF!A631"
     },
     {
       "id": "off-sunny-sf-rw5864-smart",
@@ -2901,14 +2910,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 632,
+          "row": 633,
           "model": "SF-RW5864SMART"
         }
       ],
-      "row": 632,
+      "row": 633,
       "workbookModel": "SF-RW5864SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A632"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A633"
     },
     {
       "id": "off-sunny-sf-rw5910-smart",
@@ -2916,14 +2925,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 637,
+          "row": 638,
           "model": "SF-RW5910SMART"
         }
       ],
-      "row": 637,
+      "row": 638,
       "workbookModel": "SF-RW5910SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A637"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A638"
     },
     {
       "id": "off-sunny-sf-rw5910",
@@ -2931,14 +2940,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 636,
+          "row": 637,
           "model": "SF-RW5910"
         }
       ],
-      "row": 636,
+      "row": 637,
       "workbookModel": "SF-RW5910",
       "matchMethod": "exact text",
-      "evidence": "SHF!A636"
+      "evidence": "SHF!A637"
     },
     {
       "id": "off-sunny-sf-rw5987",
@@ -2946,14 +2955,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 644,
+          "row": 645,
           "model": "SF-RW5987"
         }
       ],
-      "row": 644,
+      "row": 645,
       "workbookModel": "SF-RW5987",
       "matchMethod": "exact text",
-      "evidence": "SHF!A644"
+      "evidence": "SHF!A645"
     },
     {
       "id": "off-sunny-sf-s021001",
@@ -2961,14 +2970,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 652,
+          "row": 653,
           "model": "SF-S021001"
         }
       ],
-      "row": 652,
+      "row": 653,
       "workbookModel": "SF-S021001",
       "matchMethod": "exact text",
-      "evidence": "SHF!A652"
+      "evidence": "SHF!A653"
     },
     {
       "id": "off-sunny-sf-s023051",
@@ -2976,14 +2985,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 658,
+          "row": 659,
           "model": "SF-S023051"
         }
       ],
-      "row": 658,
+      "row": 659,
       "workbookModel": "SF-S023051",
       "matchMethod": "exact text",
-      "evidence": "SHF!A658"
+      "evidence": "SHF!A659"
     },
     {
       "id": "off-sunny-sf-s023812",
@@ -2991,14 +3000,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 660,
+          "row": 661,
           "model": "SF-S023812"
         }
       ],
-      "row": 660,
+      "row": 661,
       "workbookModel": "SF-S023812",
       "matchMethod": "exact text",
-      "evidence": "SHF!A660"
+      "evidence": "SHF!A661"
     },
     {
       "id": "off-sunny-sf-s024035",
@@ -3006,14 +3015,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 662,
+          "row": 663,
           "model": "SF-S024035"
         }
       ],
-      "row": 662,
+      "row": 663,
       "workbookModel": "SF-S024035",
       "matchMethod": "exact text",
-      "evidence": "SHF!A662"
+      "evidence": "SHF!A663"
     },
     {
       "id": "off-sunny-sf-s024835",
@@ -3021,14 +3030,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 663,
+          "row": 664,
           "model": "SF-S024835"
         }
       ],
-      "row": 663,
+      "row": 664,
       "workbookModel": "SF-S024835",
       "matchMethod": "exact text",
-      "evidence": "SHF!A663"
+      "evidence": "SHF!A664"
     },
     {
       "id": "off-sunny-sf-s025005",
@@ -3036,14 +3045,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 664,
+          "row": 665,
           "model": "SF-S025005"
         }
       ],
-      "row": 664,
+      "row": 665,
       "workbookModel": "SF-S025005",
       "matchMethod": "exact text",
-      "evidence": "SHF!A664"
+      "evidence": "SHF!A665"
     },
     {
       "id": "off-sunny-sf-s025025gy",
@@ -3051,14 +3060,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 666,
+          "row": 667,
           "model": "SF-S025025GY"
         }
       ],
-      "row": 666,
+      "row": 667,
       "workbookModel": "SF-S025025GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A666"
+      "evidence": "SHF!A667"
     },
     {
       "id": "off-sunny-sf-s025025wt",
@@ -3066,14 +3075,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 667,
+          "row": 668,
           "model": "SF-S025025WT"
         }
       ],
-      "row": 667,
+      "row": 668,
       "workbookModel": "SF-S025025WT",
       "matchMethod": "exact text",
-      "evidence": "SHF!A667"
+      "evidence": "SHF!A668"
     },
     {
       "id": "off-sunny-sf-sb01-14",
@@ -3081,14 +3090,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 683,
+          "row": 684,
           "model": "SF-SB01-14"
         }
       ],
-      "row": 683,
+      "row": 684,
       "workbookModel": "SF-SB01-14",
       "matchMethod": "exact text",
-      "evidence": "SHF!A683"
+      "evidence": "SHF!A684"
     },
     {
       "id": "off-sunny-sf-sb01-24",
@@ -3096,14 +3105,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 684,
+          "row": 685,
           "model": "SF-SB01-24"
         }
       ],
-      "row": 684,
+      "row": 685,
       "workbookModel": "SF-SB01-24",
       "matchMethod": "exact text",
-      "evidence": "SHF!A684"
+      "evidence": "SHF!A685"
     },
     {
       "id": "off-sunny-sf-sb02-34",
@@ -3111,14 +3120,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 685,
+          "row": 686,
           "model": "SF-SB02-34"
         }
       ],
-      "row": 685,
+      "row": 686,
       "workbookModel": "SF-SB02-34",
       "matchMethod": "exact text",
-      "evidence": "SHF!A685"
+      "evidence": "SHF!A686"
     },
     {
       "id": "off-sunny-sf-sb03-47",
@@ -3126,14 +3135,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 686,
+          "row": 687,
           "model": "SF-SB03-47"
         }
       ],
-      "row": 686,
+      "row": 687,
       "workbookModel": "SF-SB03-47",
       "matchMethod": "exact text",
-      "evidence": "SHF!A686"
+      "evidence": "SHF!A687"
     },
     {
       "id": "off-sunny-sf-sb04-60",
@@ -3141,14 +3150,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 687,
+          "row": 688,
           "model": "SF-SB04-60"
         }
       ],
-      "row": 687,
+      "row": 688,
       "workbookModel": "SF-SB04-60",
       "matchMethod": "exact text",
-      "evidence": "SHF!A687"
+      "evidence": "SHF!A688"
     },
     {
       "id": "off-sunny-sf-sk025001",
@@ -3156,14 +3165,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 688,
+          "row": 689,
           "model": "SF-SK025001"
         }
       ],
-      "row": 688,
+      "row": 689,
       "workbookModel": "SF-SK025001",
       "matchMethod": "exact text",
-      "evidence": "SHF!A688"
+      "evidence": "SHF!A689"
     },
     {
       "id": "off-sunny-sf-sk025801",
@@ -3177,14 +3186,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 697,
+          "row": 698,
           "model": "SF-T4400SMART"
         }
       ],
-      "row": 697,
+      "row": 698,
       "workbookModel": "SF-T4400SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A697"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A698"
     },
     {
       "id": "off-sunny-sf-t722051",
@@ -3192,14 +3201,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 700,
+          "row": 701,
           "model": "SF-T722051"
         }
       ],
-      "row": 700,
+      "row": 701,
       "workbookModel": "SF-T722051",
       "matchMethod": "exact text",
-      "evidence": "SHF!A700"
+      "evidence": "SHF!A701"
     },
     {
       "id": "off-sunny-sf-t722054",
@@ -3207,20 +3216,29 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 702,
+          "row": 703,
           "model": "SF-T722054"
         }
       ],
-      "row": 702,
+      "row": 703,
       "workbookModel": "SF-T722054",
       "matchMethod": "exact text",
-      "evidence": "SHF!A702"
+      "evidence": "SHF!A703"
     },
     {
       "id": "off-sunny-sf-t724043",
       "sku": "SF-T724043",
-      "status": "missing",
-      "candidates": []
+      "status": "matched",
+      "candidates": [
+        {
+          "row": 731,
+          "model": "SF-T724043"
+        }
+      ],
+      "row": 731,
+      "workbookModel": "SF-T724043",
+      "matchMethod": "exact text",
+      "evidence": "SHF!A731"
     },
     {
       "id": "off-sunny-sf-t724811",
@@ -3228,14 +3246,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 721,
+          "row": 722,
           "model": "SF-T724811"
         }
       ],
-      "row": 721,
+      "row": 722,
       "workbookModel": "SF-T724811",
       "matchMethod": "exact text",
-      "evidence": "SHF!A721"
+      "evidence": "SHF!A722"
     },
     {
       "id": "off-sunny-sf-t724943",
@@ -3243,14 +3261,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 722,
+          "row": 723,
           "model": "SF-T724943"
         }
       ],
-      "row": 722,
+      "row": 723,
       "workbookModel": "SF-T724943",
       "matchMethod": "exact text",
-      "evidence": "SHF!A722"
+      "evidence": "SHF!A723"
     },
     {
       "id": "off-sunny-sf-t724964",
@@ -3258,14 +3276,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 723,
+          "row": 724,
           "model": "SF-T724964"
         }
       ],
-      "row": 723,
+      "row": 724,
       "workbookModel": "SF-T724964",
       "matchMethod": "exact text",
-      "evidence": "SHF!A723"
+      "evidence": "SHF!A724"
     },
     {
       "id": "off-sunny-sf-t724965",
@@ -3273,14 +3291,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 724,
+          "row": 725,
           "model": "SF-T724965"
         }
       ],
-      "row": 724,
+      "row": 725,
       "workbookModel": "SF-T724965",
       "matchMethod": "exact text",
-      "evidence": "SHF!A724"
+      "evidence": "SHF!A725"
     },
     {
       "id": "off-sunny-no-122",
@@ -3294,7 +3312,7 @@
       ],
       "row": 116,
       "workbookModel": "NO. 122",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A116"
     },
     {
@@ -3324,7 +3342,7 @@
       ],
       "row": 161,
       "workbookModel": "SF-A020052SMART",
-      "matchMethod": "prefix typography/whitespace only",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A161"
     },
     {
@@ -3438,14 +3456,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 568,
+          "row": 569,
           "model": "SF-RB425097"
         }
       ],
-      "row": 568,
+      "row": 569,
       "workbookModel": "SF-RB425097",
       "matchMethod": "exact text",
-      "evidence": "SHF!A568"
+      "evidence": "SHF!A569"
     },
     {
       "id": "off-sunny-sf-rw521020",
@@ -3453,14 +3471,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 585,
+          "row": 586,
           "model": "SF-RW521020"
         }
       ],
-      "row": 585,
+      "row": 586,
       "workbookModel": "SF-RW521020",
       "matchMethod": "exact text",
-      "evidence": "SHF!A585"
+      "evidence": "SHF!A586"
     },
     {
       "id": "off-sunny-sf-rw522016",
@@ -3468,14 +3486,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 586,
+          "row": 587,
           "model": "SF-RW522016"
         }
       ],
-      "row": 586,
+      "row": 587,
       "workbookModel": "SF-RW522016",
       "matchMethod": "exact text",
-      "evidence": "SHF!A586"
+      "evidence": "SHF!A587"
     },
     {
       "id": "off-sunny-sf-rw526003",
@@ -3483,14 +3501,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 602,
+          "row": 603,
           "model": "SF-RW526003"
         }
       ],
-      "row": 602,
+      "row": 603,
       "workbookModel": "SF-RW526003",
       "matchMethod": "exact text",
-      "evidence": "SHF!A602"
+      "evidence": "SHF!A603"
     },
     {
       "id": "off-sunny-sf-rw526027",
@@ -3498,14 +3516,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 603,
+          "row": 604,
           "model": "SF-RW526027"
         }
       ],
-      "row": 603,
+      "row": 604,
       "workbookModel": "SF-RW526027",
       "matchMethod": "exact text",
-      "evidence": "SHF!A603"
+      "evidence": "SHF!A604"
     },
     {
       "id": "off-sunny-sf-t1407m",
@@ -3513,14 +3531,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 689,
+          "row": 690,
           "model": "SF-T1407M"
         }
       ],
-      "row": 689,
+      "row": 690,
       "workbookModel": "SF-T1407M",
       "matchMethod": "exact text",
-      "evidence": "SHF!A689"
+      "evidence": "SHF!A690"
     },
     {
       "id": "off-sunny-sf-t722068",
@@ -3528,14 +3546,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 704,
+          "row": 705,
           "model": "SF-T722068"
         }
       ],
-      "row": 704,
+      "row": 705,
       "workbookModel": "SF-T722068",
       "matchMethod": "exact text",
-      "evidence": "SHF!A704"
+      "evidence": "SHF!A705"
     },
     {
       "id": "off-sunny-sf-t725079",
@@ -3543,14 +3561,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 726,
+          "row": 727,
           "model": "SF-T725079"
         }
       ],
-      "row": 726,
+      "row": 727,
       "workbookModel": "SF-T725079",
       "matchMethod": "exact text",
-      "evidence": "SHF!A726"
+      "evidence": "SHF!A727"
     },
     {
       "id": "off-sunny-sf-t725080",
@@ -3558,14 +3576,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 727,
+          "row": 728,
           "model": "SF-T725080"
         }
       ],
-      "row": 727,
+      "row": 728,
       "workbookModel": "SF-T725080",
       "matchMethod": "exact text",
-      "evidence": "SHF!A727"
+      "evidence": "SHF!A728"
     },
     {
       "id": "off-sunny-sf-t725095",
@@ -3573,14 +3591,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 728,
+          "row": 729,
           "model": "SF-T725095"
         }
       ],
-      "row": 728,
+      "row": 729,
       "workbookModel": "SF-T725095",
       "matchMethod": "exact text",
-      "evidence": "SHF!A728"
+      "evidence": "SHF!A729"
     },
     {
       "id": "off-sunny-sf-t725880",
@@ -3588,14 +3606,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 729,
+          "row": 730,
           "model": "SF-T725880"
         }
       ],
-      "row": 729,
+      "row": 730,
       "workbookModel": "SF-T725880",
       "matchMethod": "exact text",
-      "evidence": "SHF!A729"
+      "evidence": "SHF!A730"
     },
     {
       "id": "off-sunny-sf-t726025",
@@ -3603,14 +3621,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 734,
+          "row": 736,
           "model": "SF-T726025"
         }
       ],
-      "row": 734,
+      "row": 736,
       "workbookModel": "SF-T726025",
       "matchMethod": "exact text",
-      "evidence": "SHF!A734"
+      "evidence": "SHF!A736"
     },
     {
       "id": "off-sunny-sf-t7610-smart",
@@ -3618,14 +3636,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 745,
+          "row": 747,
           "model": "SF-T7610SMART"
         }
       ],
-      "row": 745,
+      "row": 747,
       "workbookModel": "SF-T7610SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A745"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A747"
     },
     {
       "id": "off-sunny-sf-t7705-smart",
@@ -3633,14 +3651,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 753,
+          "row": 755,
           "model": "SF-T7705SMART"
         }
       ],
-      "row": 753,
+      "row": 755,
       "workbookModel": "SF-T7705SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A753"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A755"
     },
     {
       "id": "off-sunny-sf-t7724-smart",
@@ -3648,14 +3666,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 759,
+          "row": 761,
           "model": "SF-T7724SMART"
         }
       ],
-      "row": 759,
+      "row": 761,
       "workbookModel": "SF-T7724SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A759"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A761"
     },
     {
       "id": "off-sunny-sf-t7945-smart",
@@ -3663,14 +3681,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 771,
+          "row": 773,
           "model": "SF-T7945SMART"
         }
       ],
-      "row": 771,
+      "row": 773,
       "workbookModel": "SF-T7945SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A771"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A773"
     },
     {
       "id": "off-sunny-sf-vp826016",
@@ -3678,14 +3696,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 784,
+          "row": 786,
           "model": "SF-VP826016"
         }
       ],
-      "row": 784,
+      "row": 786,
       "workbookModel": "SF-VP826016",
       "matchMethod": "exact text",
-      "evidence": "SHF!A784"
+      "evidence": "SHF!A786"
     },
     {
       "id": "off-sunny-sf-vp826017",
@@ -3693,14 +3711,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 785,
+          "row": 787,
           "model": "SF-VP826017"
         }
       ],
-      "row": 785,
+      "row": 787,
       "workbookModel": "SF-VP826017",
       "matchMethod": "exact text",
-      "evidence": "SHF!A785"
+      "evidence": "SHF!A787"
     },
     {
       "id": "off-sunny-sf-vp826018",
@@ -3708,14 +3726,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 786,
+          "row": 788,
           "model": "SF-VP826018"
         }
       ],
-      "row": 786,
+      "row": 788,
       "workbookModel": "SF-VP826018",
       "matchMethod": "exact text",
-      "evidence": "SHF!A786"
+      "evidence": "SHF!A788"
     },
     {
       "id": "off-sunny-sf-vp826816",
@@ -3723,14 +3741,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 787,
+          "row": 789,
           "model": "SF-VP826816"
         }
       ],
-      "row": 787,
+      "row": 789,
       "workbookModel": "SF-VP826816",
       "matchMethod": "exact text",
-      "evidence": "SHF!A787"
+      "evidence": "SHF!A789"
     },
     {
       "id": "off-sunny-sf-wa01-2",
@@ -3738,14 +3756,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 789,
+          "row": 791,
           "model": "SF-WA01-2"
         }
       ],
-      "row": 789,
+      "row": 791,
       "workbookModel": "SF-WA01-2",
       "matchMethod": "exact text",
-      "evidence": "SHF!A789"
+      "evidence": "SHF!A791"
     },
     {
       "id": "off-sunny-sf-wa01-3",
@@ -3753,14 +3771,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 790,
+          "row": 792,
           "model": "SF-WA01-3"
         }
       ],
-      "row": 790,
+      "row": 792,
       "workbookModel": "SF-WA01-3",
       "matchMethod": "exact text",
-      "evidence": "SHF!A790"
+      "evidence": "SHF!A792"
     },
     {
       "id": "off-sunny-sf-wa01-4",
@@ -3768,14 +3786,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 791,
+          "row": 793,
           "model": "SF-WA01-4"
         }
       ],
-      "row": 791,
+      "row": 793,
       "workbookModel": "SF-WA01-4",
       "matchMethod": "exact text",
-      "evidence": "SHF!A791"
+      "evidence": "SHF!A793"
     },
     {
       "id": "off-sunny-sf-wa01-5",
@@ -3783,14 +3801,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 792,
+          "row": 794,
           "model": "SF-WA01-5"
         }
       ],
-      "row": 792,
+      "row": 794,
       "workbookModel": "SF-WA01-5",
       "matchMethod": "exact text",
-      "evidence": "SHF!A792"
+      "evidence": "SHF!A794"
     },
     {
       "id": "off-sunny-sf-wv02-4",
@@ -3798,14 +3816,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 797,
+          "row": 799,
           "model": "SF-WV02-4"
         }
       ],
-      "row": 797,
+      "row": 799,
       "workbookModel": "SF-WV02-4",
       "matchMethod": "exact text",
-      "evidence": "SHF!A797"
+      "evidence": "SHF!A799"
     },
     {
       "id": "off-sunny-sf-wv02-6",
@@ -3813,14 +3831,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 798,
+          "row": 800,
           "model": "SF-WV02-6"
         }
       ],
-      "row": 798,
+      "row": 800,
       "workbookModel": "SF-WV02-6",
       "matchMethod": "exact text",
-      "evidence": "SHF!A798"
+      "evidence": "SHF!A800"
     },
     {
       "id": "off-sunny-sf-wv02-8",
@@ -3828,14 +3846,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 799,
+          "row": 801,
           "model": "SF-WV02-8"
         }
       ],
-      "row": 799,
+      "row": 801,
       "workbookModel": "SF-WV02-8",
       "matchMethod": "exact text",
-      "evidence": "SHF!A799"
+      "evidence": "SHF!A801"
     },
     {
       "id": "off-sunny-sf-wv02-12",
@@ -3843,14 +3861,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 800,
+          "row": 802,
           "model": "SF-WV02-12"
         }
       ],
-      "row": 800,
+      "row": 802,
       "workbookModel": "SF-WV02-12",
       "matchMethod": "exact text",
-      "evidence": "SHF!A800"
+      "evidence": "SHF!A802"
     },
     {
       "id": "off-sunny-sf-wv02-16",
@@ -3858,14 +3876,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 801,
+          "row": 803,
           "model": "SF-WV02-16"
         }
       ],
-      "row": 801,
+      "row": 803,
       "workbookModel": "SF-WV02-16",
       "matchMethod": "exact text",
-      "evidence": "SHF!A801"
+      "evidence": "SHF!A803"
     },
     {
       "id": "off-sunny-sf-wv02-20",
@@ -3873,14 +3891,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 802,
+          "row": 804,
           "model": "SF-WV02-20"
         }
       ],
-      "row": 802,
+      "row": 804,
       "workbookModel": "SF-WV02-20",
       "matchMethod": "exact text",
-      "evidence": "SHF!A802"
+      "evidence": "SHF!A804"
     },
     {
       "id": "off-sunny-sf-wv02-25",
@@ -3888,14 +3906,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 803,
+          "row": 805,
           "model": "SF-WV02-25"
         }
       ],
-      "row": 803,
+      "row": 805,
       "workbookModel": "SF-WV02-25",
       "matchMethod": "exact text",
-      "evidence": "SHF!A803"
+      "evidence": "SHF!A805"
     },
     {
       "id": "off-sunny-sf-wv02-30",
@@ -3903,14 +3921,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 804,
+          "row": 806,
           "model": "SF-WV02-30"
         }
       ],
-      "row": 804,
+      "row": 806,
       "workbookModel": "SF-WV02-30",
       "matchMethod": "exact text",
-      "evidence": "SHF!A804"
+      "evidence": "SHF!A806"
     },
     {
       "id": "off-sunny-sf-x7140",
@@ -3918,14 +3936,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 809,
+          "row": 811,
           "model": "SF-X7140"
         }
       ],
-      "row": 809,
+      "row": 811,
       "workbookModel": "SF-X7140",
       "matchMethod": "exact text",
-      "evidence": "SHF!A809"
+      "evidence": "SHF!A811"
     },
     {
       "id": "off-sunny-sf-x7200",
@@ -3933,14 +3951,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 811,
+          "row": 813,
           "model": "SF-X7200"
         }
       ],
-      "row": 811,
+      "row": 813,
       "workbookModel": "SF-X7200",
       "matchMethod": "exact text",
-      "evidence": "SHF!A811"
+      "evidence": "SHF!A813"
     },
     {
       "id": "off-sunny-sf-x7300",
@@ -3948,14 +3966,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 814,
+          "row": 816,
           "model": "SF-X7300"
         }
       ],
-      "row": 814,
+      "row": 816,
       "workbookModel": "SF-X7300",
       "matchMethod": "exact text",
-      "evidence": "SHF!A814"
+      "evidence": "SHF!A816"
     },
     {
       "id": "off-sunny-sf-x7300smart",
@@ -3963,14 +3981,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 813,
+          "row": 815,
           "model": "SF-X7300SMART"
         }
       ],
-      "row": 813,
+      "row": 815,
       "workbookModel": "SF-X7300SMART",
       "matchMethod": "exact text",
-      "evidence": "SHF!A813"
+      "evidence": "SHF!A815"
     },
     {
       "id": "off-sunny-sf-x7310",
@@ -3978,14 +3996,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 815,
+          "row": 817,
           "model": "SF-X7310"
         }
       ],
-      "row": 815,
+      "row": 817,
       "workbookModel": "SF-X7310",
       "matchMethod": "exact text",
-      "evidence": "SHF!A815"
+      "evidence": "SHF!A817"
     },
     {
       "id": "off-sunny-sf-xf920025",
@@ -3993,14 +4011,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 818,
+          "row": 820,
           "model": "SF-XF920025"
         }
       ],
-      "row": 818,
+      "row": 820,
       "workbookModel": "SF-XF920025",
       "matchMethod": "exact text",
-      "evidence": "SHF!A818"
+      "evidence": "SHF!A820"
     },
     {
       "id": "off-sunny-sf-xf920063",
@@ -4008,14 +4026,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 819,
+          "row": 821,
           "model": "SF-XF920063"
         }
       ],
-      "row": 819,
+      "row": 821,
       "workbookModel": "SF-XF920063",
       "matchMethod": "exact text",
-      "evidence": "SHF!A819"
+      "evidence": "SHF!A821"
     },
     {
       "id": "off-sunny-sf-xf921024",
@@ -4023,14 +4041,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 820,
+          "row": 822,
           "model": "SF-XF921024"
         }
       ],
-      "row": 820,
+      "row": 822,
       "workbookModel": "SF-XF921024",
       "matchMethod": "exact text",
-      "evidence": "SHF!A820"
+      "evidence": "SHF!A822"
     },
     {
       "id": "off-sunny-sf-xf921036",
@@ -4038,14 +4056,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 821,
+          "row": 823,
           "model": "SF-XF921036"
         }
       ],
-      "row": 821,
+      "row": 823,
       "workbookModel": "SF-XF921036",
       "matchMethod": "exact text",
-      "evidence": "SHF!A821"
+      "evidence": "SHF!A823"
     },
     {
       "id": "off-sunny-sf-xf921041",
@@ -4053,14 +4071,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 822,
+          "row": 824,
           "model": "SF-XF921041"
         }
       ],
-      "row": 822,
+      "row": 824,
       "workbookModel": "SF-XF921041",
       "matchMethod": "exact text",
-      "evidence": "SHF!A822"
+      "evidence": "SHF!A824"
     },
     {
       "id": "off-sunny-sf-xf921050",
@@ -4068,14 +4086,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 823,
+          "row": 825,
           "model": "SF-XF921050"
         }
       ],
-      "row": 823,
+      "row": 825,
       "workbookModel": "SF-XF921050",
       "matchMethod": "exact text",
-      "evidence": "SHF!A823"
+      "evidence": "SHF!A825"
     },
     {
       "id": "off-sunny-sf-xf922081",
@@ -4083,14 +4101,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 826,
+          "row": 828,
           "model": "SF-XF922081"
         }
       ],
-      "row": 826,
+      "row": 828,
       "workbookModel": "SF-XF922081",
       "matchMethod": "exact text",
-      "evidence": "SHF!A826"
+      "evidence": "SHF!A828"
     },
     {
       "id": "off-sunny-sf-xf926805",
@@ -4104,14 +4122,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 829,
+          "row": 831,
           "model": "SF-XF9927"
         }
       ],
-      "row": 829,
+      "row": 831,
       "workbookModel": "SF-XF9927",
       "matchMethod": "exact text",
-      "evidence": "SHF!A829"
+      "evidence": "SHF!A831"
     },
     {
       "id": "off-sunny-sf-xf9937",
@@ -4119,14 +4137,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 832,
+          "row": 834,
           "model": "SF-XF9937"
         }
       ],
-      "row": 832,
+      "row": 834,
       "workbookModel": "SF-XF9937",
       "matchMethod": "exact text",
-      "evidence": "SHF!A832"
+      "evidence": "SHF!A834"
     },
     {
       "id": "off-sunny-sf-xf9938",
@@ -4134,14 +4152,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 833,
+          "row": 835,
           "model": "SF-XF9938"
         }
       ],
-      "row": 833,
+      "row": 835,
       "workbookModel": "SF-XF9938",
       "matchMethod": "exact text",
-      "evidence": "SHF!A833"
+      "evidence": "SHF!A835"
     },
     {
       "id": "off-sunny-sf-xfa001",
@@ -4149,14 +4167,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 834,
+          "row": 836,
           "model": "SF-XFA001"
         }
       ],
-      "row": 834,
+      "row": 836,
       "workbookModel": "SF-XFA001",
       "matchMethod": "exact text",
-      "evidence": "SHF!A834"
+      "evidence": "SHF!A836"
     },
     {
       "id": "off-sunny-sf-xfa002",
@@ -4164,14 +4182,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 835,
+          "row": 837,
           "model": "SF-XFA002"
         }
       ],
-      "row": 835,
+      "row": 837,
       "workbookModel": "SF-XFA002",
       "matchMethod": "exact text",
-      "evidence": "SHF!A835"
+      "evidence": "SHF!A837"
     },
     {
       "id": "off-sunny-sf-xfa003",
@@ -4179,14 +4197,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 836,
+          "row": 838,
           "model": "SF-XFA003"
         }
       ],
-      "row": 836,
+      "row": 838,
       "workbookModel": "SF-XFA003",
       "matchMethod": "exact text",
-      "evidence": "SHF!A836"
+      "evidence": "SHF!A838"
     },
     {
       "id": "off-sunny-sf-xfa004",
@@ -4194,14 +4212,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 837,
+          "row": 839,
           "model": "SF-XFA004"
         }
       ],
-      "row": 837,
+      "row": 839,
       "workbookModel": "SF-XFA004",
       "matchMethod": "exact text",
-      "evidence": "SHF!A837"
+      "evidence": "SHF!A839"
     },
     {
       "id": "off-sunny-sf-xfa005",
@@ -4209,14 +4227,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 838,
+          "row": 840,
           "model": "SF-XFA005"
         }
       ],
-      "row": 838,
+      "row": 840,
       "workbookModel": "SF-XFA005",
       "matchMethod": "exact text",
-      "evidence": "SHF!A838"
+      "evidence": "SHF!A840"
     },
     {
       "id": "off-sunny-sf-xfa006",
@@ -4224,14 +4242,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 839,
+          "row": 841,
           "model": "SF-XFA006"
         }
       ],
-      "row": 839,
+      "row": 841,
       "workbookModel": "SF-XFA006",
       "matchMethod": "exact text",
-      "evidence": "SHF!A839"
+      "evidence": "SHF!A841"
     },
     {
       "id": "off-sunny-sf-xfa007",
@@ -4239,14 +4257,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 840,
+          "row": 842,
           "model": "SF-XFA007"
         }
       ],
-      "row": 840,
+      "row": 842,
       "workbookModel": "SF-XFA007",
       "matchMethod": "exact text",
-      "evidence": "SHF!A840"
+      "evidence": "SHF!A842"
     },
     {
       "id": "off-sunny-sf-xfa010",
@@ -4254,14 +4272,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 843,
+          "row": 845,
           "model": "SF-XFA010"
         }
       ],
-      "row": 843,
+      "row": 845,
       "workbookModel": "SF-XFA010",
       "matchMethod": "exact text",
-      "evidence": "SHF!A843"
+      "evidence": "SHF!A845"
     },
     {
       "id": "off-sunny-sf-xfa011",
@@ -4269,14 +4287,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 844,
+          "row": 846,
           "model": "SF-XFA011"
         }
       ],
-      "row": 844,
+      "row": 846,
       "workbookModel": "SF-XFA011",
       "matchMethod": "exact text",
-      "evidence": "SHF!A844"
+      "evidence": "SHF!A846"
     },
     {
       "id": "off-sunny-sf-xfa012",
@@ -4284,14 +4302,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 845,
+          "row": 847,
           "model": "SF-XFA012"
         }
       ],
-      "row": 845,
+      "row": 847,
       "workbookModel": "SF-XFA012",
       "matchMethod": "exact text",
-      "evidence": "SHF!A845"
+      "evidence": "SHF!A847"
     },
     {
       "id": "off-sunny-sf-xfa013",
@@ -4299,14 +4317,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 846,
+          "row": 848,
           "model": "SF-XFA013"
         }
       ],
-      "row": 846,
+      "row": 848,
       "workbookModel": "SF-XFA013",
       "matchMethod": "exact text",
-      "evidence": "SHF!A846"
+      "evidence": "SHF!A848"
     },
     {
       "id": "off-sunny-sf-xfa014",
@@ -4314,14 +4332,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 847,
+          "row": 849,
           "model": "SF-XFA014"
         }
       ],
-      "row": 847,
+      "row": 849,
       "workbookModel": "SF-XFA014",
       "matchMethod": "exact text",
-      "evidence": "SHF!A847"
+      "evidence": "SHF!A849"
     },
     {
       "id": "off-sunny-sf-xfa015",
@@ -4329,14 +4347,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 848,
+          "row": 850,
           "model": "SF-XFA015"
         }
       ],
-      "row": 848,
+      "row": 850,
       "workbookModel": "SF-XFA015",
       "matchMethod": "exact text",
-      "evidence": "SHF!A848"
+      "evidence": "SHF!A850"
     },
     {
       "id": "off-sunny-sf-db02-10",
@@ -4719,14 +4737,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 544,
+          "row": 545,
           "model": "SF-RB424806"
         }
       ],
-      "row": 544,
+      "row": 545,
       "workbookModel": "SF-RB424806",
       "matchMethod": "exact text",
-      "evidence": "SHF!A544"
+      "evidence": "SHF!A545"
     },
     {
       "id": "off-sunny-sf-rw5941",
@@ -4734,14 +4752,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 641,
+          "row": 642,
           "model": "SF-RW5941"
         }
       ],
-      "row": 641,
+      "row": 642,
       "workbookModel": "SF-RW5941",
       "matchMethod": "exact text",
-      "evidence": "SHF!A641"
+      "evidence": "SHF!A642"
     },
     {
       "id": "off-sunny-sf-rw5941-smart",
@@ -4749,14 +4767,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 642,
+          "row": 643,
           "model": "SF-RW5941SMART"
         }
       ],
-      "row": 642,
+      "row": 643,
       "workbookModel": "SF-RW5941SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A642"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A643"
     },
     {
       "id": "off-sunny-sf-vp822056",
@@ -4764,14 +4782,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 780,
+          "row": 782,
           "model": "SF-VP822056"
         }
       ],
-      "row": 780,
+      "row": 782,
       "workbookModel": "SF-VP822056",
       "matchMethod": "exact text",
-      "evidence": "SHF!A780"
+      "evidence": "SHF!A782"
     },
     {
       "id": "off-sunny-sf-vp822057",
@@ -4779,14 +4797,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 781,
+          "row": 783,
           "model": "SF-VP822057"
         }
       ],
-      "row": 781,
+      "row": 783,
       "workbookModel": "SF-VP822057",
       "matchMethod": "exact text",
-      "evidence": "SHF!A781"
+      "evidence": "SHF!A783"
     },
     {
       "id": "off-sunny-sf-ws024863",
@@ -4794,14 +4812,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 806,
+          "row": 808,
           "model": "SF-WS024863"
         }
       ],
-      "row": 806,
+      "row": 808,
       "workbookModel": "SF-WS024863",
       "matchMethod": "exact text",
-      "evidence": "SHF!A806"
+      "evidence": "SHF!A808"
     },
     {
       "id": "off-sunny-sf-e3912-smart",
@@ -4809,14 +4827,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 434,
+          "row": 435,
           "model": "SF-E3912SMART"
         }
       ],
-      "row": 434,
+      "row": 435,
       "workbookModel": "SF-E3912SMART",
-      "matchMethod": "prefix typography/whitespace only",
-      "evidence": "SHF!A434"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A435"
     },
     {
       "id": "off-sunny-sf-s0978",
@@ -4824,14 +4842,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 676,
+          "row": 677,
           "model": "SF-S0978"
         }
       ],
-      "row": 676,
+      "row": 677,
       "workbookModel": "SF-S0978",
       "matchMethod": "exact text",
-      "evidence": "SHF!A676"
+      "evidence": "SHF!A677"
     },
     {
       "id": "off-sunny-sf-td7884",
@@ -4839,14 +4857,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 778,
+          "row": 780,
           "model": "SF-TD7884"
         }
       ],
-      "row": 778,
+      "row": 780,
       "workbookModel": "SF-TD7884",
       "matchMethod": "exact text",
-      "evidence": "SHF!A778"
+      "evidence": "SHF!A780"
     },
     {
       "id": "off-sunny-sf-b1423",
@@ -4869,14 +4887,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 431,
+          "row": 432,
           "model": "SF-E3908"
         }
       ],
-      "row": 431,
+      "row": 432,
       "workbookModel": "SF-E3908",
       "matchMethod": "exact text",
-      "evidence": "SHF!A431"
+      "evidence": "SHF!A432"
     },
     {
       "id": "off-sunny-sf-bh620037",
@@ -4914,14 +4932,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 782,
+          "row": 784,
           "model": "SF-VP822058"
         }
       ],
-      "row": 782,
+      "row": 784,
       "workbookModel": "SF-VP822058",
       "matchMethod": "exact text",
-      "evidence": "SHF!A782"
+      "evidence": "SHF!A784"
     },
     {
       "id": "off-sunny-sf-e3912",
@@ -4929,14 +4947,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 433,
+          "row": 434,
           "model": "SF-E3912"
         }
       ],
-      "row": 433,
+      "row": 434,
       "workbookModel": "SF-E3912",
       "matchMethod": "exact text",
-      "evidence": "SHF!A433"
+      "evidence": "SHF!A434"
     },
     {
       "id": "off-sunny-sf-a025049",
@@ -4959,14 +4977,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 864,
+          "row": 866,
           "model": "TM100"
         }
       ],
-      "row": 864,
+      "row": 866,
       "workbookModel": "TM100",
       "matchMethod": "exact text",
-      "evidence": "SHF!A864"
+      "evidence": "SHF!A866"
     },
     {
       "id": "off-sunny-sf-t722901",
@@ -4974,14 +4992,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 708,
+          "row": 709,
           "model": "SF-T722901"
         }
       ],
-      "row": 708,
+      "row": 709,
       "workbookModel": "SF-T722901",
       "matchMethod": "exact text",
-      "evidence": "SHF!A708"
+      "evidence": "SHF!A709"
     },
     {
       "id": "off-sunny-no-077-s",
@@ -5004,14 +5022,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 584,
+          "row": 585,
           "model": "SF-RW520084S"
         }
       ],
-      "row": 584,
+      "row": 585,
       "workbookModel": "SF-RW520084S",
       "matchMethod": "exact text",
-      "evidence": "SHF!A584"
+      "evidence": "SHF!A585"
     },
     {
       "id": "off-sunny-8570",
@@ -5124,14 +5142,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 481,
+          "row": 482,
           "model": "SF-EM02-PK"
         }
       ],
-      "row": 481,
+      "row": 482,
       "workbookModel": "SF-EM02-PK",
       "matchMethod": "exact text",
-      "evidence": "SHF!A481"
+      "evidence": "SHF!A482"
     },
     {
       "id": "off-sunny-no-048",
@@ -5214,14 +5232,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 770,
+          "row": 772,
           "model": "SF-T7945"
         }
       ],
-      "row": 770,
+      "row": 772,
       "workbookModel": "SF-T7945",
       "matchMethod": "exact text",
-      "evidence": "SHF!A770"
+      "evidence": "SHF!A772"
     },
     {
       "id": "off-sunny-sf-t4400",
@@ -5229,14 +5247,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 696,
+          "row": 697,
           "model": "SF-T4400"
         }
       ],
-      "row": 696,
+      "row": 697,
       "workbookModel": "SF-T4400",
       "matchMethod": "exact text",
-      "evidence": "SHF!A696"
+      "evidence": "SHF!A697"
     },
     {
       "id": "off-sunny-sf-t7603",
@@ -5244,14 +5262,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 742,
+          "row": 744,
           "model": "SF-T7603"
         }
       ],
-      "row": 742,
+      "row": 744,
       "workbookModel": "SF-T7603",
       "matchMethod": "exact text",
-      "evidence": "SHF!A742"
+      "evidence": "SHF!A744"
     },
     {
       "id": "off-sunny-sf-t7603-cb",
@@ -5265,14 +5283,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 744,
+          "row": 746,
           "model": "SF-T7610"
         }
       ],
-      "row": 744,
+      "row": 746,
       "workbookModel": "SF-T7610",
       "matchMethod": "exact text",
-      "evidence": "SHF!A744"
+      "evidence": "SHF!A746"
     },
     {
       "id": "off-sunny-sf-t7632",
@@ -5280,14 +5298,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 749,
+          "row": 751,
           "model": "SF-T7632"
         }
       ],
-      "row": 749,
+      "row": 751,
       "workbookModel": "SF-T7632",
       "matchMethod": "exact text",
-      "evidence": "SHF!A749"
+      "evidence": "SHF!A751"
     },
     {
       "id": "off-sunny-sf-t7643",
@@ -5295,14 +5313,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 751,
+          "row": 753,
           "model": "SF-T7643"
         }
       ],
-      "row": 751,
+      "row": 753,
       "workbookModel": "SF-T7643",
       "matchMethod": "exact text",
-      "evidence": "SHF!A751"
+      "evidence": "SHF!A753"
     },
     {
       "id": "off-sunny-sf-t7718",
@@ -5310,14 +5328,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 755,
+          "row": 757,
           "model": "SF-T7718"
         }
       ],
-      "row": 755,
+      "row": 757,
       "workbookModel": "SF-T7718",
       "matchMethod": "exact text",
-      "evidence": "SHF!A755"
+      "evidence": "SHF!A757"
     },
     {
       "id": "off-sunny-sf-t7718smart",
@@ -5325,14 +5343,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 756,
+          "row": 758,
           "model": "SF-T7718SMART"
         }
       ],
-      "row": 756,
+      "row": 758,
       "workbookModel": "SF-T7718SMART",
       "matchMethod": "exact text",
-      "evidence": "SHF!A756"
+      "evidence": "SHF!A758"
     },
     {
       "id": "off-sunny-sf-t7724",
@@ -5340,14 +5358,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 758,
+          "row": 760,
           "model": "SF-T7724"
         }
       ],
-      "row": 758,
+      "row": 760,
       "workbookModel": "SF-T7724",
       "matchMethod": "exact text",
-      "evidence": "SHF!A758"
+      "evidence": "SHF!A760"
     },
     {
       "id": "off-sunny-sf-t7857",
@@ -5355,14 +5373,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 761,
+          "row": 763,
           "model": "SF-T7857"
         }
       ],
-      "row": 761,
+      "row": 763,
       "workbookModel": "SF-T7857",
       "matchMethod": "exact text",
-      "evidence": "SHF!A761"
+      "evidence": "SHF!A763"
     },
     {
       "id": "off-sunny-sf-t7909",
@@ -5370,14 +5388,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 767,
+          "row": 769,
           "model": "SF-T7909"
         }
       ],
-      "row": 767,
+      "row": 769,
       "workbookModel": "SF-T7909",
       "matchMethod": "exact text",
-      "evidence": "SHF!A767"
+      "evidence": "SHF!A769"
     },
     {
       "id": "off-sunny-sf-t7917",
@@ -5385,14 +5403,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 768,
+          "row": 770,
           "model": "SF-T7917"
         }
       ],
-      "row": 768,
+      "row": 770,
       "workbookModel": "SF-T7917",
       "matchMethod": "exact text",
-      "evidence": "SHF!A768"
+      "evidence": "SHF!A770"
     },
     {
       "id": "off-sunny-sf-t7942",
@@ -5400,14 +5418,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 769,
+          "row": 771,
           "model": "SF-T7942"
         }
       ],
-      "row": 769,
+      "row": 771,
       "workbookModel": "SF-T7942",
       "matchMethod": "exact text",
-      "evidence": "SHF!A769"
+      "evidence": "SHF!A771"
     },
     {
       "id": "off-sunny-sf-t7971",
@@ -5415,14 +5433,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 776,
+          "row": 778,
           "model": "SF-T7971"
         }
       ],
-      "row": 776,
+      "row": 778,
       "workbookModel": "SF-T7971",
       "matchMethod": "exact text",
-      "evidence": "SHF!A776"
+      "evidence": "SHF!A778"
     },
     {
       "id": "off-sunny-no-079",
@@ -5490,14 +5508,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 857,
+          "row": 859,
           "model": "STBB-60"
         }
       ],
-      "row": 857,
+      "row": 859,
       "workbookModel": "STBB-60",
       "matchMethod": "exact text",
-      "evidence": "SHF!A857"
+      "evidence": "SHF!A859"
     },
     {
       "id": "off-sunny-stcb-47",
@@ -5505,14 +5523,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 858,
+          "row": 860,
           "model": "STCB-47"
         }
       ],
-      "row": 858,
+      "row": 860,
       "workbookModel": "STCB-47",
       "matchMethod": "exact text",
-      "evidence": "SHF!A858"
+      "evidence": "SHF!A860"
     },
     {
       "id": "off-sunny-sttb-24",
@@ -5520,14 +5538,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 860,
+          "row": 862,
           "model": "STTB-24"
         }
       ],
-      "row": 860,
+      "row": 862,
       "workbookModel": "STTB-24",
       "matchMethod": "exact text",
-      "evidence": "SHF!A860"
+      "evidence": "SHF!A862"
     },
     {
       "id": "off-sunny-sf-xfa009",
@@ -5535,14 +5553,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 842,
+          "row": 844,
           "model": "SF-XFA009"
         }
       ],
-      "row": 842,
+      "row": 844,
       "workbookModel": "SF-XFA009",
       "matchMethod": "exact text",
-      "evidence": "SHF!A842"
+      "evidence": "SHF!A844"
     },
     {
       "id": "off-sunny-no-045",
@@ -5565,14 +5583,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 627,
+          "row": 628,
           "model": "SF-RW5809"
         }
       ],
-      "row": 627,
+      "row": 628,
       "workbookModel": "SF-RW5809",
       "matchMethod": "exact text",
-      "evidence": "SHF!A627"
+      "evidence": "SHF!A628"
     },
     {
       "id": "off-sunny-sf-rw520084s-cb",
@@ -5586,14 +5604,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 629,
+          "row": 630,
           "model": "SF-RW5854"
         }
       ],
-      "row": 629,
+      "row": 630,
       "workbookModel": "SF-RW5854",
       "matchMethod": "exact text",
-      "evidence": "SHF!A629"
+      "evidence": "SHF!A630"
     },
     {
       "id": "off-sunny-sf-rw5935",
@@ -5601,14 +5619,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 638,
+          "row": 639,
           "model": "SF-RW5935"
         }
       ],
-      "row": 638,
+      "row": 639,
       "workbookModel": "SF-RW5935",
       "matchMethod": "exact text",
-      "evidence": "SHF!A638"
+      "evidence": "SHF!A639"
     },
     {
       "id": "off-sunny-sf-rw520050",
@@ -5616,14 +5634,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 582,
+          "row": 583,
           "model": "SF-RW520050"
         }
       ],
-      "row": 582,
+      "row": 583,
       "workbookModel": "SF-RW520050",
       "matchMethod": "exact text",
-      "evidence": "SHF!A582"
+      "evidence": "SHF!A583"
     },
     {
       "id": "off-sunny-sf-rw5940",
@@ -5631,14 +5649,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 639,
+          "row": 640,
           "model": "SF-RW5940"
         }
       ],
-      "row": 639,
+      "row": 640,
       "workbookModel": "SF-RW5940",
       "matchMethod": "exact text",
-      "evidence": "SHF!A639"
+      "evidence": "SHF!A640"
     },
     {
       "id": "off-sunny-sf-rw5983",
@@ -5646,14 +5664,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 643,
+          "row": 644,
           "model": "SF-RW5983"
         }
       ],
-      "row": 643,
+      "row": 644,
       "workbookModel": "SF-RW5983",
       "matchMethod": "exact text",
-      "evidence": "SHF!A643"
+      "evidence": "SHF!A644"
     },
     {
       "id": "off-sunny-4500",
@@ -5856,14 +5874,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 549,
+          "row": 550,
           "model": "SF-RB4616S"
         }
       ],
-      "row": 549,
+      "row": 550,
       "workbookModel": "SF-RB4616S",
       "matchMethod": "exact text",
-      "evidence": "SHF!A549"
+      "evidence": "SHF!A550"
     },
     {
       "id": "off-sunny-sf-rb4631",
@@ -5871,14 +5889,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 552,
+          "row": 553,
           "model": "SF-RB4631"
         }
       ],
-      "row": 552,
+      "row": 553,
       "workbookModel": "SF-RB4631",
       "matchMethod": "exact text",
-      "evidence": "SHF!A552"
+      "evidence": "SHF!A553"
     },
     {
       "id": "off-sunny-sf-rb4708",
@@ -5886,14 +5904,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 553,
+          "row": 554,
           "model": "SF-RB4708"
         }
       ],
-      "row": 553,
+      "row": 554,
       "workbookModel": "SF-RB4708",
       "matchMethod": "exact text",
-      "evidence": "SHF!A553"
+      "evidence": "SHF!A554"
     },
     {
       "id": "off-sunny-sf-rb4850",
@@ -5901,14 +5919,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 555,
+          "row": 556,
           "model": "SF-RB4850"
         }
       ],
-      "row": 555,
+      "row": 556,
       "workbookModel": "SF-RB4850",
       "matchMethod": "exact text",
-      "evidence": "SHF!A555"
+      "evidence": "SHF!A556"
     },
     {
       "id": "off-sunny-sf-rb4876",
@@ -5916,14 +5934,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 557,
+          "row": 558,
           "model": "SF-RB4876"
         }
       ],
-      "row": 557,
+      "row": 558,
       "workbookModel": "SF-RB4876",
       "matchMethod": "exact text",
-      "evidence": "SHF!A557"
+      "evidence": "SHF!A558"
     },
     {
       "id": "off-sunny-sf-rb4905",
@@ -5931,14 +5949,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 559,
+          "row": 560,
           "model": "SF-RB4905"
         }
       ],
-      "row": 559,
+      "row": 560,
       "workbookModel": "SF-RB4905",
       "matchMethod": "exact text",
-      "evidence": "SHF!A559"
+      "evidence": "SHF!A560"
     },
     {
       "id": "off-sunny-sf-rb4936",
@@ -5946,14 +5964,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 561,
+          "row": 562,
           "model": "SF-RB4936"
         }
       ],
-      "row": 561,
+      "row": 562,
       "workbookModel": "SF-RB4936",
       "matchMethod": "exact text",
-      "evidence": "SHF!A561"
+      "evidence": "SHF!A562"
     },
     {
       "id": "off-sunny-sf-rb4953",
@@ -5961,14 +5979,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 562,
+          "row": 563,
           "model": "SF-RB4953"
         }
       ],
-      "row": 562,
+      "row": 563,
       "workbookModel": "SF-RB4953",
       "matchMethod": "exact text",
-      "evidence": "SHF!A562"
+      "evidence": "SHF!A563"
     },
     {
       "id": "off-sunny-sf-rb4954-fba",
@@ -5982,14 +6000,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 569,
+          "row": 570,
           "model": "SF-RBD4703"
         }
       ],
-      "row": 569,
+      "row": 570,
       "workbookModel": "SF-RBD4703",
       "matchMethod": "exact text",
-      "evidence": "SHF!A569"
+      "evidence": "SHF!A570"
     },
     {
       "id": "off-sunny-sf-b020029",
@@ -6207,14 +6225,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 440,
+          "row": 441,
           "model": "SF-E3959"
         }
       ],
-      "row": 440,
+      "row": 441,
       "workbookModel": "SF-E3959",
       "matchMethod": "exact text",
-      "evidence": "SHF!A440"
+      "evidence": "SHF!A441"
     },
     {
       "id": "off-sunny-sf-e3988",
@@ -6222,14 +6240,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 445,
+          "row": 446,
           "model": "SF-E3988"
         }
       ],
-      "row": 445,
+      "row": 446,
       "workbookModel": "SF-E3988",
       "matchMethod": "exact text",
-      "evidence": "SHF!A445"
+      "evidence": "SHF!A446"
     },
     {
       "id": "off-sunny-sf-e3804",
@@ -6237,14 +6255,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 420,
+          "row": 421,
           "model": "SF-E3804"
         }
       ],
-      "row": 420,
+      "row": 421,
       "workbookModel": "SF-E3804",
       "matchMethod": "exact text",
-      "evidence": "SHF!A420"
+      "evidence": "SHF!A421"
     },
     {
       "id": "off-sunny-sf-e3862",
@@ -6252,14 +6270,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 422,
+          "row": 423,
           "model": "SF-E3862"
         }
       ],
-      "row": 422,
+      "row": 423,
       "workbookModel": "SF-E3862",
       "matchMethod": "exact text",
-      "evidence": "SHF!A422"
+      "evidence": "SHF!A423"
     },
     {
       "id": "off-sunny-sf-e3903",
@@ -6267,14 +6285,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 430,
+          "row": 431,
           "model": "SF-E3903"
         }
       ],
-      "row": 430,
+      "row": 431,
       "workbookModel": "SF-E3903",
       "matchMethod": "exact text",
-      "evidence": "SHF!A430"
+      "evidence": "SHF!A431"
     },
     {
       "id": "off-sunny-sf-e3911",
@@ -6282,14 +6300,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 432,
+          "row": 433,
           "model": "SF-E3911"
         }
       ],
-      "row": 432,
+      "row": 433,
       "workbookModel": "SF-E3911",
       "matchMethod": "exact text",
-      "evidence": "SHF!A432"
+      "evidence": "SHF!A433"
     },
     {
       "id": "off-sunny-sf-e3914",
@@ -6297,14 +6315,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 435,
+          "row": 436,
           "model": "SF-E3914"
         }
       ],
-      "row": 435,
+      "row": 436,
       "workbookModel": "SF-E3914",
       "matchMethod": "exact text",
-      "evidence": "SHF!A435"
+      "evidence": "SHF!A436"
     },
     {
       "id": "off-sunny-sf-e3955",
@@ -6312,14 +6330,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 438,
+          "row": 439,
           "model": "SF-E3955"
         }
       ],
-      "row": 438,
+      "row": 439,
       "workbookModel": "SF-E3955",
       "matchMethod": "exact text",
-      "evidence": "SHF!A438"
+      "evidence": "SHF!A439"
     },
     {
       "id": "off-sunny-sf-e3982",
@@ -6327,14 +6345,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 444,
+          "row": 445,
           "model": "SF-E3982"
         }
       ],
-      "row": 444,
+      "row": 445,
       "workbookModel": "SF-E3982",
       "matchMethod": "exact text",
-      "evidence": "SHF!A444"
+      "evidence": "SHF!A445"
     },
     {
       "id": "off-sunny-sf-e902",
@@ -6342,14 +6360,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 446,
+          "row": 447,
           "model": "SF-E902"
         }
       ],
-      "row": 446,
+      "row": 447,
       "workbookModel": "SF-E902",
       "matchMethod": "exact text",
-      "evidence": "SHF!A446"
+      "evidence": "SHF!A447"
     },
     {
       "id": "off-sunny-sf-e905",
@@ -6357,14 +6375,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 451,
+          "row": 452,
           "model": "SF-E905"
         }
       ],
-      "row": 451,
+      "row": 452,
       "workbookModel": "SF-E905",
       "matchMethod": "exact text",
-      "evidence": "SHF!A451"
+      "evidence": "SHF!A452"
     },
     {
       "id": "off-sunny-no-029-b",
@@ -6447,14 +6465,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 861,
+          "row": 863,
           "model": "STW-001Y"
         }
       ],
-      "row": 861,
+      "row": 863,
       "workbookModel": "STW-001Y",
       "matchMethod": "exact text",
-      "evidence": "SHF!A861"
+      "evidence": "SHF!A863"
     },
     {
       "id": "off-sunny-5150",
@@ -6552,14 +6570,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 429,
+          "row": 430,
           "model": "SF-E3890"
         }
       ],
-      "row": 429,
+      "row": 430,
       "workbookModel": "SF-E3890",
       "matchMethod": "exact text",
-      "evidence": "SHF!A429"
+      "evidence": "SHF!A430"
     },
     {
       "id": "off-sunny-sf-e3919",
@@ -6567,14 +6585,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 436,
+          "row": 437,
           "model": "SF-E3919"
         }
       ],
-      "row": 436,
+      "row": 437,
       "workbookModel": "SF-E3919",
       "matchMethod": "exact text",
-      "evidence": "SHF!A436"
+      "evidence": "SHF!A437"
     },
     {
       "id": "off-sunny-no-072",
@@ -6597,14 +6615,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 487,
+          "row": 488,
           "model": "SF-ER01-BK-18"
         }
       ],
-      "row": 487,
+      "row": 488,
       "workbookModel": "SF-ER01-BK-18",
       "matchMethod": "exact text",
-      "evidence": "SHF!A487"
+      "evidence": "SHF!A488"
     },
     {
       "id": "off-sunny-sf-er01-bk-24",
@@ -6612,14 +6630,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 488,
+          "row": 489,
           "model": "SF-ER01-BK-24"
         }
       ],
-      "row": 488,
+      "row": 489,
       "workbookModel": "SF-ER01-BK-24",
       "matchMethod": "exact text",
-      "evidence": "SHF!A488"
+      "evidence": "SHF!A489"
     },
     {
       "id": "off-sunny-sf-er01-bk-36",
@@ -6627,14 +6645,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 489,
+          "row": 490,
           "model": "SF-ER01-BK-36"
         }
       ],
-      "row": 489,
+      "row": 490,
       "workbookModel": "SF-ER01-BK-36",
       "matchMethod": "exact text",
-      "evidence": "SHF!A489"
+      "evidence": "SHF!A490"
     },
     {
       "id": "off-sunny-sf-er01-bu-12",
@@ -6642,14 +6660,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 490,
+          "row": 491,
           "model": "SF-ER01-BU-12"
         }
       ],
-      "row": 490,
+      "row": 491,
       "workbookModel": "SF-ER01-BU-12",
       "matchMethod": "exact text",
-      "evidence": "SHF!A490"
+      "evidence": "SHF!A491"
     },
     {
       "id": "off-sunny-sf-er01-bu-18",
@@ -6657,14 +6675,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 491,
+          "row": 492,
           "model": "SF-ER01-BU-18"
         }
       ],
-      "row": 491,
+      "row": 492,
       "workbookModel": "SF-ER01-BU-18",
       "matchMethod": "exact text",
-      "evidence": "SHF!A491"
+      "evidence": "SHF!A492"
     },
     {
       "id": "off-sunny-sf-er01-bu-24",
@@ -6672,14 +6690,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 492,
+          "row": 493,
           "model": "SF-ER01-BU-24"
         }
       ],
-      "row": 492,
+      "row": 493,
       "workbookModel": "SF-ER01-BU-24",
       "matchMethod": "exact text",
-      "evidence": "SHF!A492"
+      "evidence": "SHF!A493"
     },
     {
       "id": "off-sunny-sf-er01-bu-36",
@@ -6687,14 +6705,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 493,
+          "row": 494,
           "model": "SF-ER01-BU-36"
         }
       ],
-      "row": 493,
+      "row": 494,
       "workbookModel": "SF-ER01-BU-36",
       "matchMethod": "exact text",
-      "evidence": "SHF!A493"
+      "evidence": "SHF!A494"
     },
     {
       "id": "off-sunny-sf-er01-pk-12",
@@ -6702,14 +6720,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 494,
+          "row": 495,
           "model": "SF-ER01-PK-12"
         }
       ],
-      "row": 494,
+      "row": 495,
       "workbookModel": "SF-ER01-PK-12",
       "matchMethod": "exact text",
-      "evidence": "SHF!A494"
+      "evidence": "SHF!A495"
     },
     {
       "id": "off-sunny-sf-er01-pk-18",
@@ -6717,14 +6735,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 495,
+          "row": 496,
           "model": "SF-ER01-PK-18"
         }
       ],
-      "row": 495,
+      "row": 496,
       "workbookModel": "SF-ER01-PK-18",
       "matchMethod": "exact text",
-      "evidence": "SHF!A495"
+      "evidence": "SHF!A496"
     },
     {
       "id": "off-sunny-sf-er01-pk-24",
@@ -6732,14 +6750,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 496,
+          "row": 497,
           "model": "SF-ER01-PK-24"
         }
       ],
-      "row": 496,
+      "row": 497,
       "workbookModel": "SF-ER01-PK-24",
       "matchMethod": "exact text",
-      "evidence": "SHF!A496"
+      "evidence": "SHF!A497"
     },
     {
       "id": "off-sunny-sf-er01-pk-36",
@@ -6747,14 +6765,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 497,
+          "row": 498,
           "model": "SF-ER01-PK-36"
         }
       ],
-      "row": 497,
+      "row": 498,
       "workbookModel": "SF-ER01-PK-36",
       "matchMethod": "exact text",
-      "evidence": "SHF!A497"
+      "evidence": "SHF!A498"
     },
     {
       "id": "off-sunny-no-003",
@@ -6792,14 +6810,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 503,
+          "row": 504,
           "model": "SF-GL02-M"
         }
       ],
-      "row": 503,
+      "row": 504,
       "workbookModel": "SF-GL02-M",
       "matchMethod": "exact text",
-      "evidence": "SHF!A503"
+      "evidence": "SHF!A504"
     },
     {
       "id": "off-sunny-sf-gl02-l",
@@ -6807,14 +6825,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 504,
+          "row": 505,
           "model": "SF-GL02-L"
         }
       ],
-      "row": 504,
+      "row": 505,
       "workbookModel": "SF-GL02-L",
       "matchMethod": "exact text",
-      "evidence": "SHF!A504"
+      "evidence": "SHF!A505"
     },
     {
       "id": "off-sunny-sf-gl02-xl",
@@ -6822,14 +6840,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 505,
+          "row": 506,
           "model": "SF-GL02-XL"
         }
       ],
-      "row": 505,
+      "row": 506,
       "workbookModel": "SF-GL02-XL",
       "matchMethod": "exact text",
-      "evidence": "SHF!A505"
+      "evidence": "SHF!A506"
     },
     {
       "id": "off-sunny-sf-wv01-a2",
@@ -6837,14 +6855,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 795,
+          "row": 797,
           "model": "SF-WV01-A2"
         }
       ],
-      "row": 795,
+      "row": 797,
       "workbookModel": "SF-WV01-A2",
       "matchMethod": "exact text",
-      "evidence": "SHF!A795"
+      "evidence": "SHF!A797"
     },
     {
       "id": "off-sunny-sf-wv01-a3",
@@ -6852,14 +6870,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 796,
+          "row": 798,
           "model": "SF-WV01-A3"
         }
       ],
-      "row": 796,
+      "row": 798,
       "workbookModel": "SF-WV01-A3",
       "matchMethod": "exact text",
-      "evidence": "SHF!A796"
+      "evidence": "SHF!A798"
     },
     {
       "id": "off-sunny-no-120-pk",
@@ -6912,14 +6930,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 617,
+          "row": 618,
           "model": "SF-RW5639SMARTGY"
         }
       ],
-      "row": 617,
+      "row": 618,
       "workbookModel": "SF-RW5639SMARTGY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A617"
+      "evidence": "SHF!A618"
     },
     {
       "id": "off-sunny-sf-a026006",
@@ -6957,14 +6975,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 783,
+          "row": 785,
           "model": "SF-VP824856"
         }
       ],
-      "row": 783,
+      "row": 785,
       "workbookModel": "SF-VP824856",
       "matchMethod": "exact text",
-      "evidence": "SHF!A783"
+      "evidence": "SHF!A785"
     },
     {
       "id": "off-sunny-sf-s8978smart",
@@ -6972,14 +6990,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 681,
+          "row": 682,
           "model": "SF-S8978SMART"
         }
       ],
-      "row": 681,
+      "row": 682,
       "workbookModel": "SF-S8978SMART",
       "matchMethod": "exact text",
-      "evidence": "SHF!A681"
+      "evidence": "SHF!A682"
     },
     {
       "id": "off-sunny-sf-t722876",
@@ -6987,14 +7005,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 707,
+          "row": 708,
           "model": "SF-T722876"
         }
       ],
-      "row": 707,
+      "row": 708,
       "workbookModel": "SF-T722876",
       "matchMethod": "exact text",
-      "evidence": "SHF!A707"
+      "evidence": "SHF!A708"
     },
     {
       "id": "off-sunny-4100",
@@ -7003,12 +7021,12 @@
       "candidates": [
         {
           "row": 4,
-          "model": "4100"
+          "model": 4100
         }
       ],
       "row": 4,
-      "workbookModel": "4100",
-      "matchMethod": "exact text",
+      "workbookModel": 4100,
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A4"
     },
     {
@@ -7203,7 +7221,7 @@
       ],
       "row": 67,
       "workbookModel": "No. 077-DUP",
-      "matchMethod": "exact text",
+      "matchMethod": "SKU typography",
       "evidence": "SHF!A67"
     },
     {
@@ -8817,14 +8835,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 411,
+          "row": 412,
           "model": "SF-E3416"
         }
       ],
-      "row": 411,
+      "row": 412,
       "workbookModel": "SF-E3416",
       "matchMethod": "exact text",
-      "evidence": "SHF!A411"
+      "evidence": "SHF!A412"
     },
     {
       "id": "off-sunny-sf-e3416h",
@@ -8832,14 +8850,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 412,
+          "row": 413,
           "model": "SF-E3416H"
         }
       ],
-      "row": 412,
+      "row": 413,
       "workbookModel": "SF-E3416H",
       "matchMethod": "exact text",
-      "evidence": "SHF!A412"
+      "evidence": "SHF!A413"
     },
     {
       "id": "off-sunny-sf-e3607",
@@ -8847,14 +8865,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 413,
+          "row": 414,
           "model": "SF-E3607"
         }
       ],
-      "row": 413,
+      "row": 414,
       "workbookModel": "SF-E3607",
       "matchMethod": "exact text",
-      "evidence": "SHF!A413"
+      "evidence": "SHF!A414"
     },
     {
       "id": "off-sunny-sf-e3608",
@@ -8862,14 +8880,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 414,
+          "row": 415,
           "model": "SF-E3608"
         }
       ],
-      "row": 414,
+      "row": 415,
       "workbookModel": "SF-E3608",
       "matchMethod": "exact text",
-      "evidence": "SHF!A414"
+      "evidence": "SHF!A415"
     },
     {
       "id": "off-sunny-sf-e3609",
@@ -8877,14 +8895,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 415,
+          "row": 416,
           "model": "SF-E3609"
         }
       ],
-      "row": 415,
+      "row": 416,
       "workbookModel": "SF-E3609",
       "matchMethod": "exact text",
-      "evidence": "SHF!A415"
+      "evidence": "SHF!A416"
     },
     {
       "id": "off-sunny-sf-e3617",
@@ -8892,14 +8910,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 416,
+          "row": 417,
           "model": "SF-E3617"
         }
       ],
-      "row": 416,
+      "row": 417,
       "workbookModel": "SF-E3617",
       "matchMethod": "exact text",
-      "evidence": "SHF!A416"
+      "evidence": "SHF!A417"
     },
     {
       "id": "off-sunny-sf-e3626",
@@ -8907,14 +8925,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 417,
+          "row": 418,
           "model": "SF-E3626"
         }
       ],
-      "row": 417,
+      "row": 418,
       "workbookModel": "SF-E3626",
       "matchMethod": "exact text",
-      "evidence": "SHF!A417"
+      "evidence": "SHF!A418"
     },
     {
       "id": "off-sunny-sf-e3628",
@@ -8922,14 +8940,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 418,
+          "row": 419,
           "model": "SF-E3628"
         }
       ],
-      "row": 418,
+      "row": 419,
       "workbookModel": "SF-E3628",
       "matchMethod": "exact text",
-      "evidence": "SHF!A418"
+      "evidence": "SHF!A419"
     },
     {
       "id": "off-sunny-sf-e3803",
@@ -8937,14 +8955,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 419,
+          "row": 420,
           "model": "SF-E3803"
         }
       ],
-      "row": 419,
+      "row": 420,
       "workbookModel": "SF-E3803",
       "matchMethod": "exact text",
-      "evidence": "SHF!A419"
+      "evidence": "SHF!A420"
     },
     {
       "id": "off-sunny-sf-e3862-dup",
@@ -8952,14 +8970,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 423,
+          "row": 424,
           "model": "SF-E3862-DUP"
         }
       ],
-      "row": 423,
+      "row": 424,
       "workbookModel": "SF-E3862-DUP",
       "matchMethod": "exact text",
-      "evidence": "SHF!A423"
+      "evidence": "SHF!A424"
     },
     {
       "id": "off-sunny-sf-e3919smart",
@@ -8967,14 +8985,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 437,
+          "row": 438,
           "model": "SF-E3919SMART"
         }
       ],
-      "row": 437,
+      "row": 438,
       "workbookModel": "SF-E3919SMART",
       "matchMethod": "exact text",
-      "evidence": "SHF!A437"
+      "evidence": "SHF!A438"
     },
     {
       "id": "off-sunny-sf-e3957",
@@ -8982,14 +9000,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 439,
+          "row": 440,
           "model": "SF-E3957"
         }
       ],
-      "row": 439,
+      "row": 440,
       "workbookModel": "SF-E3957",
       "matchMethod": "exact text",
-      "evidence": "SHF!A439"
+      "evidence": "SHF!A440"
     },
     {
       "id": "off-sunny-sf-e3959smartw",
@@ -8997,14 +9015,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 442,
+          "row": 443,
           "model": "SF-E3959SMARTW"
         }
       ],
-      "row": 442,
+      "row": 443,
       "workbookModel": "SF-E3959SMARTW",
       "matchMethod": "exact text",
-      "evidence": "SHF!A442"
+      "evidence": "SHF!A443"
     },
     {
       "id": "off-sunny-sf-e3981",
@@ -9012,14 +9030,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 443,
+          "row": 444,
           "model": "SF-E3981"
         }
       ],
-      "row": 443,
+      "row": 444,
       "workbookModel": "SF-E3981",
       "matchMethod": "exact text",
-      "evidence": "SHF!A443"
+      "evidence": "SHF!A444"
     },
     {
       "id": "off-sunny-sf-e902b",
@@ -9027,14 +9045,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 447,
+          "row": 448,
           "model": "SF-E902B"
         }
       ],
-      "row": 447,
+      "row": 448,
       "workbookModel": "SF-E902B",
       "matchMethod": "exact text",
-      "evidence": "SHF!A447"
+      "evidence": "SHF!A448"
     },
     {
       "id": "off-sunny-sf-e902rg",
@@ -9042,14 +9060,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 448,
+          "row": 449,
           "model": "SF-E902RG"
         }
       ],
-      "row": 448,
+      "row": 449,
       "workbookModel": "SF-E902RG",
       "matchMethod": "exact text",
-      "evidence": "SHF!A448"
+      "evidence": "SHF!A449"
     },
     {
       "id": "off-sunny-sf-e906",
@@ -9057,14 +9075,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 453,
+          "row": 454,
           "model": "SF-E906"
         }
       ],
-      "row": 453,
+      "row": 454,
       "workbookModel": "SF-E906",
       "matchMethod": "exact text",
-      "evidence": "SHF!A453"
+      "evidence": "SHF!A454"
     },
     {
       "id": "off-sunny-sf-eb802",
@@ -9072,14 +9090,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 475,
+          "row": 476,
           "model": "SF-EB802"
         }
       ],
-      "row": 475,
+      "row": 476,
       "workbookModel": "SF-EB802",
       "matchMethod": "exact text",
-      "evidence": "SHF!A475"
+      "evidence": "SHF!A476"
     },
     {
       "id": "off-sunny-sf-ebk2001",
@@ -9087,14 +9105,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 476,
+          "row": 477,
           "model": "SF-EBK2001"
         }
       ],
-      "row": 476,
+      "row": 477,
       "workbookModel": "SF-EBK2001",
       "matchMethod": "exact text",
-      "evidence": "SHF!A476"
+      "evidence": "SHF!A477"
     },
     {
       "id": "off-sunny-sf-ebk2002",
@@ -9102,14 +9120,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 477,
+          "row": 478,
           "model": "SF-EBK2002"
         }
       ],
-      "row": 477,
+      "row": 478,
       "workbookModel": "SF-EBK2002",
       "matchMethod": "exact text",
-      "evidence": "SHF!A477"
+      "evidence": "SHF!A478"
     },
     {
       "id": "off-sunny-sf-kb01-10pk",
@@ -9117,14 +9135,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 510,
+          "row": 511,
           "model": "SF-KB01-10PK"
         }
       ],
-      "row": 510,
+      "row": 511,
       "workbookModel": "SF-KB01-10PK",
       "matchMethod": "exact text",
-      "evidence": "SHF!A510"
+      "evidence": "SHF!A511"
     },
     {
       "id": "off-sunny-sf-kb01-15gn",
@@ -9132,14 +9150,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 511,
+          "row": 512,
           "model": "SF-KB01-15GN"
         }
       ],
-      "row": 511,
+      "row": 512,
       "workbookModel": "SF-KB01-15GN",
       "matchMethod": "exact text",
-      "evidence": "SHF!A511"
+      "evidence": "SHF!A512"
     },
     {
       "id": "off-sunny-sf-kb01-20bu",
@@ -9147,14 +9165,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 512,
+          "row": 513,
           "model": "SF-KB01-20BU"
         }
       ],
-      "row": 512,
+      "row": 513,
       "workbookModel": "SF-KB01-20BU",
       "matchMethod": "exact text",
-      "evidence": "SHF!A512"
+      "evidence": "SHF!A513"
     },
     {
       "id": "off-sunny-sf-kb01-25or",
@@ -9162,14 +9180,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 513,
+          "row": 514,
           "model": "SF-KB01-25OR"
         }
       ],
-      "row": 513,
+      "row": 514,
       "workbookModel": "SF-KB01-25OR",
       "matchMethod": "exact text",
-      "evidence": "SHF!A513"
+      "evidence": "SHF!A514"
     },
     {
       "id": "off-sunny-sf-rb1117",
@@ -9177,14 +9195,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 533,
+          "row": 534,
           "model": "SF-RB1117"
         }
       ],
-      "row": 533,
+      "row": 534,
       "workbookModel": "SF-RB1117",
       "matchMethod": "exact text",
-      "evidence": "SHF!A533"
+      "evidence": "SHF!A534"
     },
     {
       "id": "off-sunny-sf-rb1202",
@@ -9192,14 +9210,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 534,
+          "row": 535,
           "model": "SF-RB1202"
         }
       ],
-      "row": 534,
+      "row": 535,
       "workbookModel": "SF-RB1202",
       "matchMethod": "exact text",
-      "evidence": "SHF!A534"
+      "evidence": "SHF!A535"
     },
     {
       "id": "off-sunny-sf-rb4417",
@@ -9207,14 +9225,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 545,
+          "row": 546,
           "model": "SF-RB4417"
         }
       ],
-      "row": 545,
+      "row": 546,
       "workbookModel": "SF-RB4417",
       "matchMethod": "exact text",
-      "evidence": "SHF!A545"
+      "evidence": "SHF!A546"
     },
     {
       "id": "off-sunny-sf-rb4601",
@@ -9222,14 +9240,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 546,
+          "row": 547,
           "model": "SF-RB4601"
         }
       ],
-      "row": 546,
+      "row": 547,
       "workbookModel": "SF-RB4601",
       "matchMethod": "exact text",
-      "evidence": "SHF!A546"
+      "evidence": "SHF!A547"
     },
     {
       "id": "off-sunny-sf-rb4602",
@@ -9237,14 +9255,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 547,
+          "row": 548,
           "model": "SF-RB4602"
         }
       ],
-      "row": 547,
+      "row": 548,
       "workbookModel": "SF-RB4602",
       "matchMethod": "exact text",
-      "evidence": "SHF!A547"
+      "evidence": "SHF!A548"
     },
     {
       "id": "off-sunny-sf-rb4616",
@@ -9252,14 +9270,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 548,
+          "row": 549,
           "model": "SF-RB4616"
         }
       ],
-      "row": 548,
+      "row": 549,
       "workbookModel": "SF-RB4616",
       "matchMethod": "exact text",
-      "evidence": "SHF!A548"
+      "evidence": "SHF!A549"
     },
     {
       "id": "off-sunny-sf-rb4616sb",
@@ -9267,14 +9285,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 550,
+          "row": 551,
           "model": "SF-RB4616SB"
         }
       ],
-      "row": 550,
+      "row": 551,
       "workbookModel": "SF-RB4616SB",
       "matchMethod": "exact text",
-      "evidence": "SHF!A550"
+      "evidence": "SHF!A551"
     },
     {
       "id": "off-sunny-sf-rb4806",
@@ -9282,14 +9300,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 554,
+          "row": 555,
           "model": "SF-RB4806"
         }
       ],
-      "row": 554,
+      "row": 555,
       "workbookModel": "SF-RB4806",
       "matchMethod": "exact text",
-      "evidence": "SHF!A554"
+      "evidence": "SHF!A555"
     },
     {
       "id": "off-sunny-sf-rb4880",
@@ -9297,14 +9315,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 558,
+          "row": 559,
           "model": "SF-RB4880"
         }
       ],
-      "row": 558,
+      "row": 559,
       "workbookModel": "SF-RB4880",
       "matchMethod": "exact text",
-      "evidence": "SHF!A558"
+      "evidence": "SHF!A559"
     },
     {
       "id": "off-sunny-sf-rb4907",
@@ -9312,14 +9330,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 560,
+          "row": 561,
           "model": "SF-RB4907"
         }
       ],
-      "row": 560,
+      "row": 561,
       "workbookModel": "SF-RB4907",
       "matchMethod": "exact text",
-      "evidence": "SHF!A560"
+      "evidence": "SHF!A561"
     },
     {
       "id": "off-sunny-sf-rb4954",
@@ -9327,14 +9345,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 563,
+          "row": 564,
           "model": "SF-RB4954"
         }
       ],
-      "row": 563,
+      "row": 564,
       "workbookModel": "SF-RB4954",
       "matchMethod": "exact text",
-      "evidence": "SHF!A563"
+      "evidence": "SHF!A564"
     },
     {
       "id": "off-sunny-sf-rb4958",
@@ -9342,14 +9360,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 564,
+          "row": 565,
           "model": "SF-RB4958"
         }
       ],
-      "row": 564,
+      "row": 565,
       "workbookModel": "SF-RB4958",
       "matchMethod": "exact text",
-      "evidence": "SHF!A564"
+      "evidence": "SHF!A565"
     },
     {
       "id": "off-sunny-sf-rb801",
@@ -9357,14 +9375,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 565,
+          "row": 566,
           "model": "SF-RB801"
         }
       ],
-      "row": 565,
+      "row": 566,
       "workbookModel": "SF-RB801",
       "matchMethod": "exact text",
-      "evidence": "SHF!A565"
+      "evidence": "SHF!A566"
     },
     {
       "id": "off-sunny-sf-rb921",
@@ -9372,14 +9390,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 566,
+          "row": 567,
           "model": "SF-RB921"
         }
       ],
-      "row": 566,
+      "row": 567,
       "workbookModel": "SF-RB921",
       "matchMethod": "exact text",
-      "evidence": "SHF!A566"
+      "evidence": "SHF!A567"
     },
     {
       "id": "off-sunny-sf-rb925",
@@ -9387,14 +9405,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 567,
+          "row": 568,
           "model": "SF-RB925"
         }
       ],
-      "row": 567,
+      "row": 568,
       "workbookModel": "SF-RB925",
       "matchMethod": "exact text",
-      "evidence": "SHF!A567"
+      "evidence": "SHF!A568"
     },
     {
       "id": "off-sunny-sf-rbe424835",
@@ -9402,14 +9420,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 572,
+          "row": 573,
           "model": "SF-RBE424835"
         }
       ],
-      "row": 572,
+      "row": 573,
       "workbookModel": "SF-RBE424835",
       "matchMethod": "exact text",
-      "evidence": "SHF!A572"
+      "evidence": "SHF!A573"
     },
     {
       "id": "off-sunny-sf-rw1005",
@@ -9417,14 +9435,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 574,
+          "row": 575,
           "model": "SF-RW1005"
         }
       ],
-      "row": 574,
+      "row": 575,
       "workbookModel": "SF-RW1005",
       "matchMethod": "exact text",
-      "evidence": "SHF!A574"
+      "evidence": "SHF!A575"
     },
     {
       "id": "off-sunny-sf-rw1205smartgy",
@@ -9432,14 +9450,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 577,
+          "row": 578,
           "model": "SF-RW1205SMARTGY"
         }
       ],
-      "row": 577,
+      "row": 578,
       "workbookModel": "SF-RW1205SMARTGY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A577"
+      "evidence": "SHF!A578"
     },
     {
       "id": "off-sunny-sf-rw1406",
@@ -9447,14 +9465,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 578,
+          "row": 579,
           "model": "SF-RW1406"
         }
       ],
-      "row": 578,
+      "row": 579,
       "workbookModel": "SF-RW1406",
       "matchMethod": "exact text",
-      "evidence": "SHF!A578"
+      "evidence": "SHF!A579"
     },
     {
       "id": "off-sunny-sf-rw1410",
@@ -9462,14 +9480,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 579,
+          "row": 580,
           "model": "SF-RW1410"
         }
       ],
-      "row": 579,
+      "row": 580,
       "workbookModel": "SF-RW1410",
       "matchMethod": "exact text",
-      "evidence": "SHF!A579"
+      "evidence": "SHF!A580"
     },
     {
       "id": "off-sunny-sf-rw522083k",
@@ -9477,14 +9495,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 594,
+          "row": 595,
           "model": "SF-RW522083K"
         }
       ],
-      "row": 594,
+      "row": 595,
       "workbookModel": "SF-RW522083K",
       "matchMethod": "exact text",
-      "evidence": "SHF!A594"
+      "evidence": "SHF!A595"
     },
     {
       "id": "off-sunny-sf-rw524087",
@@ -9492,14 +9510,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 599,
+          "row": 600,
           "model": "SF-RW524087"
         }
       ],
-      "row": 599,
+      "row": 600,
       "workbookModel": "SF-RW524087",
       "matchMethod": "exact text",
-      "evidence": "SHF!A599"
+      "evidence": "SHF!A600"
     },
     {
       "id": "off-sunny-sf-rw5508",
@@ -9507,14 +9525,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 604,
+          "row": 605,
           "model": "SF-RW5508"
         }
       ],
-      "row": 604,
+      "row": 605,
       "workbookModel": "SF-RW5508",
       "matchMethod": "exact text",
-      "evidence": "SHF!A604"
+      "evidence": "SHF!A605"
     },
     {
       "id": "off-sunny-sf-rw5515b",
@@ -9522,14 +9540,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 606,
+          "row": 607,
           "model": "SF-RW5515B"
         }
       ],
-      "row": 606,
+      "row": 607,
       "workbookModel": "SF-RW5515B",
       "matchMethod": "exact text",
-      "evidence": "SHF!A606"
+      "evidence": "SHF!A607"
     },
     {
       "id": "off-sunny-sf-rw5612",
@@ -9537,14 +9555,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 608,
+          "row": 609,
           "model": "SF-RW5612"
         }
       ],
-      "row": 608,
+      "row": 609,
       "workbookModel": "SF-RW5612",
       "matchMethod": "exact text",
-      "evidence": "SHF!A608"
+      "evidence": "SHF!A609"
     },
     {
       "id": "off-sunny-sf-rw5619",
@@ -9552,14 +9570,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 609,
+          "row": 610,
           "model": "SF-RW5619"
         }
       ],
-      "row": 609,
+      "row": 610,
       "workbookModel": "SF-RW5619",
       "matchMethod": "exact text",
-      "evidence": "SHF!A609"
+      "evidence": "SHF!A610"
     },
     {
       "id": "off-sunny-sf-rw5623",
@@ -9567,14 +9585,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 611,
+          "row": 612,
           "model": "SF-RW5623"
         }
       ],
-      "row": 611,
+      "row": 612,
       "workbookModel": "SF-RW5623",
       "matchMethod": "exact text",
-      "evidence": "SHF!A611"
+      "evidence": "SHF!A612"
     },
     {
       "id": "off-sunny-sf-rw5624",
@@ -9582,14 +9600,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 612,
+          "row": 613,
           "model": "SF-RW5624"
         }
       ],
-      "row": 612,
+      "row": 613,
       "workbookModel": "SF-RW5624",
       "matchMethod": "exact text",
-      "evidence": "SHF!A612"
+      "evidence": "SHF!A613"
     },
     {
       "id": "off-sunny-sf-rw5633",
@@ -9597,14 +9615,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 613,
+          "row": 614,
           "model": "SF-RW5633"
         }
       ],
-      "row": 613,
+      "row": 614,
       "workbookModel": "SF-RW5633",
       "matchMethod": "exact text",
-      "evidence": "SHF!A613"
+      "evidence": "SHF!A614"
     },
     {
       "id": "off-sunny-sf-rw5634",
@@ -9612,14 +9630,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 614,
+          "row": 615,
           "model": "SF-RW5634"
         }
       ],
-      "row": 614,
+      "row": 615,
       "workbookModel": "SF-RW5634",
       "matchMethod": "exact text",
-      "evidence": "SHF!A614"
+      "evidence": "SHF!A615"
     },
     {
       "id": "off-sunny-sf-rw5642",
@@ -9627,14 +9645,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 618,
+          "row": 619,
           "model": "SF-RW5642"
         }
       ],
-      "row": 618,
+      "row": 619,
       "workbookModel": "SF-RW5642",
       "matchMethod": "exact text",
-      "evidence": "SHF!A618"
+      "evidence": "SHF!A619"
     },
     {
       "id": "off-sunny-sf-rw5720",
@@ -9642,14 +9660,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 621,
+          "row": 622,
           "model": "SF-RW5720"
         }
       ],
-      "row": 621,
+      "row": 622,
       "workbookModel": "SF-RW5720",
       "matchMethod": "exact text",
-      "evidence": "SHF!A621"
+      "evidence": "SHF!A622"
     },
     {
       "id": "off-sunny-sf-rw5727",
@@ -9657,14 +9675,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 622,
+          "row": 623,
           "model": "SF-RW5727"
         }
       ],
-      "row": 622,
+      "row": 623,
       "workbookModel": "SF-RW5727",
       "matchMethod": "exact text",
-      "evidence": "SHF!A622"
+      "evidence": "SHF!A623"
     },
     {
       "id": "off-sunny-sf-rw5728",
@@ -9672,14 +9690,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 623,
+          "row": 624,
           "model": "SF-RW5728"
         }
       ],
-      "row": 623,
+      "row": 624,
       "workbookModel": "SF-RW5728",
       "matchMethod": "exact text",
-      "evidence": "SHF!A623"
+      "evidence": "SHF!A624"
     },
     {
       "id": "off-sunny-sf-rw5730",
@@ -9687,14 +9705,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 624,
+          "row": 625,
           "model": "SF-RW5730"
         }
       ],
-      "row": 624,
+      "row": 625,
       "workbookModel": "SF-RW5730",
       "matchMethod": "exact text",
-      "evidence": "SHF!A624"
+      "evidence": "SHF!A625"
     },
     {
       "id": "off-sunny-sf-rw5730-dup",
@@ -9702,14 +9720,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 625,
+          "row": 626,
           "model": "SF-RW5730-DUP"
         }
       ],
-      "row": 625,
+      "row": 626,
       "workbookModel": "SF-RW5730-DUP",
       "matchMethod": "exact text",
-      "evidence": "SHF!A625"
+      "evidence": "SHF!A626"
     },
     {
       "id": "off-sunny-sf-rw5809-2",
@@ -9717,14 +9735,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 628,
+          "row": 629,
           "model": "SF-RW5809-2"
         }
       ],
-      "row": 628,
+      "row": 629,
       "workbookModel": "SF-RW5809-2",
       "matchMethod": "exact text",
-      "evidence": "SHF!A628"
+      "evidence": "SHF!A629"
     },
     {
       "id": "off-sunny-sf-rw5864",
@@ -9732,14 +9750,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 631,
+          "row": 632,
           "model": "SF-RW5864"
         }
       ],
-      "row": 631,
+      "row": 632,
       "workbookModel": "SF-RW5864",
       "matchMethod": "exact text",
-      "evidence": "SHF!A631"
+      "evidence": "SHF!A632"
     },
     {
       "id": "off-sunny-sf-rw5866",
@@ -9747,14 +9765,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 633,
+          "row": 634,
           "model": "SF-RW5866"
         }
       ],
-      "row": 633,
+      "row": 634,
       "workbookModel": "SF-RW5866",
       "matchMethod": "exact text",
-      "evidence": "SHF!A633"
+      "evidence": "SHF!A634"
     },
     {
       "id": "off-sunny-sf-rw5885",
@@ -9762,14 +9780,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 634,
+          "row": 635,
           "model": "SF-RW5885"
         }
       ],
-      "row": 634,
+      "row": 635,
       "workbookModel": "SF-RW5885",
       "matchMethod": "exact text",
-      "evidence": "SHF!A634"
+      "evidence": "SHF!A635"
     },
     {
       "id": "off-sunny-sf-rw5892",
@@ -9777,14 +9795,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 635,
+          "row": 636,
           "model": "SF-RW5892"
         }
       ],
-      "row": 635,
+      "row": 636,
       "workbookModel": "SF-RW5892",
       "matchMethod": "exact text",
-      "evidence": "SHF!A635"
+      "evidence": "SHF!A636"
     },
     {
       "id": "off-sunny-sf-rw5994",
@@ -9792,14 +9810,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 645,
+          "row": 646,
           "model": "SF-RW5994"
         }
       ],
-      "row": 645,
+      "row": 646,
       "workbookModel": "SF-RW5994",
       "matchMethod": "exact text",
-      "evidence": "SHF!A645"
+      "evidence": "SHF!A646"
     },
     {
       "id": "off-sunny-sf-x7330",
@@ -9807,14 +9825,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 646,
+          "row": 647,
           "model": "SF-X7330"
         }
       ],
-      "row": 646,
+      "row": 647,
       "workbookModel": "SF-X7330",
       "matchMethod": "exact text",
-      "evidence": "SHF!A646"
+      "evidence": "SHF!A647"
     },
     {
       "id": "off-sunny-sf-s026037",
@@ -9822,14 +9840,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 651,
+          "row": 652,
           "model": "SF-S026037"
         }
       ],
-      "row": 651,
+      "row": 652,
       "workbookModel": "SF-S026037",
       "matchMethod": "exact text",
-      "evidence": "SHF!A651"
+      "evidence": "SHF!A652"
     },
     {
       "id": "off-sunny-sf-s021001wt",
@@ -9837,14 +9855,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 653,
+          "row": 654,
           "model": "SF-S021001WT"
         }
       ],
-      "row": 653,
+      "row": 654,
       "workbookModel": "SF-S021001WT",
       "matchMethod": "exact text",
-      "evidence": "SHF!A653"
+      "evidence": "SHF!A654"
     },
     {
       "id": "off-sunny-sf-s025006wt",
@@ -9852,14 +9870,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 665,
+          "row": 666,
           "model": "SF-S025006WT"
         }
       ],
-      "row": 665,
+      "row": 666,
       "workbookModel": "SF-S025006WT",
       "matchMethod": "exact text",
-      "evidence": "SHF!A665"
+      "evidence": "SHF!A666"
     },
     {
       "id": "off-sunny-sf-s0636",
@@ -9867,14 +9885,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 672,
+          "row": 673,
           "model": "SF-S0636"
         }
       ],
-      "row": 672,
+      "row": 673,
       "workbookModel": "SF-S0636",
       "matchMethod": "exact text",
-      "evidence": "SHF!A672"
+      "evidence": "SHF!A673"
     },
     {
       "id": "off-sunny-sf-s0637",
@@ -9882,14 +9900,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 673,
+          "row": 674,
           "model": "SF-S0637"
         }
       ],
-      "row": 673,
+      "row": 674,
       "workbookModel": "SF-S0637",
       "matchMethod": "exact text",
-      "evidence": "SHF!A673"
+      "evidence": "SHF!A674"
     },
     {
       "id": "off-sunny-sf-s0855",
@@ -9897,14 +9915,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 674,
+          "row": 675,
           "model": "SF-S0855"
         }
       ],
-      "row": 674,
+      "row": 675,
       "workbookModel": "SF-S0855",
       "matchMethod": "exact text",
-      "evidence": "SHF!A674"
+      "evidence": "SHF!A675"
     },
     {
       "id": "off-sunny-sf-s0870",
@@ -9912,14 +9930,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 675,
+          "row": 676,
           "model": "SF-S0870"
         }
       ],
-      "row": 675,
+      "row": 676,
       "workbookModel": "SF-S0870",
       "matchMethod": "exact text",
-      "evidence": "SHF!A675"
+      "evidence": "SHF!A676"
     },
     {
       "id": "off-sunny-sf-s1402",
@@ -9927,14 +9945,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 680,
+          "row": 681,
           "model": "SF-S1402"
         }
       ],
-      "row": 680,
+      "row": 681,
       "workbookModel": "SF-S1402",
       "matchMethod": "exact text",
-      "evidence": "SHF!A680"
+      "evidence": "SHF!A681"
     },
     {
       "id": "off-sunny-sf-s9978",
@@ -9942,14 +9960,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 682,
+          "row": 683,
           "model": "SF-S9978"
         }
       ],
-      "row": 682,
+      "row": 683,
       "workbookModel": "SF-S9978",
       "matchMethod": "exact text",
-      "evidence": "SHF!A682"
+      "evidence": "SHF!A683"
     },
     {
       "id": "off-sunny-sf-t1408m",
@@ -9957,14 +9975,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 691,
+          "row": 692,
           "model": "SF-T1408M"
         }
       ],
-      "row": 691,
+      "row": 692,
       "workbookModel": "SF-T1408M",
       "matchMethod": "exact text",
-      "evidence": "SHF!A691"
+      "evidence": "SHF!A692"
     },
     {
       "id": "off-sunny-sf-t1409m",
@@ -9972,14 +9990,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 692,
+          "row": 693,
           "model": "SF-T1409M"
         }
       ],
-      "row": 692,
+      "row": 693,
       "workbookModel": "SF-T1409M",
       "matchMethod": "exact text",
-      "evidence": "SHF!A692"
+      "evidence": "SHF!A693"
     },
     {
       "id": "off-sunny-sf-t1413",
@@ -9987,14 +10005,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 693,
+          "row": 694,
           "model": "SF-T1413"
         }
       ],
-      "row": 693,
+      "row": 694,
       "workbookModel": "SF-T1413",
       "matchMethod": "exact text",
-      "evidence": "SHF!A693"
+      "evidence": "SHF!A694"
     },
     {
       "id": "off-sunny-sf-t1414",
@@ -10002,14 +10020,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 694,
+          "row": 695,
           "model": "SF-T1414"
         }
       ],
-      "row": 694,
+      "row": 695,
       "workbookModel": "SF-T1414",
       "matchMethod": "exact text",
-      "evidence": "SHF!A694"
+      "evidence": "SHF!A695"
     },
     {
       "id": "off-sunny-sf-t1415",
@@ -10017,14 +10035,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 695,
+          "row": 696,
           "model": "SF-T1415"
         }
       ],
-      "row": 695,
+      "row": 696,
       "workbookModel": "SF-T1415",
       "matchMethod": "exact text",
-      "evidence": "SHF!A695"
+      "evidence": "SHF!A696"
     },
     {
       "id": "off-sunny-sf-t723830",
@@ -10032,14 +10050,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 715,
+          "row": 716,
           "model": "SF-T723830"
         }
       ],
-      "row": 715,
+      "row": 716,
       "workbookModel": "SF-T723830",
       "matchMethod": "exact text",
-      "evidence": "SHF!A715"
+      "evidence": "SHF!A716"
     },
     {
       "id": "off-sunny-sf-t726014",
@@ -10047,14 +10065,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 730,
+          "row": 732,
           "model": "SF-T726014"
         }
       ],
-      "row": 730,
+      "row": 732,
       "workbookModel": "SF-T726014",
       "matchMethod": "exact text",
-      "evidence": "SHF!A730"
+      "evidence": "SHF!A732"
     },
     {
       "id": "off-sunny-sf-t726020",
@@ -10062,14 +10080,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 731,
+          "row": 733,
           "model": "SF-T726020"
         }
       ],
-      "row": 731,
+      "row": 733,
       "workbookModel": "SF-T726020",
       "matchMethod": "exact text",
-      "evidence": "SHF!A731"
+      "evidence": "SHF!A733"
     },
     {
       "id": "off-sunny-sf-t726024",
@@ -10077,14 +10095,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 732,
+          "row": 734,
           "model": "SF-T726024"
         }
       ],
-      "row": 732,
+      "row": 734,
       "workbookModel": "SF-T726024",
       "matchMethod": "exact text",
-      "evidence": "SHF!A732"
+      "evidence": "SHF!A734"
     },
     {
       "id": "off-sunny-sf-t726524",
@@ -10092,14 +10110,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 733,
+          "row": 735,
           "model": "SF-T726524"
         }
       ],
-      "row": 733,
+      "row": 735,
       "workbookModel": "SF-T726524",
       "matchMethod": "exact text",
-      "evidence": "SHF!A733"
+      "evidence": "SHF!A735"
     },
     {
       "id": "off-sunny-sf-t726031",
@@ -10107,14 +10125,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 735,
+          "row": 737,
           "model": "SF-T726031"
         }
       ],
-      "row": 735,
+      "row": 737,
       "workbookModel": "SF-T726031",
       "matchMethod": "exact text",
-      "evidence": "SHF!A735"
+      "evidence": "SHF!A737"
     },
     {
       "id": "off-sunny-sf-t7420m",
@@ -10122,14 +10140,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 736,
+          "row": 738,
           "model": "SF-T7420M"
         }
       ],
-      "row": 736,
+      "row": 738,
       "workbookModel": "SF-T7420M",
       "matchMethod": "exact text",
-      "evidence": "SHF!A736"
+      "evidence": "SHF!A738"
     },
     {
       "id": "off-sunny-sf-t7512",
@@ -10137,14 +10155,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 737,
+          "row": 739,
           "model": "SF-T7512"
         }
       ],
-      "row": 737,
+      "row": 739,
       "workbookModel": "SF-T7512",
       "matchMethod": "exact text",
-      "evidence": "SHF!A737"
+      "evidence": "SHF!A739"
     },
     {
       "id": "off-sunny-sf-t7513",
@@ -10152,14 +10170,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 738,
+          "row": 740,
           "model": "SF-T7513"
         }
       ],
-      "row": 738,
+      "row": 740,
       "workbookModel": "SF-T7513",
       "matchMethod": "exact text",
-      "evidence": "SHF!A738"
+      "evidence": "SHF!A740"
     },
     {
       "id": "off-sunny-sf-t7514",
@@ -10167,14 +10185,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 739,
+          "row": 741,
           "model": "SF-T7514"
         }
       ],
-      "row": 739,
+      "row": 741,
       "workbookModel": "SF-T7514",
       "matchMethod": "exact text",
-      "evidence": "SHF!A739"
+      "evidence": "SHF!A741"
     },
     {
       "id": "off-sunny-sf-t7604",
@@ -10182,14 +10200,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 743,
+          "row": 745,
           "model": "SF-T7604"
         }
       ],
-      "row": 743,
+      "row": 745,
       "workbookModel": "SF-T7604",
       "matchMethod": "exact text",
-      "evidence": "SHF!A743"
+      "evidence": "SHF!A745"
     },
     {
       "id": "off-sunny-sf-t7613",
@@ -10197,14 +10215,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 746,
+          "row": 748,
           "model": "SF-T7613"
         }
       ],
-      "row": 746,
+      "row": 748,
       "workbookModel": "SF-T7613",
       "matchMethod": "exact text",
-      "evidence": "SHF!A746"
+      "evidence": "SHF!A748"
     },
     {
       "id": "off-sunny-sf-t7614",
@@ -10212,14 +10230,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 747,
+          "row": 749,
           "model": "SF-T7614"
         }
       ],
-      "row": 747,
+      "row": 749,
       "workbookModel": "SF-T7614",
       "matchMethod": "exact text",
-      "evidence": "SHF!A747"
+      "evidence": "SHF!A749"
     },
     {
       "id": "off-sunny-sf-t7615",
@@ -10227,14 +10245,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 748,
+          "row": 750,
           "model": "SF-T7615"
         }
       ],
-      "row": 748,
+      "row": 750,
       "workbookModel": "SF-T7615",
       "matchMethod": "exact text",
-      "evidence": "SHF!A748"
+      "evidence": "SHF!A750"
     },
     {
       "id": "off-sunny-sf-t7635",
@@ -10242,14 +10260,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 750,
+          "row": 752,
           "model": "SF-T7635"
         }
       ],
-      "row": 750,
+      "row": 752,
       "workbookModel": "SF-T7635",
       "matchMethod": "exact text",
-      "evidence": "SHF!A750"
+      "evidence": "SHF!A752"
     },
     {
       "id": "off-sunny-sf-t7705",
@@ -10257,14 +10275,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 752,
+          "row": 754,
           "model": "SF-T7705"
         }
       ],
-      "row": 752,
+      "row": 754,
       "workbookModel": "SF-T7705",
       "matchMethod": "exact text",
-      "evidence": "SHF!A752"
+      "evidence": "SHF!A754"
     },
     {
       "id": "off-sunny-sf-t7707",
@@ -10272,14 +10290,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 754,
+          "row": 756,
           "model": "SF-T7707"
         }
       ],
-      "row": 754,
+      "row": 756,
       "workbookModel": "SF-T7707",
       "matchMethod": "exact text",
-      "evidence": "SHF!A754"
+      "evidence": "SHF!A756"
     },
     {
       "id": "off-sunny-sf-t7723",
@@ -10287,14 +10305,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 757,
+          "row": 759,
           "model": "SF-T7723"
         }
       ],
-      "row": 757,
+      "row": 759,
       "workbookModel": "SF-T7723",
       "matchMethod": "exact text",
-      "evidence": "SHF!A757"
+      "evidence": "SHF!A759"
     },
     {
       "id": "off-sunny-sf-t7820",
@@ -10302,14 +10320,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 760,
+          "row": 762,
           "model": "SF-T7820"
         }
       ],
-      "row": 760,
+      "row": 762,
       "workbookModel": "SF-T7820",
       "matchMethod": "exact text",
-      "evidence": "SHF!A760"
+      "evidence": "SHF!A762"
     },
     {
       "id": "off-sunny-sf-t7860",
@@ -10317,14 +10335,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 762,
+          "row": 764,
           "model": "SF-T7860"
         }
       ],
-      "row": 762,
+      "row": 764,
       "workbookModel": "SF-T7860",
       "matchMethod": "exact text",
-      "evidence": "SHF!A762"
+      "evidence": "SHF!A764"
     },
     {
       "id": "off-sunny-sf-t7861",
@@ -10332,14 +10350,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 763,
+          "row": 765,
           "model": "SF-T7861"
         }
       ],
-      "row": 763,
+      "row": 765,
       "workbookModel": "SF-T7861",
       "matchMethod": "exact text",
-      "evidence": "SHF!A763"
+      "evidence": "SHF!A765"
     },
     {
       "id": "off-sunny-sf-t7873",
@@ -10347,14 +10365,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 764,
+          "row": 766,
           "model": "SF-T7873"
         }
       ],
-      "row": 764,
+      "row": 766,
       "workbookModel": "SF-T7873",
       "matchMethod": "exact text",
-      "evidence": "SHF!A764"
+      "evidence": "SHF!A766"
     },
     {
       "id": "off-sunny-sf-t7874",
@@ -10362,14 +10380,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 765,
+          "row": 767,
           "model": "SF-T7874"
         }
       ],
-      "row": 765,
+      "row": 767,
       "workbookModel": "SF-T7874",
       "matchMethod": "exact text",
-      "evidence": "SHF!A765"
+      "evidence": "SHF!A767"
     },
     {
       "id": "off-sunny-sf-t7878",
@@ -10377,14 +10395,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 766,
+          "row": 768,
           "model": "SF-T7878"
         }
       ],
-      "row": 766,
+      "row": 768,
       "workbookModel": "SF-T7878",
       "matchMethod": "exact text",
-      "evidence": "SHF!A766"
+      "evidence": "SHF!A768"
     },
     {
       "id": "off-sunny-sf-t7946",
@@ -10392,14 +10410,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 772,
+          "row": 774,
           "model": "SF-T7946"
         }
       ],
-      "row": 772,
+      "row": 774,
       "workbookModel": "SF-T7946",
       "matchMethod": "exact text",
-      "evidence": "SHF!A772"
+      "evidence": "SHF!A774"
     },
     {
       "id": "off-sunny-sf-t7951",
@@ -10407,14 +10425,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 773,
+          "row": 775,
           "model": "SF-T7951"
         }
       ],
-      "row": 773,
+      "row": 775,
       "workbookModel": "SF-T7951",
       "matchMethod": "exact text",
-      "evidence": "SHF!A773"
+      "evidence": "SHF!A775"
     },
     {
       "id": "off-sunny-sf-t7955",
@@ -10422,14 +10440,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 774,
+          "row": 776,
           "model": "SF-T7955"
         }
       ],
-      "row": 774,
+      "row": 776,
       "workbookModel": "SF-T7955",
       "matchMethod": "exact text",
-      "evidence": "SHF!A774"
+      "evidence": "SHF!A776"
     },
     {
       "id": "off-sunny-sf-t7970",
@@ -10437,14 +10455,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 775,
+          "row": 777,
           "model": "SF-T7970"
         }
       ],
-      "row": 775,
+      "row": 777,
       "workbookModel": "SF-T7970",
       "matchMethod": "exact text",
-      "evidence": "SHF!A775"
+      "evidence": "SHF!A777"
     },
     {
       "id": "off-sunny-sf-t808m",
@@ -10452,14 +10470,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 777,
+          "row": 779,
           "model": "SF-T808M"
         }
       ],
-      "row": 777,
+      "row": 779,
       "workbookModel": "SF-T808M",
       "matchMethod": "exact text",
-      "evidence": "SHF!A777"
+      "evidence": "SHF!A779"
     },
     {
       "id": "off-sunny-sf-v1007",
@@ -10467,14 +10485,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 779,
+          "row": 781,
           "model": "SF-V1007"
         }
       ],
-      "row": 779,
+      "row": 781,
       "workbookModel": "SF-V1007",
       "matchMethod": "exact text",
-      "evidence": "SHF!A779"
+      "evidence": "SHF!A781"
     },
     {
       "id": "off-sunny-sh-0601",
@@ -10482,14 +10500,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 849,
+          "row": 851,
           "model": "SH-0601"
         }
       ],
-      "row": 849,
+      "row": 851,
       "workbookModel": "SH-0601",
       "matchMethod": "exact text",
-      "evidence": "SHF!A849"
+      "evidence": "SHF!A851"
     },
     {
       "id": "off-sunny-sh-0714",
@@ -10497,14 +10515,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 850,
+          "row": 852,
           "model": "SH-0714"
         }
       ],
-      "row": 850,
+      "row": 852,
       "workbookModel": "SH-0714",
       "matchMethod": "exact text",
-      "evidence": "SHF!A850"
+      "evidence": "SHF!A852"
     },
     {
       "id": "off-sunny-sh-0715",
@@ -10512,14 +10530,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 851,
+          "row": 853,
           "model": "SH-0715"
         }
       ],
-      "row": 851,
+      "row": 853,
       "workbookModel": "SH-0715",
       "matchMethod": "exact text",
-      "evidence": "SHF!A851"
+      "evidence": "SHF!A853"
     },
     {
       "id": "off-sunny-sh-0817",
@@ -10527,14 +10545,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 852,
+          "row": 854,
           "model": "SH-0817"
         }
       ],
-      "row": 852,
+      "row": 854,
       "workbookModel": "SH-0817",
       "matchMethod": "exact text",
-      "evidence": "SHF!A852"
+      "evidence": "SHF!A854"
     },
     {
       "id": "off-sunny-sh-0818",
@@ -10542,14 +10560,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 853,
+          "row": 855,
           "model": "SH-0818"
         }
       ],
-      "row": 853,
+      "row": 855,
       "workbookModel": "SH-0818",
       "matchMethod": "exact text",
-      "evidence": "SHF!A853"
+      "evidence": "SHF!A855"
     },
     {
       "id": "off-sunny-sh-1010",
@@ -10557,14 +10575,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 854,
+          "row": 856,
           "model": "SH-1010"
         }
       ],
-      "row": 854,
+      "row": 856,
       "workbookModel": "SH-1010",
       "matchMethod": "exact text",
-      "evidence": "SHF!A854"
+      "evidence": "SHF!A856"
     },
     {
       "id": "off-sunny-sh-1011",
@@ -10572,14 +10590,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 855,
+          "row": 857,
           "model": "SH-1011"
         }
       ],
-      "row": 855,
+      "row": 857,
       "workbookModel": "SH-1011",
       "matchMethod": "exact text",
-      "evidence": "SHF!A855"
+      "evidence": "SHF!A857"
     },
     {
       "id": "off-sunny-smw-004b",
@@ -10587,14 +10605,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 856,
+          "row": 858,
           "model": "SMW-004B"
         }
       ],
-      "row": 856,
+      "row": 858,
       "workbookModel": "SMW-004B",
       "matchMethod": "exact text",
-      "evidence": "SHF!A856"
+      "evidence": "SHF!A858"
     },
     {
       "id": "off-sunny-stdbh-14",
@@ -10602,14 +10620,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 859,
+          "row": 861,
           "model": "STDBH-14"
         }
       ],
-      "row": 859,
+      "row": 861,
       "workbookModel": "STDBH-14",
       "matchMethod": "exact text",
-      "evidence": "SHF!A859"
+      "evidence": "SHF!A861"
     },
     {
       "id": "off-sunny-tm-1",
@@ -10617,14 +10635,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 862,
+          "row": 864,
           "model": "TM-1"
         }
       ],
-      "row": 862,
+      "row": 864,
       "workbookModel": "TM-1",
       "matchMethod": "exact text",
-      "evidence": "SHF!A862"
+      "evidence": "SHF!A864"
     },
     {
       "id": "off-sunny-tm10",
@@ -10632,14 +10650,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 863,
+          "row": 865,
           "model": "TM10"
         }
       ],
-      "row": 863,
+      "row": 865,
       "workbookModel": "TM10",
       "matchMethod": "exact text",
-      "evidence": "SHF!A863"
+      "evidence": "SHF!A865"
     },
     {
       "id": "off-sunny-y-08",
@@ -10647,14 +10665,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 865,
+          "row": 867,
           "model": "Y.08"
         }
       ],
-      "row": 865,
+      "row": 867,
       "workbookModel": "Y.08",
       "matchMethod": "exact text",
-      "evidence": "SHF!A865"
+      "evidence": "SHF!A867"
     },
     {
       "id": "off-sunny-y-08-white",
@@ -10662,14 +10680,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 866,
+          "row": 868,
           "model": "Y.08 white"
         }
       ],
-      "row": 866,
+      "row": 868,
       "workbookModel": "Y.08 white",
-      "matchMethod": "exact text",
-      "evidence": "SHF!A866"
+      "matchMethod": "SKU typography",
+      "evidence": "SHF!A868"
     },
     {
       "id": "off-sunny-sf-db76-20",
@@ -10677,14 +10695,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 867,
+          "row": 869,
           "model": "SF-DB76-20"
         }
       ],
-      "row": 867,
+      "row": 869,
       "workbookModel": "SF-DB76-20",
       "matchMethod": "exact text",
-      "evidence": "SHF!A867"
+      "evidence": "SHF!A869"
     },
     {
       "id": "off-sunny-sf-db75-2gy",
@@ -10692,14 +10710,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 868,
+          "row": 870,
           "model": "SF-DB75-2GY"
         }
       ],
-      "row": 868,
+      "row": 870,
       "workbookModel": "SF-DB75-2GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A868"
+      "evidence": "SHF!A870"
     },
     {
       "id": "off-sunny-sf-db76-32",
@@ -10707,14 +10725,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 869,
+          "row": 871,
           "model": "SF-DB76-32"
         }
       ],
-      "row": 869,
+      "row": 871,
       "workbookModel": "SF-DB76-32",
       "matchMethod": "exact text",
-      "evidence": "SHF!A869"
+      "evidence": "SHF!A871"
     },
     {
       "id": "off-sunny-sf-db77-100",
@@ -10722,14 +10740,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 870,
+          "row": 872,
           "model": "SF-DB77-100"
         }
       ],
-      "row": 870,
+      "row": 872,
       "workbookModel": "SF-DB77-100",
       "matchMethod": "exact text",
-      "evidence": "SHF!A870"
+      "evidence": "SHF!A872"
     },
     {
       "id": "off-sunny-sf-db75-5gy",
@@ -10737,14 +10755,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 871,
+          "row": 873,
           "model": "SF-DB75-5GY"
         }
       ],
-      "row": 871,
+      "row": 873,
       "workbookModel": "SF-DB75-5GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A871"
+      "evidence": "SHF!A873"
     },
     {
       "id": "off-sunny-sf-db75-12gy",
@@ -10752,14 +10770,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 872,
+          "row": 874,
           "model": "SF-DB75-12GY"
         }
       ],
-      "row": 872,
+      "row": 874,
       "workbookModel": "SF-DB75-12GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A872"
+      "evidence": "SHF!A874"
     },
     {
       "id": "off-sunny-sf-db75-25gy",
@@ -10767,14 +10785,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 873,
+          "row": 875,
           "model": "SF-DB75-25GY"
         }
       ],
-      "row": 873,
+      "row": 875,
       "workbookModel": "SF-DB75-25GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A873"
+      "evidence": "SHF!A875"
     },
     {
       "id": "off-sunny-sf-db75-8gy",
@@ -10782,14 +10800,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 874,
+          "row": 876,
           "model": "SF-DB75-8GY"
         }
       ],
-      "row": 874,
+      "row": 876,
       "workbookModel": "SF-DB75-8GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A874"
+      "evidence": "SHF!A876"
     },
     {
       "id": "off-sunny-sf-db75-15gy",
@@ -10797,14 +10815,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 875,
+          "row": 877,
           "model": "SF-DB75-15GY"
         }
       ],
-      "row": 875,
+      "row": 877,
       "workbookModel": "SF-DB75-15GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A875"
+      "evidence": "SHF!A877"
     },
     {
       "id": "off-sunny-sf-db75-3gy",
@@ -10812,14 +10830,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 876,
+          "row": 878,
           "model": "SF-DB75-3GY"
         }
       ],
-      "row": 876,
+      "row": 878,
       "workbookModel": "SF-DB75-3GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A876"
+      "evidence": "SHF!A878"
     },
     {
       "id": "off-sunny-sf-db75-30gy",
@@ -10827,14 +10845,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 877,
+          "row": 879,
           "model": "SF-DB75-30GY"
         }
       ],
-      "row": 877,
+      "row": 879,
       "workbookModel": "SF-DB75-30GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A877"
+      "evidence": "SHF!A879"
     },
     {
       "id": "off-sunny-sf-db75-10gy",
@@ -10842,14 +10860,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 878,
+          "row": 880,
           "model": "SF-DB75-10GY"
         }
       ],
-      "row": 878,
+      "row": 880,
       "workbookModel": "SF-DB75-10GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A878"
+      "evidence": "SHF!A880"
     },
     {
       "id": "off-sunny-sf-db75-20gy",
@@ -10857,14 +10875,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 879,
+          "row": 881,
           "model": "SF-DB75-20GY"
         }
       ],
-      "row": 879,
+      "row": 881,
       "workbookModel": "SF-DB75-20GY",
       "matchMethod": "exact text",
-      "evidence": "SHF!A879"
+      "evidence": "SHF!A881"
     },
     {
       "id": "off-sunny-sf-kb71-10pk",
@@ -10872,14 +10890,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 880,
+          "row": 882,
           "model": "SF-KB71-10PK"
         }
       ],
-      "row": 880,
+      "row": 882,
       "workbookModel": "SF-KB71-10PK",
       "matchMethod": "exact text",
-      "evidence": "SHF!A880"
+      "evidence": "SHF!A882"
     },
     {
       "id": "off-sunny-sf-kb71-25or",
@@ -10887,14 +10905,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 881,
+          "row": 883,
           "model": "SF-KB71-25OR"
         }
       ],
-      "row": 881,
+      "row": 883,
       "workbookModel": "SF-KB71-25OR",
       "matchMethod": "exact text",
-      "evidence": "SHF!A881"
+      "evidence": "SHF!A883"
     },
     {
       "id": "off-sunny-sf-kb71-15gn",
@@ -10902,14 +10920,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 882,
+          "row": 884,
           "model": "SF-KB71-15GN"
         }
       ],
-      "row": 882,
+      "row": 884,
       "workbookModel": "SF-KB71-15GN",
       "matchMethod": "exact text",
-      "evidence": "SHF!A882"
+      "evidence": "SHF!A884"
     },
     {
       "id": "off-sunny-sf-kb72-30",
@@ -10917,14 +10935,14 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 883,
+          "row": 885,
           "model": "SF-KB72-30"
         }
       ],
-      "row": 883,
+      "row": 885,
       "workbookModel": "SF-KB72-30",
       "matchMethod": "exact text",
-      "evidence": "SHF!A883"
+      "evidence": "SHF!A885"
     },
     {
       "id": "off-sunny-sf-kb71-20bu",
@@ -10932,14 +10950,29 @@
       "status": "matched",
       "candidates": [
         {
-          "row": 884,
+          "row": 886,
           "model": "SF-KB71-20BU"
         }
       ],
-      "row": 884,
+      "row": 886,
       "workbookModel": "SF-KB71-20BU",
       "matchMethod": "exact text",
-      "evidence": "SHF!A884"
+      "evidence": "SHF!A886"
+    },
+    {
+      "id": "off-sunny-sf-e326040",
+      "sku": "SF-E326040",
+      "status": "matched",
+      "candidates": [
+        {
+          "row": 411,
+          "model": "SF-E326040"
+        }
+      ],
+      "row": 411,
+      "workbookModel": "SF-E326040",
+      "matchMethod": "exact text",
+      "evidence": "SHF!A411"
     }
   ]
 }

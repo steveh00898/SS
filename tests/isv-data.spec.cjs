@@ -20,7 +20,7 @@ assert.equal(current.items.find(row=>row.sku==='SF-T723030').fields.CI,'SunnyFit
 assert.ok(!current.items.some(item=>Object.values(item.fields).some(value=>String(value).includes('\ufffd'))),'clean reference has no replacement characters');
 assert.equal(current.items.find(row=>row.sku==='NO. 077S').row,73,'exact SKU wins over a differently hyphenated variant');
 
-assert.equal(source.source.sheet,'ISV 4');
+assert.equal(source.source.sheet,'SHF');
 assert.equal(source.source.columns,'A:FN');
 assert.equal(source.items.length,23);
 assert.equal(new Set(source.items.map(item=>item.sku)).size,23);
@@ -34,7 +34,7 @@ for(const item of source.items){
   assert.ok(Object.keys(item.fields).every(column=>columnNumber(column)<=lastColumn),`${item.sku} contains no data after FN`);
 }
 const t723030=source.items.find(item=>item.sku==='SF-T723030');
-assert.equal(t723030.row,714);
+assert.equal(t723030.row,715);
 assert.equal(t723030.fields.BP,63.8,'the invalid source cell remains visible for review');
 assert.equal(source.specMap.latex.column,'BP');
 
